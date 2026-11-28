@@ -20,16 +20,13 @@
 
 ## הפעלה – פעם אחת (5 דקות)
 
-1. נכנסים ל-[Firebase Console](https://console.firebase.google.com) ← הפרויקט `budget-dc351`.
-2. **Authentication ← Sign-in method**: לוודא ש-**Email/Password** מופעל (הוא כבר מופעל בשביל התקציב).
-3. **Firestore Database ← Rules**: פותחים את הקובץ `chat/firestore.rules`, מעתיקים את החלק שבין `COPY FROM HERE` ל-`COPY TO HERE`,
-   ומדביקים אותו **בתוך** הכללים הקיימים, לפני הסוגר `}` האחרון של `match /databases/{database}/documents`. **לא מוחקים את הכללים של התקציב.** לוחצים **Publish**.
-4. מעלים ל-GitHub Pages כמו שאר האתר. האפליקציה תהיה בכתובת האתר + `/chat/`.
-5. כדי לאפשר כניסה מהדומיין של GitHub Pages: ב-**Authentication ← Settings ← Authorized domains** מוסיפים את `<שם-המשתמש>.github.io` (אם עוד לא קיים).
+1. **כללי אבטחה:** פותחים את [כללי Firestore](https://console.firebase.google.com/project/budget-dc351/firestore/rules), מדביקים את החלק שבין `COPY FROM HERE` ל-`COPY TO HERE` מהקובץ [`firestore.rules`](firestore.rules) **בתוך** הכללים הקיימים (לפני ה-`}` האחרון של `match /databases/{database}/documents`), ולוחצים **Publish**. לא מוחקים את הכללים של התקציב.
+2. **כניסה עם אימייל:** ב-[Sign-in method](https://console.firebase.google.com/project/budget-dc351/authentication/providers) מוודאים ש-**Email/Password** מופעל.
+3. **הדומיין של האתר:** ב-[Authorized domains](https://console.firebase.google.com/project/budget-dc351/authentication/settings) מוודאים ש-`michaelhajaj.github.io` ברשימה, ואם לא, מוסיפים אותו (**Add domain**).
+4. **העלאה לאתר:** ממזגים את הענף לענף שממנו האתר מתפרסם (בודקים אותו ב-[הגדרות Pages](https://github.com/Michaelhajaj/Michael/settings/pages)).
+5. **פותחים:** https://michaelhajaj.github.io/Michael/chat/ ← נרשמים ← שולחים לחברים את הקישור.
 
-זהו. שולחים לחברים את הקישור, הם נרשמים, ואפשר להתחיל לדבר.
-
-**בטלפון:** פותחים את הקישור ב-Chrome (אנדרואיד) או ב-Safari (אייפון) ← "הוספה למסך הבית", והיא נפתחת כמו אפליקציה רגילה.
+**בטלפון:** פותחים את הקישור ב-Chrome (אנדרואיד) או ב-Safari (אייפון) ← "הוספה למסך הבית".
 
 ## מה שונה מוואטסאפ ולמה
 
