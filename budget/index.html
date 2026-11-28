@@ -240,6 +240,7 @@ ol.steps{padding-inline-start:20px;margin:8px 0;font-size:14.5px}
 .nowbar.plus .main{color:var(--good)}
 .nowbar .sub2{color:var(--ink-2)}
 .nowbar .sub2 b{color:var(--ink)}
+.nowbar .brk{display:flex;flex-wrap:wrap;gap:2px 12px;width:100%}
 .nowbar .cashpart{text-decoration:underline dotted;text-underline-offset:3px}
 .bankhead .bigline{font-size:24px;font-weight:800;letter-spacing:-.3px}
 ol.steps li{margin-bottom:6px}
@@ -1214,16 +1215,19 @@ function avgMonthlyNet(accs){const t=today(),m0=ym(t);let s=0;
   for(let i=1;i<=3;i++){const m=addM(m0,-i);for(const A of accs)for(const [dt,x] of bankEffects(A))if(ym(dt)===m)s+=x}return s/3}
 function bankSnapshot(accs){const t=today();const now=balanceOn(accs,t);let ahead=0;
   for(const A of accs)for(const e of bankEffects(A))if(e[3]===1&&e[0]>t)ahead+=-e[1];
-  const debts=view==='biz'?0:debtsTotal();const w=walletOf(undefined);return{now,real:r2(now-ahead),ahead,debts,cash:w.any?w.b:0,hasCash:w.any,full:r2(now-ahead-debts)}}
+  const debts=view==='biz'?0:debtsTotal();const w=walletOf(undefined);const cash=w.any&&view!=='biz'?w.b:0;return{now,real:r2(now-ahead),ahead,debts,cash:w.any?w.b:0,hasCash:w.any,full:r2(now-ahead-debts),net:r2(now+cash-ahead-debts)}}
 function paintNow(){const b=$('#nowBar');const accs=bankAccs();
   if(!accs.length){b.className='nowbar empty';b.innerHTML='🏦 <b>כמה יש בבנק עכשיו?</b> <span class="sub2">לחץ כדי להזין יתרה, והמצב יופיע כאן תמיד</span>';return}
-  const x=bankSnapshot(accs);const lbl=view==='all'?'בבנק עכשיו':'בבנק ('+ACC[view].n+')';
-  b.className='nowbar'+(x.now>=0?' plus':'');
-  b.innerHTML=`<span>🏦 ${lbl}:</span><span class="main">${x.now<0?'מינוס ':''}${money(x.now)}</span>`+
-    (x.ahead>0?`<span class="sub2">אחרי אשראי: <b>${x.real<0?'מינוס ':''}${money(x.real)}</b></span>`:'')+
-    (x.debts>0?`<span class="sub2">+ חובות לאנשים: <b>${money(x.debts)}</b></span>`:'')+
-    (x.hasCash?`<span class="sub2 cashpart">👛 בארנק: <b>${x.cash<0?'מינוס ':''}${money(x.cash)}</b></span>`:'')+
-    (view==='all'&&accs.length<2?`<span class="sub2">(רק ${ACC[accs[0]].n})</span>`:'')}
+  const x=bankSnapshot(accs);const lbl=view==='all'?'בשורה התחתונה':'בשורה התחתונה ('+ACC[view].n+')';
+  const sg=v=>(v<0?'−':'+')+money(v);
+  b.className='nowbar'+(x.net>=0?' plus':'');
+  b.innerHTML=`<span>${x.net<0?'🔴':'🟢'} ${lbl}:</span><span class="main">${x.net<0?'מינוס ':''}${money(x.net)}</span>`+
+    `<span class="brk"><span class="sub2">🏦 בנק <b>${sgn(x.now)}${money(x.now)}</b></span>`+
+    (x.hasCash&&view!=='biz'?`<span class="sub2 cashpart">👛 מזומן <b>${sg(x.cash)}</b></span>`:'')+
+    (x.ahead>0?`<span class="sub2">💳 אשראי קרוב <b>−${money(x.ahead)}</b></span>`:'')+
+    (x.debts>0?`<span class="sub2">🤝 חובות <b>−${money(x.debts)}</b></span>`:'')+
+    (!x.hasCash&&view!=='biz'?`<span class="sub2 cashpart">👛 הוסף מזומן</span>`:'')+
+    (view==='all'&&accs.length<2?`<span class="sub2">(רק ${ACC[accs[0]].n})</span>`:'')+`</span>`}
 $('#nowBar').onclick=e=>{if(e.target.closest('.cashpart')){showView('dash');setTimeout(()=>{walFormOpen=true;renderWallet();const w=$('#walletBox');w.scrollIntoView({behavior:'smooth',block:'center'});const i=$('#walAmt');if(i)i.focus()},60);return}showView('dash');setTimeout(()=>{const bx=$('#bankBox');bx.scrollIntoView({behavior:'smooth',block:'start'});if(!bankAccs().length){const f=$('#bankSet');if(f){f.hidden=false;const i=f.querySelector('.bamt');if(i)i.focus()}}},50)};
 const typingIn=sel=>{const a=document.activeElement;return !!(a&&a.closest&&a.closest(sel)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))};
 let bankFormOpen=false,debtFormOpen=false;
@@ -1269,6 +1273,7 @@ function renderBank(){if(typingIn('#bankBox'))return;
     ${now<0?`<div class="mbar" style="background:var(--bad-bg)" role="img" aria-label="יצאת ${progress}% מהמינוס"><div style="width:${progress}%;background:var(--good)"></div></div><div class="muted" style="font-size:13px">יצאת כבר ${progress}% מהנקודה הכי נמוכה (${money(low)} מינוס)</div>`:''}
     <div class="mrows" style="margin-top:10px">
       ${cardsAhead>0?`<span><b>המצב האמיתי</b> (אחרי חיובי אשראי של ${money(cardsAhead)})</span><span class="v" style="color:${real<0?'var(--bad)':'var(--good)'}">${real<0?'מינוס ':''}${money(real)}</span>`:''}
+      ${(()=>{const x=bankSnapshot(accs);return x.hasCash&&view!=='biz'?`<span><b>בשורה התחתונה</b> (כולל מזומן ${money(x.cash)}${x.debts?' וחובות':''})</span><span class="v" style="color:${x.net<0?'var(--bad)':'var(--good)'}">${x.net<0?'מינוס ':''}${money(x.net)}</span>`:''})()}
       ${view!=='biz'&&debtsTotal()>0?`<span><b>כולל חובות לאנשים</b> (${money(debtsTotal())})</span><span class="v" style="color:var(--bad)">${real-debtsTotal()<0?'מינוס ':''}${money(real-debtsTotal())}</span>`:''}
       ${since!==null?`<span>מאז שהתחלנו (${start.slice(8)}/${start.slice(5,7)})</span><span class="v" style="color:${since>=0?'var(--good)':'var(--bad)'}">${since>=0?'+':'−'}${money(since)} ${since>=0?'📈':'📉'}</span>`:''}
       <span>מתחילת החודש</span><span class="v" style="color:${now-mStart>=0?'var(--good)':'var(--bad)'}">${now-mStart>=0?'+':'−'}${money(now-mStart)}</span>
@@ -1460,12 +1465,12 @@ function toDraft(e,src){
   else if(d.type==='expense'){d.acc=acc||(e.cat&&catOf('expense',e.cat).acc==='biz'?'biz':'home');
     d.card=S.cards.some(c=>c.id===e.card)?e.card:null;d.pay=d.card?'credit':(PAY[e.pay]&&!PAY[e.pay].hidden?e.pay:null)}
   else if(d.type==='transfer'){d.acc=acc||'biz';d.to=other(d.acc)}
-  else{d.accHint=acc;d.acc=ia==='ask'?null:(acc||ia)}
+  else{d.accHint=acc;d.acc=acc||null}
   fixCat(d);return d}
 const cardsFor=acc=>S.cards.filter(c=>c.acc===acc).concat(S.cards.filter(c=>c.acc!==acc));
 function nextQ(d){
   if(!d.amount)return{k:'amount',q:'כמה כסף?'};
-  if(['income','deposit','withdraw'].includes(d.type)&&!d.acc)return{k:'acc',q:d.type==='income'?'לאיזה חשבון נכנסת ההכנסה?':d.type==='deposit'?'לאיזה חשבון הפקדת?':'מאיזה חשבון משכת?',
+  if(['income','deposit','withdraw'].includes(d.type)&&!d.acc)return{k:'acc',q:d.type==='income'?'לאיזה חשבון נכנסת ההכנסה?':d.type==='deposit'?'לאיזה חשבון בנק הפקדת?':'מאיזה חשבון בנק משכת?',
     opts:[['biz','🧰 עסקי'+(d.accHint==='biz'?' (נראה לי)':'')],['home','🏠 משותף'+(d.accHint==='home'?' (נראה לי)':'')]]};
   if(d.type==='income'&&d.cash===null)return{k:'cash',q:'הכסף כבר הופקד לבנק, או שהוא אצלך בארנק?',opts:[[false,'🏦 הופקד / בבנק'],[true,'👛 בארנק (מזומן)']]};
   if(d.type==='expense'&&!d.pay)return{k:'pay',q:'איך שילמת?',opts:[['cash','💵 מזומן'],...cardsFor(d.acc).map(c=>['card:'+c.id,'💳 '+c.name]),['bit','📱 ביט'],['transfer','🏦 העברה / הו"ק']]};
@@ -1757,7 +1762,7 @@ async function firstLoad(canWrite,localS){
 }
 
 applyTheme();render();initCloud();
-const APP_V='2026-11-28j';
+const APP_V='2026-11-28l';
 if(/\.web\.app$|firebaseapp\.com$/.test(location.hostname)){setTimeout(()=>{
   fetch('https://raw.githubusercontent.com/Michaelhajaj/Michael/refs/heads/claude/professional-plaster-website-nqz53v/budget/index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(h=>{
     if(!h||h.indexOf('</html>')<0)return;const m=h.match(/const APP_V='([^']+)'/);if(!m||m[1]<=APP_V)return;
