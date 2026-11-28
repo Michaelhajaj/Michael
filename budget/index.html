@@ -719,7 +719,8 @@ let form={};
 
 const catOf=(type,id)=>(S.cats[type]||[]).find(c=>c.id===id)||{id,name:'(נמחקה)',icon:'❔',missing:true};
 const catsFor=(type,acc)=>S.cats[type].filter(c=>c.acc===acc||c.acc==='both');
-const cardName=id=>(S.cards.find(c=>c.id===id)||{}).name||'';
+const cardLbl=c=>c?(c.name||'')+(c.last4?' '+c.last4:''):'';
+const cardName=id=>cardLbl(S.cards.find(c=>c.id===id));
 const accPill=a=>ACC[a]?`<span class="pill ${a}">${ACC[a].i} ${ACC[a].n}</span>`:'';
 
 // ---------- calculations ----------
@@ -887,7 +888,7 @@ function renderList(){
   const fc=$('#fCat'),fp=$('#fPay');const cv=fc.value,pv=fp.value;
   const vc=t=>view==='all'?S.cats[t]:catsFor(t,view);
   fc.innerHTML='<option value="">כל הקטגוריות</option>'+[...vc('expense').map(c=>['expense',c]),...vc('income').map(c=>['income',c])].map(([t,c])=>`<option value="${t}:${esc(c.id)}">${esc(c.icon)} ${esc(c.name)}</option>`).join('');
-  fp.innerHTML='<option value="">כל אמצעי התשלום</option>'+Object.entries(PAY).map(([k,p])=>`<option value="${k}">${p.i} ${p.n}</option>`).join('')+S.cards.map(c=>`<option value="card:${esc(c.id)}">💳 ${esc(c.name)}</option>`).join('');
+  fp.innerHTML='<option value="">כל אמצעי התשלום</option>'+Object.entries(PAY).map(([k,p])=>`<option value="${k}">${p.i} ${p.n}</option>`).join('')+S.cards.map(c=>`<option value="card:${esc(c.id)}">💳 ${esc(cardLbl(c))}</option>`).join('');
   fc.value=cv;fp.value=pv;
   const fw=$('#fWho'),wv=fw.value;fw.innerHTML='<option value="">כל בני הבית</option>'+Object.entries(people()).map(([k,x])=>`<option value="${esc(k)}">👤 ${esc(x.name)}</option>`).join('');fw.value=wv;fw.hidden=!multi();
   const q=$('#fSearch').value.trim(),ft=$('#fType').value;
@@ -925,7 +926,7 @@ function renderCards(){
       const next=-fut.filter(e=>e[0]===nd).reduce((s,e)=>s+e[1],0),owed=-fut.reduce((s,e)=>s+e[1],0);return{nd,next,owed,free:c.limit?c.limit-owed:null}};
     const rows=cards.map(c=>[c,info(c)]);const totNext=rows.reduce((s,[,i])=>s+i.next,0);
     $('#cardTable').innerHTML=`<table><tr><th>כרטיס</th><th>4 ספרות</th><th>חשבון</th><th class="num">חיוב קרוב</th><th>תאריך</th><th class="num">פנוי במסגרת</th></tr>
-    ${rows.map(([c,i])=>`<tr><td>💳 ${esc(c.name)}${c.immediate?'<span class="h">חיוב מיידי</span>':''}</td><td style="font-variant-numeric:tabular-nums">${esc(c.last4||'—')}</td><td>${accPill(c.acc)}</td><td class="num">${c.immediate?'—':money(i.next)}</td><td>${c.immediate||!i.nd?'—':i.nd.slice(8)+'/'+i.nd.slice(5,7)}</td><td class="num">${i.free==null?'—':money(i.free)}</td></tr>`).join('')}
+    ${rows.map(([c,i])=>`<tr><td>💳 ${esc(cardLbl(c))}${c.immediate?'<span class="h">חיוב מיידי</span>':''}</td><td style="font-variant-numeric:tabular-nums">${esc(c.last4||'—')}</td><td>${accPill(c.acc)}</td><td class="num">${c.immediate?'—':money(i.next)}</td><td>${c.immediate||!i.nd?'—':i.nd.slice(8)+'/'+i.nd.slice(5,7)}</td><td class="num">${i.free==null?'—':money(i.free)}</td></tr>`).join('')}
     <tr class="tot"><td>סה"כ</td><td></td><td></td><td class="num">${money(totNext)}</td><td></td><td></td></tr></table>
     <p class="muted" style="font-size:13px;margin:8px 0 0">את "החיוב הקרוב" מעדכנים בהגדרות ← כרטיסי האשראי, לפי האפליקציה של חברת האשראי. קניות באשראי שנרשמות כאן מתווספות אליו אוטומטית.</p>`}
 
@@ -986,7 +987,7 @@ function openForm(t,preset){
   $('#iFixed').checked=t?!!t.fixed:false;$('#iPlanned').checked=t?!!t.planned:false;
   $('#iInst').value=p.inst||1;$('#iInstCur').value=1;$('#iInstMode').value='total';
   $('#iFrom').value=t&&t.type==='transfer'?t.acc:'biz';$('#iTo').value=t&&t.type==='transfer'?t.to:'home';
-  $('#iCard').innerHTML=S.cards.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} (${ACC[c.acc].n})</option>`).join('')||'<option value="">אין כרטיסים – הוסף בהגדרות</option>';
+  $('#iCard').innerHTML=S.cards.map(c=>`<option value="${esc(c.id)}">${esc(cardLbl(c))} (${ACC[c.acc].n})</option>`).join('')||'<option value="">אין כרטיסים – הוסף בהגדרות</option>';
   if(t&&t.card)$('#iCard').value=t.card;else pickCard();
   paintForm();$('#modal').classList.add('on');setTimeout(()=>$('#iAmount').focus(),50);
 }
@@ -1174,7 +1175,7 @@ function doImport(){
   toast(`יובאו ${n} תנועות ✓`);
 }
 function impSrcOptions(){const acc=$('#impAcc').value,v=$('#impSrc').value;
-  $('#impSrc').innerHTML=`<option value="bank">🏦 תנועות בחשבון הבנק</option>`+S.cards.filter(c=>c.acc===acc).concat(S.cards.filter(c=>c.acc!==acc)).map(c=>`<option value="${esc(c.id)}">💳 ${esc(c.name)}</option>`).join('');
+  $('#impSrc').innerHTML=`<option value="bank">🏦 תנועות בחשבון הבנק</option>`+S.cards.filter(c=>c.acc===acc).concat(S.cards.filter(c=>c.acc!==acc)).map(c=>`<option value="${esc(c.id)}">💳 ${esc(cardLbl(c))}</option>`).join('');
   if([...$('#impSrc').options].some(o=>o.value===v))$('#impSrc').value=v}
 $('#impAcc').onchange=()=>{impSrcOptions();if(imp){imp.acc=$('#impAcc').value;buildRows();renderImport()}};
 $('#impSrc').onchange=()=>{if(imp){imp.src=$('#impSrc').value;imp.sign=imp.src==='bank'?'negExp':'posExp';buildRows();renderImport()}};
@@ -1473,8 +1474,8 @@ function nextQ(d){
   if(['income','deposit','withdraw'].includes(d.type)&&!d.acc)return{k:'acc',q:d.type==='income'?'לאיזה חשבון נכנסת ההכנסה?':d.type==='deposit'?'לאיזה חשבון בנק הפקדת?':'מאיזה חשבון בנק משכת?',
     opts:[['biz','🧰 עסקי'+(d.accHint==='biz'?' (נראה לי)':'')],['home','🏠 משותף'+(d.accHint==='home'?' (נראה לי)':'')]]};
   if(d.type==='income'&&d.cash===null)return{k:'cash',q:'הכסף כבר הופקד לבנק, או שהוא אצלך בארנק?',opts:[[false,'🏦 הופקד / בבנק'],[true,'👛 בארנק (מזומן)']]};
-  if(d.type==='expense'&&!d.pay)return{k:'pay',q:'איך שילמת?',opts:[['cash','💵 מזומן'],...cardsFor(d.acc).map(c=>['card:'+c.id,'💳 '+c.name]),['bit','📱 ביט'],['transfer','🏦 העברה / הו"ק']]};
-  if(d.type==='expense'&&d.pay==='credit'&&!d.card&&S.cards.length){if(S.cards.length===1){d.card=S.cards[0].id;return null}return{k:'card',q:'באיזה כרטיס?',opts:cardsFor(d.acc).map(c=>[c.id,'💳 '+c.name])}}
+  if(d.type==='expense'&&!d.pay)return{k:'pay',q:'איך שילמת?',opts:[['cash','💵 מזומן'],...cardsFor(d.acc).map(c=>['card:'+c.id,'💳 '+cardLbl(c)]),['bit','📱 ביט'],['transfer','🏦 העברה / הו"ק']]};
+  if(d.type==='expense'&&d.pay==='credit'&&!d.card&&S.cards.length){if(S.cards.length===1){d.card=S.cards[0].id;return null}return{k:'card',q:'באיזה כרטיס?',opts:cardsFor(d.acc).map(c=>[c.id,'💳 '+cardLbl(c)])}}
   return null}
 function answer(d,k,v){if(k==='amount')d.amount=r2(+v);else if(k==='acc'){d.acc=v;fixCat(d)}else if(k==='cash')d.cash=v;
   else if(k==='pay'){if(String(v).startsWith('card:')){d.pay='credit';d.card=v.slice(5)}else d.pay=v}else if(k==='card')d.card=v}
@@ -1762,7 +1763,7 @@ async function firstLoad(canWrite,localS){
 }
 
 applyTheme();render();initCloud();
-const APP_V='2026-11-28l';
+const APP_V='2026-11-28m';
 if(/\.web\.app$|firebaseapp\.com$/.test(location.hostname)){setTimeout(()=>{
   fetch('https://raw.githubusercontent.com/Michaelhajaj/Michael/refs/heads/claude/professional-plaster-website-nqz53v/budget/index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(h=>{
     if(!h||h.indexOf('</html>')<0)return;const m=h.match(/const APP_V='([^']+)'/);if(!m||m[1]<=APP_V)return;
