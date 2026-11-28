@@ -1213,7 +1213,7 @@ function avgMonthlyNet(accs){const t=today(),m0=ym(t);let s=0;
   for(let i=1;i<=3;i++){const m=addM(m0,-i);for(const A of accs)for(const [dt,x] of bankEffects(A))if(ym(dt)===m)s+=x}return s/3}
 function bankSnapshot(accs){const t=today();const now=balanceOn(accs,t);let ahead=0;
   for(const A of accs)for(const e of bankEffects(A))if(e[3]===1&&e[0]>t)ahead+=-e[1];
-  const debts=view==='biz'?0:debtsTotal();const w=view==='biz'?{b:0,any:false}:walletOf(undefined);return{now,real:r2(now-ahead),ahead,debts,cash:w.any?w.b:0,hasCash:w.any,full:r2(now-ahead-debts)}}
+  const debts=view==='biz'?0:debtsTotal();const w=walletOf(undefined);return{now,real:r2(now-ahead),ahead,debts,cash:w.any?w.b:0,hasCash:w.any,full:r2(now-ahead-debts)}}
 function paintNow(){const b=$('#nowBar');const accs=bankAccs();
   if(!accs.length){b.className='nowbar empty';b.innerHTML='🏦 <b>כמה יש בבנק עכשיו?</b> <span class="sub2">לחץ כדי להזין יתרה, והמצב יופיע כאן תמיד</span>';return}
   const x=bankSnapshot(accs);const lbl=view==='all'?'בבנק עכשיו':'בבנק ('+ACC[view].n+')';
@@ -1360,7 +1360,7 @@ function renderWallet(){if(typingIn('#walletBox'))return;
   const setForm=`<div class="bank-set" id="walSet" ${walFormOpen?'':'hidden'}><div class="flex"><span>כמה מזומן יש לך${multi()?' ('+esc(pName(me))+')':''} בארנק עכשיו?</span>
     <input type="number" id="walAmt" inputmode="decimal" min="0" step="1" placeholder="סכום ₪" aria-label="כמה מזומן בארנק" style="max-width:130px;margin:0"></div>
     <div class="btns" style="margin-top:8px"><button class="btn small" type="button" id="walSave">שמור</button><button class="btn small ghost" type="button" id="walCancel">ביטול</button></div></div>`;
-  if(!all.any){box.innerHTML=view==='biz'?'':`<div class="card wallet-card"><div class="flex"><h2 style="margin:0">👛 מזומן בארנק</h2><button class="btn small ghost right" type="button" id="walEdit">✏️ כמה יש לי בארנק</button></div>${setForm}</div>`;bindWallet();return}
+  if(!all.any){box.innerHTML=`<div class="card wallet-card"><div class="flex"><h2 style="margin:0">👛 מזומן בארנק</h2><button class="btn small ghost right" type="button" id="walEdit">✏️ כמה יש לי בארנק</button></div>${setForm}</div>`;bindWallet();return}
   let cin=0,cout=0,dep=0,wd=0;
   for(const t of monthTx(cur)){if(t.type==='income'&&t.cash)cin+=t.amount;else if(t.type==='expense'&&t.pay==='cash')cout+=t.amount;else if(t.type==='deposit')dep+=t.amount;else if(t.type==='withdraw')wd+=t.amount}
   const per=multi()?Object.keys(people()).map(k=>[k,walletOf(k,cur)]).filter(([,w])=>w.any):[];
@@ -1756,7 +1756,7 @@ async function firstLoad(canWrite,localS){
 }
 
 applyTheme();render();initCloud();
-const APP_V='2026-11-28h';
+const APP_V='2026-11-28i';
 if(/\.web\.app$|firebaseapp\.com$/.test(location.hostname)){setTimeout(()=>{
   fetch('https://raw.githubusercontent.com/Michaelhajaj/Michael/refs/heads/claude/professional-plaster-website-nqz53v/budget/index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(h=>{
     if(!h||h.indexOf('</html>')<0)return;const m=h.match(/const APP_V='([^']+)'/);if(!m||m[1]<=APP_V)return;
