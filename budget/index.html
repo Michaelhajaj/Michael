@@ -722,9 +722,10 @@ const accPill=a=>ACC[a]?`<span class="pill ${a}">${ACC[a].i} ${ACC[a].n}</span>`
 
 // ---------- calculations ----------
 function totals(m,v=view){
-  let inc=0,incP=0,exp=0,expP=0,tin=0,tout=0;const tx=[];
+  let inc=0,incP=0,exp=0,expP=0,tin=0,tout=0,debtPay=0;const tx=[];
   for(const t of monthTx(m)){
     if(t.type==='deposit'||t.type==='withdraw')continue;
+    if(t.debt&&t.type==='expense'){if(v==='all'||t.acc===v)debtPay+=t.amount;continue}
     if(t.type==='transfer'){if(v!=='all'){if(t.to===v){tin+=t.amount;tx.push(t)}if(t.acc===v){tout+=t.amount;tx.push(t)}}continue}
     if(v!=='all'&&t.acc!==v)continue;tx.push(t);
     if(t.type==='income'){inc+=t.amount;if(t.planned)incP+=t.amount}else{exp+=t.amount;if(t.planned)expP+=t.amount}
@@ -734,10 +735,10 @@ function totals(m,v=view){
   if(v!=='biz'){const fx=st.savingsFixed!=null&&st.savingsFixed!=='';const base=v==='home'?inc+tin-tout:inc;
     saving=fx&&v==='all'?Math.min(+st.savingsFixed,Math.max(flow,0)):Math.max(base,0)*(+st.savingsPct||0)/100}
   const M=maaserInfo(m);const maaserDue=(v!=='biz'&&st.maaserOn)?Math.max(M.total,0):0;
-  return{inc,incP,exp,expP,tin,tout,profit,flow,saving,M,maaserDue,left:flow-saving-maaserDue,tx};
+  return{inc,incP,exp,expP,tin,tout,profit,flow,saving,M,maaserDue,left:flow-saving-maaserDue,tx,debtPay};
 }
 function maaserMonth(m){let inc=0,bexp=0,given=0;
-  for(const t of monthTx(m)){if(t.type==='income'){if(!catOf('income',t.cat).nm)inc+=t.amount}else if(t.type==='expense'){if(t.cat==='maaser')given+=t.amount;else if(t.acc==='biz')bexp+=t.amount}}
+  for(const t of monthTx(m)){if(t.type==='income'){if(!catOf('income',t.cat).nm)inc+=t.amount}else if(t.type==='expense'&&!t.debt){if(t.cat==='maaser')given+=t.amount;else if(t.acc==='biz')bexp+=t.amount}}
   const base=S.settings.maaserBase==='gross'?inc:inc-bexp;
   return{inc,bexp,base,owed:Math.max(base,0)*(+S.settings.maaserPct||0)/100,given}}
 function firstMonth(){let f=null;for(const m in monthIdx())if(!f||m<f)f=m;return f}
@@ -783,7 +784,7 @@ function renderDash(){
   const stat=(k,c,v,n,col)=>`<div class="stat"><div class="k"><i style="background:${c}"></i>${k}</div><div class="v"${col?` style="color:${col}"`:''}>${v}</div><div class="n">${n}</div></div>`;
   const pc=T.profit>=0?'var(--good)':'var(--bad)';
   let h=stat('הכנסות','var(--income)',money(T.inc),T.incP?`מתוכן ${money(T.incP)} עוד צפויות`:'הכל התקבל')+
-    stat('הוצאות','var(--expense)',money(T.exp),T.expP?`מתוכן ${money(T.expP)} עוד צפויות`:`${T.tx.filter(t=>t.type==='expense').length} הוצאות`)+
+    stat('הוצאות','var(--expense)',money(T.exp),(T.expP?`מתוכן ${money(T.expP)} עוד צפויות`:`${T.tx.filter(t=>t.type==='expense').length} הוצאות`)+(T.debtPay?` · לא כולל החזרי חובות (${money(T.debtPay)})`:''))+
     stat(T.profit>=0?'רווח נטו':'הפסד',pc,sgn(T.profit)+money(T.profit),view==='all'?'הכנסות פחות הוצאות, בשני החשבונות':(T.tin||T.tout)?`עם העברות: ${sgn(T.flow)}${money(T.flow)}`:'הכנסות פחות הוצאות',pc);
   if(view==='biz'){
     h+=stat('הועבר לחשבון המשותף','var(--save)',money(T.tout),T.tin?`והועבר לעסק ${money(T.tin)}`:'העברות מהעסק הביתה')+
@@ -1212,7 +1213,7 @@ function avgMonthlyNet(accs){const t=today(),m0=ym(t);let s=0;
   for(let i=1;i<=3;i++){const m=addM(m0,-i);for(const A of accs)for(const [dt,x] of bankEffects(A))if(ym(dt)===m)s+=x}return s/3}
 function bankSnapshot(accs){const t=today();const now=balanceOn(accs,t);let ahead=0;
   for(const A of accs)for(const e of bankEffects(A))if(e[3]===1&&e[0]>t)ahead+=-e[1];
-  const debts=view==='biz'?0:debtsTotal();return{now,real:r2(now-ahead),ahead,debts,full:r2(now-ahead-debts)}}
+  const debts=view==='biz'?0:debtsTotal();const w=view==='biz'?{b:0,any:false}:walletOf(undefined);return{now,real:r2(now-ahead),ahead,debts,cash:w.any?w.b:0,hasCash:w.any,full:r2(now-ahead-debts)}}
 function paintNow(){const b=$('#nowBar');const accs=bankAccs();
   if(!accs.length){b.className='nowbar empty';b.innerHTML='🏦 <b>כמה יש בבנק עכשיו?</b> <span class="sub2">לחץ כדי להזין יתרה, והמצב יופיע כאן תמיד</span>';return}
   const x=bankSnapshot(accs);const lbl=view==='all'?'בבנק עכשיו':'בבנק ('+ACC[view].n+')';
@@ -1220,6 +1221,7 @@ function paintNow(){const b=$('#nowBar');const accs=bankAccs();
   b.innerHTML=`<span>🏦 ${lbl}:</span><span class="main">${x.now<0?'מינוס ':''}${money(x.now)}</span>`+
     (x.ahead>0?`<span class="sub2">אחרי אשראי: <b>${x.real<0?'מינוס ':''}${money(x.real)}</b></span>`:'')+
     (x.debts>0?`<span class="sub2">+ חובות לאנשים: <b>${money(x.debts)}</b></span>`:'')+
+    (x.hasCash?`<span class="sub2">👛 בארנק: <b>${x.cash<0?'מינוס ':''}${money(x.cash)}</b></span>`:'')+
     (view==='all'&&accs.length<2?`<span class="sub2">(רק ${ACC[accs[0]].n})</span>`:'')}
 $('#nowBar').onclick=()=>{showView('dash');setTimeout(()=>{const bx=$('#bankBox');bx.scrollIntoView({behavior:'smooth',block:'start'});if(!bankAccs().length){const f=$('#bankSet');if(f){f.hidden=false;const i=f.querySelector('.bamt');if(i)i.focus()}}},50)};
 const typingIn=sel=>{const a=document.activeElement;return !!(a&&a.closest&&a.closest(sel)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))};
@@ -1339,21 +1341,27 @@ async function checkHashImport(){const m=location.hash.match(/^#debts=([A-Za-z0-
 }
 
 // ---------- wallet: cash that hasn't reached the bank ----------
-function walletOf(pid,upto){let b=0,any=false;
-  for(const t of S.tx){if(upto&&ym(t.date)>upto)continue;if(pid!==undefined&&(t.by||'')!==(pid||''))continue;
+function walletOf(pid,upto){let b=0,any=false;const W=(S.settings&&S.settings.wallet)||{};
+  for(const k in W){if(pid!==undefined&&k!==(pid||''))continue;if(upto&&ym(W[k].date)>upto)continue;b+=+W[k].amount||0;any=true}
+  for(const t of S.tx){if(upto&&ym(t.date)>upto)continue;const who=t.by||'';if(pid!==undefined&&who!==(pid||''))continue;
+    const an=W[who];if(an&&t.date<=an.date)continue;
     if(t.type==='income'&&t.cash){b+=t.amount;any=true}
     else if(t.type==='expense'&&t.pay==='cash'){b-=t.amount;any=true}
     else if(t.type==='deposit'){b-=t.amount;any=true}
     else if(t.type==='withdraw'){b+=t.amount;any=true}}
   return{b:r2(b),any}}
-function renderWallet(){
+function renderWallet(){if(typingIn('#walletBox'))return;
   const box=$('#walletBox');if(view==='biz'&&false)return;
-  const all=walletOf(undefined,cur);if(!all.any){box.innerHTML='';return}
+  const all=walletOf(undefined,cur);
+  const setForm=`<div class="bank-set" id="walSet" ${walFormOpen?'':'hidden'}><div class="flex"><span>כמה מזומן יש לך${multi()?' ('+esc(pName(me))+')':''} בארנק עכשיו?</span>
+    <input type="number" id="walAmt" inputmode="decimal" min="0" step="1" placeholder="סכום ₪" aria-label="כמה מזומן בארנק" style="max-width:130px;margin:0"></div>
+    <div class="btns" style="margin-top:8px"><button class="btn small" type="button" id="walSave">שמור</button><button class="btn small ghost" type="button" id="walCancel">ביטול</button></div></div>`;
+  if(!all.any){box.innerHTML=view==='biz'?'':`<div class="card wallet-card"><div class="flex"><h2 style="margin:0">👛 מזומן בארנק</h2><button class="btn small ghost right" type="button" id="walEdit">✏️ כמה יש לי בארנק</button></div>${setForm}</div>`;bindWallet();return}
   let cin=0,cout=0,dep=0,wd=0;
   for(const t of monthTx(cur)){if(t.type==='income'&&t.cash)cin+=t.amount;else if(t.type==='expense'&&t.pay==='cash')cout+=t.amount;else if(t.type==='deposit')dep+=t.amount;else if(t.type==='withdraw')wd+=t.amount}
   const per=multi()?Object.keys(people()).map(k=>[k,walletOf(k,cur)]).filter(([,w])=>w.any):[];
   const leak=cin>0&&cout>0?Math.min(100,Math.round(cout/cin*100)):0;
-  box.innerHTML=`<div class="card wallet-card"><h2>👛 מזומן בארנק</h2>
+  box.innerHTML=`<div class="card wallet-card"><div class="flex"><h2 style="margin:0">👛 מזומן בארנק</h2><button class="btn small ghost right" type="button" id="walEdit">✏️ כמה יש לי בארנק</button></div>${setForm}
     <div class="mrows">
       <span class="big">מזומן שעוד לא הופקד לבנק</span><span class="v big">${sgn(all.b)}${money(all.b)}</span>
       ${per.map(([k,w])=>`<span><span class="dotc" style="--pc:${esc(people()[k].color)}"></span>אצל ${esc(pName(k))}</span><span class="v">${sgn(w.b)}${money(w.b)}</span>`).join('')}
@@ -1365,7 +1373,15 @@ function renderWallet(){
     ${leak>=30&&cin>dep?`<p style="margin:0 0 10px;font-size:14px">⚠️ ${leak}% מהמזומן שנכנס החודש כבר יצא לפני שהגיע לבנק.</p>`:''}
     ${all.b<0?`<p class="muted" style="margin:0 0 10px;font-size:13.5px">יצא יותר מזומן ממה שנרשם שנכנס. אם משכת מכספומט, כתוב למעלה "משכתי 500".</p>`:''}
     <div class="btns"><button class="btn small" data-qfill="הפקדתי ${all.b>0?Math.round(all.b)+' ':''}מזומן לבנק">🏦 הפקדתי לבנק</button><button class="btn small ghost" data-qfill="משכתי  מהכספומט">👛 משכתי מזומן</button></div></div>`;
+  bindWallet();
 }
+let walFormOpen=false;
+function bindWallet(){
+  const e=$('#walEdit');if(e)e.onclick=()=>{walFormOpen=!walFormOpen;$('#walSet').hidden=!walFormOpen;if(walFormOpen)$('#walAmt').focus()};
+  const c=$('#walCancel');if(c)c.onclick=()=>{walFormOpen=false;$('#walSet').hidden=true};
+  const s=$('#walSave');if(s)s.onclick=()=>{try{document.activeElement.blur()}catch(x){}const v=parseFloat($('#walAmt').value);
+    if(isNaN(v)||v<0){toast('כתוב כמה מזומן יש בארנק');return}if(readOnly){toast('🔒 אין הרשאת עריכה');return}
+    S.settings=Object.assign({},S.settings,{wallet:Object.assign({},S.settings.wallet||{},{[me||'']:{amount:r2(v),date:today()}})});walFormOpen=false;save();render();toast('המזומן בארנק עודכן ✓')}}
 
 // ---------- quick entry: write in words, Claude fills the details ----------
 let sampleFn,sampleOff=false;
@@ -1736,7 +1752,7 @@ async function firstLoad(canWrite,localS){
 }
 
 applyTheme();render();initCloud();
-const APP_V='2026-11-28f';
+const APP_V='2026-11-28g';
 if(/\.web\.app$|firebaseapp\.com$/.test(location.hostname)){setTimeout(()=>{
   fetch('https://raw.githubusercontent.com/Michaelhajaj/Michael/refs/heads/claude/professional-plaster-website-nqz53v/budget/index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(h=>{
     if(!h||h.indexOf('</html>')<0)return;const m=h.match(/const APP_V='([^']+)'/);if(!m||m[1]<=APP_V)return;
