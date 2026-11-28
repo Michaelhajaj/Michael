@@ -233,6 +233,13 @@ ol.steps{padding-inline-start:20px;margin:8px 0;font-size:14.5px}
 .debts{display:flex;flex-direction:column;gap:8px}
 .debt{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .debt.done{opacity:.6}
+.nowbar{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;width:100%;border:0;border-radius:12px;padding:8px 12px;margin-bottom:8px;cursor:pointer;text-align:start;background:var(--bad-bg);color:var(--ink);font-size:13.5px}
+.nowbar.plus{background:var(--good-bg)}
+.nowbar.empty{background:var(--surface-2)}
+.nowbar .main{font-size:18px;font-weight:800;color:var(--bad);letter-spacing:-.2px}
+.nowbar.plus .main{color:var(--good)}
+.nowbar .sub2{color:var(--ink-2)}
+.nowbar .sub2 b{color:var(--ink)}
 .bankhead .bigline{font-size:24px;font-weight:800;letter-spacing:-.3px}
 ol.steps li{margin-bottom:6px}
 </style>
@@ -250,6 +257,7 @@ ol.steps li{margin-bottom:6px}
         <button id="nextM" aria-label="חודש הבא">‹</button>
       </div>
     </div>
+    <button class="nowbar" id="nowBar" type="button" aria-label="המצב בבנק עכשיו"></button>
     <div class="accsw" id="accsw" aria-label="איזה חשבון להציג">
       <button data-a="all">📊 הכל</button>
       <button data-a="home">🏠 משותף</button>
@@ -748,7 +756,7 @@ const yes=(msg,ok='כן, מחק')=>ask(msg,[[ok,true,'danger'],['ביטול',fal
 function render(){
   $('#mLabel').textContent=mName(cur);
   $$('#accsw button').forEach(b=>b.classList.toggle('on',b.dataset.a===view));
-  paintMe();
+  paintMe();paintNow();
   renderDash();renderList();renderCards();if(!$('#v-budget').contains(document.activeElement))renderBudget();
 }
 
@@ -1195,6 +1203,18 @@ function series(accs,from,to){const eff=accs.map(A=>[A,bankEffects(A)]);const pt
     for(const [dt,x] of E){if(dt>an.date&&dt<=d)v+=x;else if(dt<=an.date&&dt>d)v-=x}}pts.push([d,r2(v)])}return pts}
 function avgMonthlyNet(accs){const t=today(),m0=ym(t);let s=0;
   for(let i=1;i<=3;i++){const m=addM(m0,-i);for(const A of accs)for(const [dt,x] of bankEffects(A))if(ym(dt)===m)s+=x}return s/3}
+function bankSnapshot(accs){const t=today();const now=balanceOn(accs,t);let ahead=0;
+  for(const A of accs)for(const e of bankEffects(A))if(e[3]===1&&e[0]>t)ahead+=-e[1];
+  const debts=view==='biz'?0:debtsTotal();return{now,real:r2(now-ahead),ahead,debts,full:r2(now-ahead-debts)}}
+function paintNow(){const b=$('#nowBar');const accs=bankAccs();
+  if(!accs.length){b.className='nowbar empty';b.innerHTML='🏦 <b>כמה יש בבנק עכשיו?</b> <span class="sub2">לחץ כדי להזין יתרה, והמצב יופיע כאן תמיד</span>';return}
+  const x=bankSnapshot(accs);const lbl=view==='all'?'בבנק עכשיו':'בבנק ('+ACC[view].n+')';
+  b.className='nowbar'+(x.now>=0?' plus':'');
+  b.innerHTML=`<span>🏦 ${lbl}:</span><span class="main">${x.now<0?'מינוס ':''}${money(x.now)}</span>`+
+    (x.ahead>0?`<span class="sub2">אחרי אשראי: <b>${x.real<0?'מינוס ':''}${money(x.real)}</b></span>`:'')+
+    (x.debts>0?`<span class="sub2">+ חובות לאנשים: <b>${money(x.debts)}</b></span>`:'')+
+    (view==='all'&&accs.length<2?`<span class="sub2">(רק ${ACC[accs[0]].n})</span>`:'')}
+$('#nowBar').onclick=()=>{showView('dash');setTimeout(()=>{const bx=$('#bankBox');bx.scrollIntoView({behavior:'smooth',block:'start'});if(!bankAccs().length){const f=$('#bankSet');if(f){f.hidden=false;const i=f.querySelector('.bamt');if(i)i.focus()}}},50)};
 function renderBank(){
   const box=$('#bankBox');const accs=bankAccs();const want=view==='all'?['home','biz']:[view];
   const form=`<div class="bank-set" id="bankSet" ${accs.length?'hidden':''}>
@@ -1703,6 +1723,12 @@ async function firstLoad(canWrite,localS){
 }
 
 applyTheme();render();initCloud();
+const APP_V='2026-11-28c';
+if(/\.web\.app$|firebaseapp\.com$/.test(location.hostname)){setTimeout(()=>{
+  fetch('https://raw.githubusercontent.com/Michaelhajaj/Michael/refs/heads/claude/professional-plaster-website-nqz53v/budget/index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(h=>{
+    if(!h||h.indexOf('</html>')<0)return;const m=h.match(/const APP_V='([^']+)'/);if(!m||m[1]<=APP_V)return;
+    try{localStorage.setItem('budget-app-html',h)}catch(e){return}
+    if(!$('.modal.on')){toast('מתעדכן לגרסה חדשה…');setTimeout(()=>location.reload(),900)}}).catch(()=>{})},2500)}
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(renderDash,150)});
 })();
