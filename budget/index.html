@@ -620,6 +620,13 @@ ol.steps li{margin-bottom:6px}
 <script>
 (function(){
 'use strict';
+// If the hosting loader wrote this page into itself while still parsing, the old "loading" text stays on screen
+// and the page is half-built. Re-render cleanly once the parser is done.
+if(document.getElementById('msg')&&/\.web\.app$|firebaseapp\.com$/.test(location.hostname)){
+  let h=null;try{h=localStorage.getItem('budget-app-html')}catch(e){}
+  if(h){setTimeout(()=>{document.open();document.write(h);document.close()},0);return}
+  document.getElementById('msg').remove();
+}
 const KEY='budget-app-v1';
 const ACC={home:{n:'משותף',i:'🏠'},biz:{n:'עסקי',i:'🧰'}};
 const other=a=>a==='home'?'biz':'home';
@@ -1726,7 +1733,7 @@ async function firstLoad(canWrite,localS){
 }
 
 applyTheme();render();initCloud();
-const APP_V='2026-11-28c';
+const APP_V='2026-11-28d';
 if(/\.web\.app$|firebaseapp\.com$/.test(location.hostname)){setTimeout(()=>{
   fetch('https://raw.githubusercontent.com/Michaelhajaj/Michael/refs/heads/claude/professional-plaster-website-nqz53v/budget/index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(h=>{
     if(!h||h.indexOf('</html>')<0)return;const m=h.match(/const APP_V='([^']+)'/);if(!m||m[1]<=APP_V)return;
