@@ -1639,6 +1639,9 @@ async function goLocal(){backend='local';setSync('local');if(!me||!people()[me])
 async function initCloud(){
   if(window.claude&&typeof window.claude.use==='function'){
     let db=null,user=null;try{[db,user]=await Promise.all([claude.use('db'),claude.use('user')])}catch(e){}
+    const mv=document.createElement('a');mv.href='https://budget-dc351.web.app';mv.target='_blank';mv.rel='noopener';mv.className='status bad';mv.style.cssText='display:flex;margin-top:14px;text-decoration:none';
+    mv.innerHTML='<div class="ic">📲</div><div><b>האפליקציה עברה לכתובת חדשה</b><p>כל הנתונים המעודכנים (היתרות, הכרטיסים והחובות) נמצאים ב-<b>budget-dc351.web.app</b>. לחץ כאן כדי לפתוח. כאן יש גרסה ישנה.</p></div>';
+    $('main').prepend(mv);
     if(db&&user){const id=await user.id().catch(()=>null);
       if(id){let canWrite=null;try{canWrite=await user.can('data.write')}catch(e){}backend='claude';return startHouse(db,id,canWrite)}}
     return goLocal();
