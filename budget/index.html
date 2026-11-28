@@ -230,6 +230,9 @@ ol.steps{padding-inline-start:20px;margin:8px 0;font-size:14.5px}
 .cgrid input[type=number]{margin-top:2px;padding:8px}
 .cgrid .chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink)}
 @media (max-width:520px){.cgrid{grid-template-columns:1fr 1fr}}
+.debts{display:flex;flex-direction:column;gap:8px}
+.debt{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.debt.done{opacity:.6}
 .bankhead .bigline{font-size:24px;font-weight:800;letter-spacing:-.3px}
 ol.steps li{margin-bottom:6px}
 </style>
@@ -285,6 +288,7 @@ ol.steps li{margin-bottom:6px}
   <div id="bankBox"></div>
   <div id="maaserBox"></div>
   <div id="walletBox"></div>
+  <div id="debtBox"></div>
   <div class="card" id="accBox"></div>
   <div class="card" id="whoBox" hidden></div>
   <div class="card">
@@ -490,6 +494,8 @@ ol.steps li{margin-bottom:6px}
     <p>חיבור ישיר לבנק אפשרי רק לחברות עם רישיון. לכן הדרך כאן היא ייבוא קובץ: מורידים אקסל מאתר הבנק או חברת האשראי ומעלים בלשונית <b>ייבוא מהבנק</b>. האפליקציה זוכרת איזו קטגוריה בחרת לכל בית עסק, ובפעם הבאה תנחש לבד.</p>
     <h3>📈 הדרך לפלוס</h3>
     <p>כותבים פעם אחת כמה יש עכשיו בכל חשבון בנק (גם אם במינוס). מאותו רגע האפליקציה מחשבת את היתרה לבד לפי מה שנרשם: הכנסות שהופקדו, הוצאות, העברות, הפקדות מזומן, וחיובי אשראי ביום החיוב של כל כרטיס. הגרף מראה איך היתרה זזה, כמה חסר עד הפלוס, ומתי תצא מהמינוס בקצב הנוכחי. כדאי לעדכן את היתרה האמיתית מדי פעם, כדי שהחישוב יישאר מדויק.</p>
+    <h3>🤝 חובות לאנשים</h3>
+    <p>בסיכום יש כרטיס "חובות לאנשים". רושמים שם למי אתה חייב וכמה. כשמחזירים, לוחצים "💸 החזרתי": ההחזר נרשם כהוצאה, יורד מהיתרה בבנק, והחוב מתעדכן. חוב שהוחזר עד הסוף מסומן ✅.</p>
     <h3>הסיכום</h3>
     <div class="formula">רווח נטו = הכנסות − הוצאות</div>
     <div class="formula">נשאר לבזבז = רווח נטו − מעשרות שעוד לא ניתנו − חיסכון</div>
@@ -647,7 +653,7 @@ const sgn=v=>v<0?'−':'';
 // ---------- state ----------
 function migrate(s){
   s=s||{};s.tx=Array.isArray(s.tx)?s.tx:[];s.cards=Array.isArray(s.cards)?s.cards:[];s.rules=s.rules||{};s.settings=s.settings||{};
-  s.people=s.people&&typeof s.people==='object'?s.people:{};
+  s.people=s.people&&typeof s.people==='object'?s.people:{};s.debts=Array.isArray(s.debts)?s.debts:[];
   s.cats=s.cats||{};s.cats.expense=s.cats.expense||[];s.cats.income=s.cats.income||[];
   if(!s.cats.expense.length)s.cats.expense=[{id:'maaser',name:'מעשרות וצדקה',icon:'💝',budget:0,acc:'both'}].concat(DEF_EXP.map(([id,name,icon])=>({id,name,icon,budget:0,acc:'home'})),BIZ_EXP.map(([id,name,icon])=>({id,name,icon,budget:0,acc:'biz'})));
   if(!s.cats.income.length)s.cats.income=DEF_INC.map(([id,name,icon])=>({id,name,icon,acc:'home',nm:id==='refund'})).concat(BIZ_INC.map(([id,name,icon])=>({id,name,icon,acc:'biz'})));
@@ -791,7 +797,7 @@ function renderDash(){
     $('#giveMaaser').onclick=()=>openForm(null,{type:'expense',acc:'home',cat:'maaser',amount:M.total>0?r2(M.total):'',desc:'מעשרות'});
   }else $('#maaserBox').innerHTML='';
 
-  renderWallet();
+  renderWallet();renderDebts();
   if(view==='all'){
     const A=totals(cur,'home'),B=totals(cur,'biz');
     const row=(a,X)=>`<tr><td>${accPill(a)}</td><td class="num">${money(X.inc)}</td><td class="num">${money(X.exp)}</td><td class="num" style="color:${X.profit>=0?'var(--good)':'var(--bad)'}">${sgn(X.profit)}${money(X.profit)}</td><td class="num">${X.tin-X.tout>0?'+':sgn(X.tin-X.tout)}${money(X.tin-X.tout)}</td><td class="num" style="font-weight:700">${sgn(X.flow)}${money(X.flow)}</td></tr>`;
@@ -953,7 +959,7 @@ function applyTheme(){const t=S.settings.theme;if(t)document.documentElement.set
 function openForm(t,preset){
   const p=preset||{};
   form={editId:t?t.id:null,type:t?t.type:p.type||'expense',acc:t?t.acc:p.acc||(view==='all'?'home':view),cat:t?t.cat:p.cat||null,pay:t?t.pay||'credit':'credit'};
-  form.cash=t?!!t.cash:!!p.cash;
+  form.cash=t?!!t.cash:!!p.cash;form.debt=t?t.debt||null:p.debt||null;
   if(!t&&!p.acc&&form.type==='income'){const ia=incAccOf(me);form.acc=ia==='ask'?'biz':ia;form.cat=form.cat||incCatFor(form.acc)}
   $('#mTitle').textContent=t?'עריכת תנועה':form.cat==='maaser'?'💝 רישום מעשר / צדקה':'תנועה חדשה';
   $('#iAmount').value=t?t.amount:(p.amount??'');
@@ -997,6 +1003,7 @@ function submitForm(keepOpen){
   else{if(!form.cat){toast('בחר קטגוריה');return}
     base={type:form.type,acc:form.acc,cat:form.cat,desc:$('#iDesc').value.trim(),fixed:$('#iFixed').checked,planned:$('#iPlanned').checked};
     if(form.type==='income')base.cash=!!form.cash;
+    if(form.type==='expense'&&form.debt)base.debt=form.debt;
     if(form.type==='expense'){base.pay=form.pay;base.card=form.pay==='credit'?$('#iCard').value:''}}
   let msg=form.editId?'עודכן ✓':'נשמר ✓';
   if(form.editId){const t=S.tx.find(x=>x.id===form.editId);if(!t){toast('התנועה נמחקה בינתיים');closeForm();return}base.by=t.by||me;for(const k of ['cat','pay','card','to','cash'])delete t[k];Object.assign(t,base,{amount,date})}
@@ -1230,6 +1237,7 @@ function renderBank(){
     ${now<0?`<div class="mbar" style="background:var(--bad-bg)" role="img" aria-label="יצאת ${progress}% מהמינוס"><div style="width:${progress}%;background:var(--good)"></div></div><div class="muted" style="font-size:13px">יצאת כבר ${progress}% מהנקודה הכי נמוכה (${money(low)} מינוס)</div>`:''}
     <div class="mrows" style="margin-top:10px">
       ${cardsAhead>0?`<span><b>המצב האמיתי</b> (אחרי חיובי אשראי של ${money(cardsAhead)})</span><span class="v" style="color:${real<0?'var(--bad)':'var(--good)'}">${real<0?'מינוס ':''}${money(real)}</span>`:''}
+      ${view!=='biz'&&debtsTotal()>0?`<span><b>כולל חובות לאנשים</b> (${money(debtsTotal())})</span><span class="v" style="color:var(--bad)">${real-debtsTotal()<0?'מינוס ':''}${money(real-debtsTotal())}</span>`:''}
       ${since!==null?`<span>מאז שהתחלנו (${start.slice(8)}/${start.slice(5,7)})</span><span class="v" style="color:${since>=0?'var(--good)':'var(--bad)'}">${since>=0?'+':'−'}${money(since)} ${since>=0?'📈':'📉'}</span>`:''}
       <span>מתחילת החודש</span><span class="v" style="color:${now-mStart>=0?'var(--good)':'var(--bad)'}">${now-mStart>=0?'+':'−'}${money(now-mStart)}</span>
       <span>צפי לסוף החודש (כולל חיובי אשראי ותשלומים ידועים)</span><span class="v">${endM<0?'מינוס ':''}${money(endM)}</span>
@@ -1248,6 +1256,56 @@ function bindBank(){
       bank[r.dataset.bacc]={amount:neg?-Math.abs(v):Math.abs(v),date:today()};n++});
     if(!n){toast('כתוב את היתרה של לפחות חשבון אחד');return}S.settings.bank=bank;if(!S.settings.bankStart)S.settings.bankStart=today();save();render();toast('היתרה נשמרה ✓')};
   const e=$('#bankEdit');if(e)e.onclick=()=>{const f=$('#bankSet');f.hidden=!f.hidden;if(!f.hidden)f.querySelector('.bamt').focus()};
+}
+
+// ---------- debts to family and friends ----------
+const debtPaid=id=>S.tx.filter(t=>t.debt===id&&t.type==='expense').reduce((s,t)=>s+t.amount,0);
+const debtLeft=d=>Math.max(0,r2(d.amount-debtPaid(d.id)));
+const debtsOpen=()=>(S.debts||[]).filter(d=>debtLeft(d)>0);
+const debtsTotal=()=>debtsOpen().reduce((s,d)=>s+debtLeft(d),0);
+let debtEditing=null;
+function renderDebts(){
+  const box=$('#debtBox');if(view==='biz'){box.innerHTML='';return}
+  const all=S.debts||[];const open=debtsOpen(),closed=all.filter(d=>debtLeft(d)<=0);
+  const tot=all.reduce((s,d)=>s+d.amount,0),left=debtsTotal(),pct=tot?Math.round((tot-left)/tot*100):0;
+  const row=d=>{const l=debtLeft(d),p=debtPaid(d.id),pc=Math.min(100,Math.round(p/d.amount*100));
+    if(debtEditing===d.id)return`<div class="debt"><div class="flex"><input type="text" class="dn" value="${esc(d.name)}" maxlength="40" aria-label="שם" style="flex:1;margin:0"><input type="number" class="da" value="${d.amount}" min="0" step="1" aria-label="סכום" style="width:110px;margin:0"></div>
+      <div class="btns" style="margin-top:6px"><button class="btn small" type="button" data-dsave="${esc(d.id)}">שמור</button><button class="btn small ghost" type="button" data-dcancel="1">ביטול</button><button class="btn small danger" type="button" data-ddel="${esc(d.id)}">🗑️ מחק</button></div></div>`;
+    return`<div class="debt${l<=0?' done':''}"><div class="flex"><b>${esc(d.name)}</b><span class="right" style="font-variant-numeric:tabular-nums">${l>0?`נשאר <b>${money(l)}</b>`:'✅ הוחזר'}${p>0&&l>0?` <span class="muted" style="font-size:13px">מתוך ${money(d.amount)}</span>`:''}</span></div>
+      ${p>0&&l>0?`<div class="mbar" style="height:8px;margin:6px 0"><div style="width:${pc}%;background:var(--good)"></div></div>`:''}
+      <div class="btns" style="margin-top:6px">${l>0?`<button class="btn small" type="button" data-dpay="${esc(d.id)}">💸 החזרתי</button>`:''}<button class="btn small ghost" type="button" data-dedit="${esc(d.id)}">✏️</button></div></div>`};
+  box.innerHTML=`<div class="card"><div class="flex"><h2 style="margin:0">🤝 חובות לאנשים</h2><button class="btn small ghost right" type="button" id="debtAddBtn">+ חוב</button></div>
+    <div id="debtAdd" class="bank-set" hidden><div class="flex"><input type="text" id="dName" maxlength="40" placeholder="למי? למשל: דני" aria-label="למי חייב" style="flex:1;margin:0"><input type="number" id="dAmt" min="0" step="1" placeholder="סכום ₪" aria-label="סכום" style="width:110px;margin:0"></div>
+      <div class="btns" style="margin-top:8px"><button class="btn small" type="button" id="dSave">הוסף</button><button class="btn small ghost" type="button" id="dCancel">ביטול</button></div></div>
+    ${all.length?`<div class="mrows" style="margin:8px 0"><span class="big">סה"כ נשאר להחזיר</span><span class="v big" style="color:${left>0?'var(--bad)':'var(--good)'}">${left>0?money(left):'✅ 0'}</span>
+      ${tot>left?`<span>כבר החזרת</span><span class="v" style="color:var(--good)">${money(tot-left)} (${pct}%)</span>`:''}</div>
+      <div class="debts">${open.map(row).join('')}</div>
+      ${closed.length?`<details><summary>חובות שהוחזרו (${closed.length})</summary><div class="debts" style="margin-top:8px">${closed.map(row).join('')}</div></details>`:''}`
+    :'<p class="muted" style="margin:8px 0 0">אין חובות רשומים. לחץ "+ חוב" כדי להוסיף.</p>'}</div>`;
+}
+function addDebts(list){S.debts=(S.debts||[]).slice();let n=0;
+  for(const x of list){const name=String(x.name||'').trim().slice(0,40),amount=r2(+x.amount);if(!name||!(amount>0))continue;
+    if(S.debts.some(d=>d.name===name&&d.amount===amount))continue;S.debts.push({id:uid(),name,amount,date:today(),by:me});n++}
+  if(n){save();render()}return n}
+document.addEventListener('click',async e=>{const b=e.target.closest('#debtBox button');if(!b)return;
+  if(b.id==='debtAddBtn'){const f=$('#debtAdd');f.hidden=!f.hidden;if(!f.hidden)$('#dName').focus();return}
+  if(b.id==='dCancel'){$('#debtAdd').hidden=true;return}
+  if(b.id==='dSave'){if(readOnly){toast('🔒 אין הרשאת עריכה');return}const n=addDebts([{name:$('#dName').value,amount:$('#dAmt').value}]);if(n)toast('החוב נוסף ✓');else toast('כתוב שם וסכום');return}
+  if(b.dataset.dedit){debtEditing=b.dataset.dedit;renderDebts();return}
+  if(b.dataset.dcancel){debtEditing=null;renderDebts();return}
+  if(b.dataset.dsave){const r=b.closest('.debt'),d=S.debts.find(x=>x.id===b.dataset.dsave);const name=r.querySelector('.dn').value.trim(),amount=parseFloat(r.querySelector('.da').value);
+    if(!name||!(amount>0)){toast('כתוב שם וסכום');return}S.debts=S.debts.map(x=>x===d?Object.assign({},x,{name,amount:r2(amount)}):x);debtEditing=null;save();render();toast('עודכן ✓');return}
+  if(b.dataset.ddel){const d=S.debts.find(x=>x.id===b.dataset.ddel);if(!await yes(`למחוק את החוב ל${d.name}? החזרים שכבר נרשמו יישארו כהוצאות.`))return;S.debts=S.debts.filter(x=>x!==d);debtEditing=null;save();render();toast('נמחק');return}
+  if(b.dataset.dpay){const d=S.debts.find(x=>x.id===b.dataset.dpay);openForm(null,{type:'expense',acc:'home',cat:'loans',amount:debtLeft(d),desc:'החזר חוב – '+d.name,debt:d.id});
+    form.pay='cash';paintForm();toast('בדוק את הסכום ואיך החזרת, ולחץ שמור')}});
+// one-tap import from a private link: #debts=<base64 JSON [{name,amount}]>
+async function checkHashImport(){const m=location.hash.match(/^#debts=([A-Za-z0-9_\-+/=%]+)/);if(!m||readOnly)return;
+  let list;try{const b64=decodeURIComponent(m[1]).replace(/-/g,'+').replace(/_/g,'/');list=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64),c=>c.charCodeAt(0))))}catch(e){return}
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  if(!Array.isArray(list)||!list.length)return;
+  const lines=list.map(x=>`• ${x.name}: ${money(+x.amount)}`).join('\n');
+  if(!await ask(`להוסיף ${list.length} חובות?\n${lines}`,[['כן, הוסף',true,''],['לא',false,'ghost']]))return;
+  const n=addDebts(list);toast(n?`נוספו ${n} חובות ✓`:'החובות כבר קיימים');
 }
 
 // ---------- wallet: cash that hasn't reached the bank ----------
@@ -1510,10 +1568,10 @@ $('#savePeople').onclick=()=>{const np=Object.assign({},S.people);$$('#peopleEdi
 // ---------- shared household storage (claude.ai) ----------
 // meta doc: settings, cards, categories, people, members (account id -> person)
 // tx-YYYY-MM docs: {items:{<txId>: tx}} – each change merges only its own item, so two people never overwrite each other
-const TXK=['id','ts','type','acc','to','amount','date','cat','pay','card','desc','fixed','planned','group','inst','src','by','cash'];
+const TXK=['id','ts','type','acc','to','amount','date','cat','pay','card','desc','fixed','planned','group','inst','src','by','cash','debt'];
 const normTx=t=>{const o={};for(const k of TXK)o[k]=t[k]===undefined?null:t[k];return o};
 const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
-const META_KEYS=['cards','cats','settings','rules','people','v'];
+const META_KEYS=['cards','cats','settings','rules','people','debts','v'];
 const metaOf=o=>{const m={};for(const k of META_KEYS)m[k]=o[k]===undefined?null:o[k];return m};
 let base={},pend={},metaBase='',metaPend=null,memberPend=null,members={},hasMeta=false,houseMonths=new Set(),flushing=Promise.resolve(),afterFlush=null;
 const HOUSE='house';
@@ -1552,12 +1610,12 @@ function applyHouse(snap){
   base={};for(const id in items)base[id]={m:ym(items[id].date),c:canon(normTx(items[id]))};
   let m=meta?metaOf(meta):null;metaBase=m?canon(m):'';
   if(metaPend)m=Object.assign({},m||{},metaPend);
-  if(m){S=migrate({v:m.v||0,cards:m.cards||[],cats:m.cats||fresh().cats,settings:m.settings||{},rules:m.rules||{},people:m.people||{},tx:Object.values(items).map(t=>Object.assign({},t))})}
+  if(m){S=migrate({v:m.v||0,cards:m.cards||[],cats:m.cats||fresh().cats,settings:m.settings||{},rules:m.rules||{},people:m.people||{},debts:m.debts||[],tx:Object.values(items).map(t=>Object.assign({},t))})}
   else{S.tx=Object.values(items).map(t=>Object.assign({},t))}
   idx=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 }
 let backend='local';
-async function goLocal(){backend='local';setSync('local');if(!me||!people()[me])await askWho()}
+async function goLocal(){backend='local';setSync('local');if(!me||!people()[me])await askWho();checkHashImport()}
 async function initCloud(){
   if(window.claude&&typeof window.claude.use==='function'){
     let db=null,user=null;try{[db,user]=await Promise.all([claude.use('db'),claude.use('user')])}catch(e){}
@@ -1641,6 +1699,7 @@ async function firstLoad(canWrite,localS){
     save();
   }
   render();if($('#v-settings').classList.contains('on'))renderSettings();
+  checkHashImport();
 }
 
 applyTheme();render();initCloud();
