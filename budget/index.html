@@ -240,6 +240,7 @@ ol.steps{padding-inline-start:20px;margin:8px 0;font-size:14.5px}
 .nowbar.plus .main{color:var(--good)}
 .nowbar .sub2{color:var(--ink-2)}
 .nowbar .sub2 b{color:var(--ink)}
+.nowbar .cashpart{text-decoration:underline dotted;text-underline-offset:3px}
 .bankhead .bigline{font-size:24px;font-weight:800;letter-spacing:-.3px}
 ol.steps li{margin-bottom:6px}
 </style>
@@ -1221,9 +1222,9 @@ function paintNow(){const b=$('#nowBar');const accs=bankAccs();
   b.innerHTML=`<span>🏦 ${lbl}:</span><span class="main">${x.now<0?'מינוס ':''}${money(x.now)}</span>`+
     (x.ahead>0?`<span class="sub2">אחרי אשראי: <b>${x.real<0?'מינוס ':''}${money(x.real)}</b></span>`:'')+
     (x.debts>0?`<span class="sub2">+ חובות לאנשים: <b>${money(x.debts)}</b></span>`:'')+
-    (x.hasCash?`<span class="sub2">👛 בארנק: <b>${x.cash<0?'מינוס ':''}${money(x.cash)}</b></span>`:'')+
+    (x.hasCash?`<span class="sub2 cashpart">👛 בארנק: <b>${x.cash<0?'מינוס ':''}${money(x.cash)}</b></span>`:'')+
     (view==='all'&&accs.length<2?`<span class="sub2">(רק ${ACC[accs[0]].n})</span>`:'')}
-$('#nowBar').onclick=()=>{showView('dash');setTimeout(()=>{const bx=$('#bankBox');bx.scrollIntoView({behavior:'smooth',block:'start'});if(!bankAccs().length){const f=$('#bankSet');if(f){f.hidden=false;const i=f.querySelector('.bamt');if(i)i.focus()}}},50)};
+$('#nowBar').onclick=e=>{if(e.target.closest('.cashpart')){showView('dash');setTimeout(()=>{walFormOpen=true;renderWallet();const w=$('#walletBox');w.scrollIntoView({behavior:'smooth',block:'center'});const i=$('#walAmt');if(i)i.focus()},60);return}showView('dash');setTimeout(()=>{const bx=$('#bankBox');bx.scrollIntoView({behavior:'smooth',block:'start'});if(!bankAccs().length){const f=$('#bankSet');if(f){f.hidden=false;const i=f.querySelector('.bamt');if(i)i.focus()}}},50)};
 const typingIn=sel=>{const a=document.activeElement;return !!(a&&a.closest&&a.closest(sel)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))};
 let bankFormOpen=false,debtFormOpen=false;
 function renderBank(){if(typingIn('#bankBox'))return;
@@ -1756,7 +1757,7 @@ async function firstLoad(canWrite,localS){
 }
 
 applyTheme();render();initCloud();
-const APP_V='2026-11-28i';
+const APP_V='2026-11-28j';
 if(/\.web\.app$|firebaseapp\.com$/.test(location.hostname)){setTimeout(()=>{
   fetch('https://raw.githubusercontent.com/Michaelhajaj/Michael/refs/heads/claude/professional-plaster-website-nqz53v/budget/index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(h=>{
     if(!h||h.indexOf('</html>')<0)return;const m=h.match(/const APP_V='([^']+)'/);if(!m||m[1]<=APP_V)return;
