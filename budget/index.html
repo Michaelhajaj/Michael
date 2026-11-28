@@ -1326,6 +1326,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#debtBox b
   if(b.dataset.dpay){const d=S.debts.find(x=>x.id===b.dataset.dpay);openForm(null,{type:'expense',acc:'home',cat:'loans',amount:debtLeft(d),desc:'החזר חוב – '+d.name,debt:d.id});
     form.pay='cash';paintForm();toast('בדוק את הסכום ואיך החזרת, ולחץ שמור')}});
 // one-tap import from a private link: #debts=<base64 JSON [{name,amount}]>
+addEventListener('hashchange',()=>checkHashImport());
 async function checkHashImport(){const m=location.hash.match(/^#debts=([A-Za-z0-9_\-+/=%]+)/);if(!m||readOnly)return;
   let list;try{const b64=decodeURIComponent(m[1]).replace(/-/g,'+').replace(/_/g,'/');list=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64),c=>c.charCodeAt(0))))}catch(e){return}
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
@@ -1733,7 +1734,7 @@ async function firstLoad(canWrite,localS){
 }
 
 applyTheme();render();initCloud();
-const APP_V='2026-11-28d';
+const APP_V='2026-11-28e';
 if(/\.web\.app$|firebaseapp\.com$/.test(location.hostname)){setTimeout(()=>{
   fetch('https://raw.githubusercontent.com/Michaelhajaj/Michael/refs/heads/claude/professional-plaster-website-nqz53v/budget/index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(h=>{
     if(!h||h.indexOf('</html>')<0)return;const m=h.match(/const APP_V='([^']+)'/);if(!m||m[1]<=APP_V)return;
