@@ -1,0 +1,59 @@
+// ===== Rules for the chat app (שיחון) =====
+// In Firebase: Firestore Database → Rules. Do NOT delete the rules you already have for the budget app.
+// Copy everything between the two "COPY" lines and paste it INSIDE the existing
+//   match /databases/{database}/documents { ... }
+// block (right before its closing brace), then press Publish.
+//
+// If your Rules screen is empty, you can paste this whole file as-is.
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- COPY FROM HERE ----------
+    function chatSignedIn() { return request.auth != null; }
+    function chatMembers(cid) { return get(/databases/$(database)/documents/chats/$(cid)).data.members; }
+    function chatMembersAfter(cid) { return getAfter(/databases/$(database)/documents/chats/$(cid)).data.members; }
+
+    // Profiles: any signed-in user can look people up; only you can change your own profile.
+    match /chat_users/{uid} {
+      allow read: if chatSignedIn();
+      allow write: if chatSignedIn() && request.auth.uid == uid;
+    }
+
+    // Chats: only members can see or change a chat.
+    match /chats/{cid} {
+      allow read: if chatSignedIn() && (resource == null || request.auth.uid in resource.data.members);
+      allow create: if chatSignedIn() && request.auth.uid in request.resource.data.members;
+      allow update: if chatSignedIn() && request.auth.uid in resource.data.members;
+
+      match /messages/{mid} {
+        allow read: if chatSignedIn() && request.auth.uid in chatMembers(cid);
+        allow create: if chatSignedIn() && request.resource.data.from == request.auth.uid
+                      && request.auth.uid in chatMembersAfter(cid);
+        // The sender can edit/delete; other members may only react or hide it for themselves.
+        allow update: if chatSignedIn() && request.auth.uid in chatMembers(cid)
+                      && (resource.data.from == request.auth.uid
+                          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions', 'hiddenFor']));
+      }
+      match /media/{mid} {
+        allow read: if chatSignedIn() && request.auth.uid in chatMembers(cid);
+        allow create: if chatSignedIn() && request.resource.data.from == request.auth.uid
+                      && request.auth.uid in chatMembersAfter(cid);
+        allow delete: if chatSignedIn() && resource.data.from == request.auth.uid;
+      }
+    }
+
+    // Voice / video calls: only the two people in the call.
+    match /chat_calls/{id} {
+      allow read, update: if chatSignedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+      allow create: if chatSignedIn() && request.resource.data.from == request.auth.uid;
+      match /{side}/{cand} {
+        allow read, write: if chatSignedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/chat_calls/$(id)).data.members;
+      }
+    }
+    // ---------- COPY TO HERE ----------
+
+  }
+}
