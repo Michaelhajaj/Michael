@@ -1,7 +1,7 @@
 # 💬 שיחון – אפליקציית צ'אט
 
 אפליקציית הודעות בעברית שעובדת בטלפון ובמחשב (אפשר "להתקין" אותה למסך הבית), עם שרת חינמי של Google (Firebase).
-היא משתמשת באותו פרויקט Firebase של אפליקציית התקציב (`budget-dc351`), בתיקיות נפרדות כך שהנתונים לא מתערבבים.
+היא רצה על **פרויקט Firebase נפרד משלה** ומתפרסמת מ**מאגר GitHub נפרד**, כך שאין שום קשר לאתר או לאפליקציית התקציב.
 
 ## מה יש בה
 
@@ -18,15 +18,13 @@
 - עיצוב בהיר או כהה, אימוג'י, *מודגש* _נטוי_ ~קו חוצה~, קישורים לחיצים
 - התראות וצליל כשמגיעה הודעה (כשהאפליקציה פתוחה ברקע), ומספר לא נקראו על האייקון
 
-## הפעלה – פעם אחת (5 דקות)
+## הפעלה – פעם אחת
 
-1. **כללי אבטחה:** פותחים את [כללי Firestore](https://console.firebase.google.com/project/budget-dc351/firestore/rules), מדביקים את החלק שבין `COPY FROM HERE` ל-`COPY TO HERE` מהקובץ [`firestore.rules`](firestore.rules) **בתוך** הכללים הקיימים (לפני ה-`}` האחרון של `match /databases/{database}/documents`), ולוחצים **Publish**. לא מוחקים את הכללים של התקציב.
-2. **כניסה עם אימייל:** ב-[Sign-in method](https://console.firebase.google.com/project/budget-dc351/authentication/providers) מוודאים ש-**Email/Password** מופעל.
-3. **הדומיין של האתר:** ב-[Authorized domains](https://console.firebase.google.com/project/budget-dc351/authentication/settings) מוודאים ש-`michaelhajaj.github.io` ברשימה, ואם לא, מוסיפים אותו (**Add domain**).
-4. **העלאה לאתר:** ממזגים את הענף לענף שממנו האתר מתפרסם (בודקים אותו ב-[הגדרות Pages](https://github.com/Michaelhajaj/Michael/settings/pages)).
-5. **פותחים:** https://michaelhajaj.github.io/Michael/chat/ ← נרשמים ← שולחים לחברים את הקישור.
-
-**בטלפון:** פותחים את הקישור ב-Chrome (אנדרואיד) או ב-Safari (אייפון) ← "הוספה למסך הבית".
+1. יוצרים פרויקט חדש ב-[Firebase Console](https://console.firebase.google.com/) (**Add project**, בלי Google Analytics).
+2. בהגדרות הפרויקט ⚙️ ← **Your apps** ← `</>` ← רושמים אפליקציית ווב ומעתיקים את `firebaseConfig` לקובץ `firebase-config.js`.
+3. **Authentication** ← **Get started** ← מפעילים **Email/Password**.
+4. **Firestore Database** ← **Create database** (Production mode) ← לשונית **Rules** ← מדביקים את **כל** הקובץ `firestore.rules` ← **Publish**.
+5. מפרסמים את התיקייה ב-GitHub Pages ומוסיפים את הדומיין ב-**Authentication ← Settings ← Authorized domains**.
 
 ## מה שונה מוואטסאפ ולמה
 

@@ -518,7 +518,7 @@ const seenLast={};             // chatId -> last message id we already handled (
 /* ====================== boot ====================== */
 (async function boot(){
   const cfg=window.FIREBASE_CONFIG;
-  if(!cfg||!cfg.apiKey){$('#boot').textContent='חסרים פרטי החיבור ל-Firebase בקובץ firebase-config.js';return}
+  if(!cfg||!cfg.apiKey){$('#boot').textContent='האפליקציה עוד לא מחוברת לשרת. צריך להדביק את פרטי פרויקט ה-Firebase בקובץ firebase-config.js';return}
   try{
     await loadScript(`https://www.gstatic.com/firebasejs/${FBV}/firebase-app-compat.js`);
     await Promise.all(['auth','firestore'].map(x=>loadScript(`https://www.gstatic.com/firebasejs/${FBV}/firebase-${x}-compat.js`)));
