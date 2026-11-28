@@ -224,6 +224,12 @@ ol.steps{padding-inline-start:20px;margin:8px 0;font-size:14.5px}
 .bank-set{background:var(--surface-2);border-radius:12px;padding:12px;margin:10px 0}
 .bank-set .chips button{padding:6px 10px;font-size:13.5px}
 .bankhead{margin:10px 0 4px;font-size:15px}
+.cardrow{border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-items:end}
+.cgrid label{font-size:12px;color:var(--ink-2)}
+.cgrid input[type=number]{margin-top:2px;padding:8px}
+.cgrid .chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink)}
+@media (max-width:520px){.cgrid{grid-template-columns:1fr 1fr}}
 .bankhead .bigline{font-size:24px;font-weight:800;letter-spacing:-.3px}
 ol.steps li{margin-bottom:6px}
 </style>
@@ -321,8 +327,8 @@ ol.steps li{margin-bottom:6px}
 
 <section class="view" id="v-cards">
   <div class="card">
-    <h2>💳 כמה יורד בכל כרטיס</h2>
-    <p class="sub">סך החיובים בכל כרטיס החודש ובחודשיים הבאים (כולל תשלומים שכבר ידועים).</p>
+    <h2>💳 הכרטיסים שלי</h2>
+    <p class="sub">כל כרטיס, לאיזה חשבון הוא שייך, כמה יורד בחיוב הקרוב וכמה נשאר פנוי במסגרת.</p>
     <div class="tblwrap" id="cardTable"></div>
   </div>
   <div class="card">
@@ -433,7 +439,7 @@ ol.steps li{margin-bottom:6px}
   </div>
   <div class="card">
     <h2>💳 כרטיסי האשראי</h2>
-    <p class="sub">שם שתזהה (למשל "מקס – 1234"), לאיזה חשבון הכרטיס שייך, ובאיזה יום בחודש החיוב יורד מהבנק.</p>
+    <p class="sub">לכל כרטיס: שם, 4 ספרות אחרונות, לאיזה חשבון הוא שייך, ובאיזה יום בחודש החיוב יורד מהבנק. ב"חיוב קרוב" כותבים את הסכום שמופיע עכשיו באפליקציה של חברת האשראי. כרטיס דביט יורד מהחשבון מיד, ולכן מסמנים לו "חיוב מיידי".</p>
     <div class="list-edit" id="cardsEdit"></div>
     <div class="btns" style="margin-top:8px"><button class="btn small ghost" id="addCard">+ הוסף כרטיס</button><button class="btn small" id="saveCards">שמור כרטיסים</button></div>
   </div>
@@ -643,6 +649,8 @@ function migrate(s){
   s=s||{};s.tx=Array.isArray(s.tx)?s.tx:[];s.cards=Array.isArray(s.cards)?s.cards:[];s.rules=s.rules||{};s.settings=s.settings||{};
   s.people=s.people&&typeof s.people==='object'?s.people:{};
   s.cats=s.cats||{};s.cats.expense=s.cats.expense||[];s.cats.income=s.cats.income||[];
+  if(!s.cats.expense.length)s.cats.expense=[{id:'maaser',name:'מעשרות וצדקה',icon:'💝',budget:0,acc:'both'}].concat(DEF_EXP.map(([id,name,icon])=>({id,name,icon,budget:0,acc:'home'})),BIZ_EXP.map(([id,name,icon])=>({id,name,icon,budget:0,acc:'biz'})));
+  if(!s.cats.income.length)s.cats.income=DEF_INC.map(([id,name,icon])=>({id,name,icon,acc:'home',nm:id==='refund'})).concat(BIZ_INC.map(([id,name,icon])=>({id,name,icon,acc:'biz'})));
   if((s.v||0)<2){
     s.cats.expense.forEach(c=>{c.acc=c.acc||'home'});
     s.cats.income.forEach(c=>{c.acc=c.acc||(c.id==='business'?'biz':'home')});
@@ -888,10 +896,14 @@ function renderCards(){
   const cardTx=(card,m)=>monthTx(m).filter(t=>t.type==='expense'&&t.pay==='credit'&&t.card===card);
   const sum=(card,m)=>cardTx(card,m).reduce((s,t)=>s+t.amount,0);
   if(!cards.length)$('#cardTable').innerHTML='<div class="empty">אין כרטיסים. אפשר להוסיף בהגדרות.</div>';
-  else{const tot=ms.map(m=>cards.reduce((s,c)=>s+sum(c.id,m),0));
-    $('#cardTable').innerHTML=`<table><tr><th>כרטיס</th>${ms.map((m,i)=>`<th class="num">${i?MSHORT[+m.slice(5)-1]:'החודש'}</th>`).join('')}</tr>
-    ${cards.map(c=>`<tr><td>💳 ${esc(c.name)} ${view==='all'?accPill(c.acc):''}<span class="h">${cardTx(c.id,cur).length} עסקאות החודש</span></td>${ms.map(m=>`<td class="num">${money(sum(c.id,m))}</td>`).join('')}</tr>`).join('')}
-    <tr class="tot"><td>סה"כ</td>${tot.map(v=>`<td class="num">${money(v)}</td>`).join('')}</tr></table>`}
+  else{const t0=today();
+    const info=c=>{const fut=bankEffects(c.acc).filter(e=>e[2]===c.id&&e[0]>=t0);let nd=null;for(const e of fut)if(!nd||e[0]<nd)nd=e[0];
+      const next=-fut.filter(e=>e[0]===nd).reduce((s,e)=>s+e[1],0),owed=-fut.reduce((s,e)=>s+e[1],0);return{nd,next,owed,free:c.limit?c.limit-owed:null}};
+    const rows=cards.map(c=>[c,info(c)]);const totNext=rows.reduce((s,[,i])=>s+i.next,0);
+    $('#cardTable').innerHTML=`<table><tr><th>כרטיס</th><th>4 ספרות</th><th>חשבון</th><th class="num">חיוב קרוב</th><th>תאריך</th><th class="num">פנוי במסגרת</th></tr>
+    ${rows.map(([c,i])=>`<tr><td>💳 ${esc(c.name)}${c.immediate?'<span class="h">חיוב מיידי</span>':''}</td><td style="font-variant-numeric:tabular-nums">${esc(c.last4||'—')}</td><td>${accPill(c.acc)}</td><td class="num">${c.immediate?'—':money(i.next)}</td><td>${c.immediate||!i.nd?'—':i.nd.slice(8)+'/'+i.nd.slice(5,7)}</td><td class="num">${i.free==null?'—':money(i.free)}</td></tr>`).join('')}
+    <tr class="tot"><td>סה"כ</td><td></td><td></td><td class="num">${money(totNext)}</td><td></td><td></td></tr></table>
+    <p class="muted" style="font-size:13px;margin:8px 0 0">את "החיוב הקרוב" מעדכנים בהגדרות ← כרטיסי האשראי, לפי האפליקציה של חברת האשראי. קניות באשראי שנרשמות כאן מתווספות אליו אוטומטית.</p>`}
 
   const groups={};for(const t of S.tx)if(t.group&&inView(t))(groups[t.group]=groups[t.group]||[]).push(t);
   const list=Object.values(groups).map(items=>{items.sort((a,b)=>a.date.localeCompare(b.date));const last=items[items.length-1],first=items[0];
@@ -919,7 +931,14 @@ function renderSettings(){
   const st=S.settings;
   $('#mOn').checked=!!st.maaserOn;$('#mPct').value=st.maaserPct??10;$('#mBase').value=st.maaserBase||'net';$('#mStart').value=st.maaserStart||firstMonth()||ym(today());
   $('#sPct').value=st.savingsPct??10;$('#sFixed').value=st.savingsFixed??'';
-  $('#cardsEdit').innerHTML=S.cards.map(c=>`<div class="it" data-card="${esc(c.id)}"><input type="text" class="nm" value="${esc(c.name)}" aria-label="שם הכרטיס">${accSel(c.acc)}<label style="font-size:12px;white-space:nowrap">יום חיוב</label><input type="number" class="cday" min="1" max="28" value="${cardDay(c.id)}" aria-label="יום החיוב בחודש" style="width:58px;flex:none;padding:11px 4px;text-align:center"><button data-rmcard="${esc(c.id)}" aria-label="מחק">🗑️</button></div>`).join('')||'<div class="muted">אין כרטיסים</div>';
+  $('#cardsEdit').innerHTML=S.cards.map(c=>`<div class="cardrow" data-card="${esc(c.id)}">
+    <div class="it"><input type="text" class="nm" value="${esc(c.name)}" aria-label="שם הכרטיס" placeholder="שם, למשל: מקס"><input type="text" class="l4" inputmode="numeric" maxlength="4" value="${esc(c.last4||'')}" placeholder="4 ספרות" aria-label="4 ספרות אחרונות" style="width:84px;flex:none;text-align:center">${accSel(c.acc)}<button data-rmcard="${esc(c.id)}" aria-label="מחק">🗑️</button></div>
+    <div class="cgrid">
+      <label>יום חיוב<input type="number" class="cday" min="1" max="28" value="${cardDay(c.id)}"></label>
+      <label>מסגרת ₪<input type="number" class="clim" min="0" step="100" value="${c.limit||''}" placeholder="—"></label>
+      <label>חיוב קרוב ₪<input type="number" class="cdebt" min="0" step="0.01" value="${c.debt&&c.debt.date>=today()?c.debt.amount:''}" placeholder="מהאפליקציה של הכרטיס"></label>
+      <label class="chk"><input type="checkbox" class="imm"${c.immediate?' checked':''}> חיוב מיידי (דביט)</label>
+    </div></div>`).join('')||'<div class="muted">אין כרטיסים</div>';
   for(const type of ['expense','income'])
     $(type==='expense'?'#catExpEdit':'#catIncEdit').innerHTML=S.cats[type].map(c=>`<div class="it" data-type="${type}" data-id="${esc(c.id)}"><input class="ic" type="text" value="${esc(c.icon)}" maxlength="4" aria-label="אימוג'י"><input type="text" class="nm" value="${esc(c.name)}" aria-label="שם">${accSel(c.acc,true)}${type==='income'?`<label title="הכנסה שלא חייבת במעשר"><input type="checkbox" class="nmc"${c.nm?' checked':''}>בלי מעשר</label>`:''}${c.id==='maaser'?'':`<button data-rmcat="${type}:${esc(c.id)}" aria-label="מחק">🗑️</button>`}</div>`).join('');
   $('#theme').value=st.theme||'';
@@ -1145,11 +1164,16 @@ $('#impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(
 // ---------- bank balance: the road from minus to plus ----------
 const cardDay=id=>{const c=S.cards.find(x=>x.id===id);return Math.min(28,Math.max(1,parseInt(c&&c.day)||10))};
 const cardAcc=id=>{const c=S.cards.find(x=>x.id===id);return c?c.acc:null};
+const cardById=id=>S.cards.find(x=>x.id===id);
+function chargeDate(c,d){if(c&&c.immediate)return d;const m=addM(ym(d),1);return m+'-'+pad(Math.min(cardDay(c&&c.id),daysIn(m)))}
+function nextDayDate(day){const t=today();const m=ym(t);const d=m+'-'+pad(Math.min(day,daysIn(m)));if(d>=t)return d;const n=addM(m,1);return n+'-'+pad(Math.min(day,daysIn(n)))}
 function bankEffects(A){const out=[];
+  for(const c of S.cards)if(c.acc===A&&c.debt&&c.debt.amount>0&&c.debt.date)out.push([c.debt.date,-c.debt.amount,c.id,1]);
   for(const t of S.tx){const a=t.amount;
     if(t.type==='income'){if(t.acc===A&&!t.cash)out.push([t.date,a])}
     else if(t.type==='expense'){if(t.pay==='cash')continue;
-      if(t.pay==='credit'&&t.card){if((cardAcc(t.card)||t.acc)!==A)continue;const m=addM(ym(t.date),1);out.push([m+'-'+pad(Math.min(cardDay(t.card),daysIn(m))),-a])}
+      if(t.pay==='credit'&&t.card){const c=cardById(t.card);if(((c&&c.acc)||t.acc)!==A)continue;const cd=chargeDate(c,t.date);
+        if(c&&c.debt&&c.debt.asOf&&t.date<c.debt.asOf&&cd>c.debt.asOf)continue;out.push([cd,-a,t.card,c&&c.immediate?0:1])}
       else if(t.acc===A)out.push([t.date,-a])}
     else if(t.type==='transfer'){if(t.acc===A)out.push([t.date,-a]);if(t.to===A)out.push([t.date,a])}
     else if(t.type==='deposit'){if(t.acc===A)out.push([t.date,a])}
@@ -1178,6 +1202,8 @@ function renderBank(){
   const pts=series(accs,from,to),now=balanceOn(accs,t),mStart=balanceOn(accs,dayAdd(ym(t)+'-01',-1));
   const endM=balanceOn(accs,ym(t)+'-'+pad(daysIn(ym(t))));const low=Math.min(...pts.filter(p=>p[0]<=t).map(p=>p[1]));
   const avg=avgMonthlyNet(accs);
+  let cardsAhead=0;for(const A of accs)for(const e of bankEffects(A))if(e[3]===1&&e[0]>t)cardsAhead+=-e[1];const real=r2(now-cardsAhead);
+  const start=S.settings.bankStart;const since=start&&start<t?r2(now-balanceOn(accs,start)):null;
   let proj='';if(now<0){if(avg>0){const n=Math.ceil(-now/avg);const m=addM(ym(t),n);proj=`בקצב של 3 החודשים האחרונים (בממוצע +${money(avg)} בחודש) תצא מהמינוס בערך ב<b>${mName(m)}</b>.`}
     else if(avg<0)proj=`⚠️ בשלושת החודשים האחרונים יצא יותר ממה שנכנס (בממוצע ${money(avg)} בחודש), ולכן המינוס גדל. כדי לצאת ממנו צריך לצמצם הוצאות.`}
   const progress=now<0&&low<0?Math.max(0,Math.min(100,Math.round((now-low)/(-low)*100))):100;
@@ -1203,6 +1229,8 @@ function renderBank(){
     <div class="bankhead">${st}</div>
     ${now<0?`<div class="mbar" style="background:var(--bad-bg)" role="img" aria-label="יצאת ${progress}% מהמינוס"><div style="width:${progress}%;background:var(--good)"></div></div><div class="muted" style="font-size:13px">יצאת כבר ${progress}% מהנקודה הכי נמוכה (${money(low)} מינוס)</div>`:''}
     <div class="mrows" style="margin-top:10px">
+      ${cardsAhead>0?`<span><b>המצב האמיתי</b> (אחרי חיובי אשראי של ${money(cardsAhead)})</span><span class="v" style="color:${real<0?'var(--bad)':'var(--good)'}">${real<0?'מינוס ':''}${money(real)}</span>`:''}
+      ${since!==null?`<span>מאז שהתחלנו (${start.slice(8)}/${start.slice(5,7)})</span><span class="v" style="color:${since>=0?'var(--good)':'var(--bad)'}">${since>=0?'+':'−'}${money(since)} ${since>=0?'📈':'📉'}</span>`:''}
       <span>מתחילת החודש</span><span class="v" style="color:${now-mStart>=0?'var(--good)':'var(--bad)'}">${now-mStart>=0?'+':'−'}${money(now-mStart)}</span>
       <span>צפי לסוף החודש (כולל חיובי אשראי ותשלומים ידועים)</span><span class="v">${endM<0?'מינוס ':''}${money(endM)}</span>
     </div>
@@ -1218,7 +1246,7 @@ function bindBank(){
   const s=$('#bankSave');if(s)s.onclick=()=>{const bank=Object.assign({},S.settings.bank||{});let n=0;
     $$('#bankSet [data-bacc]').forEach(r=>{const v=parseFloat(r.querySelector('.bamt').value);if(isNaN(v))return;const neg=r.querySelector('[data-sign="-"]').classList.contains('on');
       bank[r.dataset.bacc]={amount:neg?-Math.abs(v):Math.abs(v),date:today()};n++});
-    if(!n){toast('כתוב את היתרה של לפחות חשבון אחד');return}S.settings.bank=bank;save();render();toast('היתרה נשמרה ✓')};
+    if(!n){toast('כתוב את היתרה של לפחות חשבון אחד');return}S.settings.bank=bank;if(!S.settings.bankStart)S.settings.bankStart=today();save();render();toast('היתרה נשמרה ✓')};
   const e=$('#bankEdit');if(e)e.onclick=()=>{const f=$('#bankSet');f.hidden=!f.hidden;if(!f.hidden)f.querySelector('.bamt').focus()};
 }
 
@@ -1435,7 +1463,12 @@ $('#copyFixed').onclick=()=>{
 $('#saveBudgets').onclick=()=>{$$('[data-bud]').forEach(i=>{const c=S.cats.expense.find(x=>x.id===i.dataset.bud);if(c)c.budget=Math.max(0,parseFloat(i.value)||0)});save();render();toast('התקציבים נשמרו ✓')};
 $('#saveMaaser').onclick=()=>{const st=S.settings;st.maaserOn=$('#mOn').checked;st.maaserPct=Math.max(0,Math.min(100,parseFloat($('#mPct').value)||0));st.maaserBase=$('#mBase').value;st.maaserStart=$('#mStart').value||null;save();render();toast('הגדרות המעשר נשמרו ✓')};
 $('#saveSaving').onclick=()=>{S.settings.savingsPct=Math.max(0,Math.min(100,parseFloat($('#sPct').value)||0));const f=$('#sFixed').value;S.settings.savingsFixed=f===''?null:Math.max(0,parseFloat(f)||0);save();render();toast('יעד החיסכון נשמר ✓')};
-function syncCards(){$$('#cardsEdit [data-card]').forEach(r=>{const c=S.cards.find(x=>x.id===r.dataset.card);if(c){c.name=r.querySelector('.nm').value.trim()||c.name;c.acc=r.querySelector('select').value;c.day=Math.min(28,Math.max(1,parseInt(r.querySelector('.cday').value)||10))}})}
+function syncCards(){$$('#cardsEdit [data-card]').forEach(r=>{const c=S.cards.find(x=>x.id===r.dataset.card);if(!c)return;
+  c.name=r.querySelector('.nm').value.trim()||c.name;c.acc=r.querySelector('select').value;c.day=Math.min(28,Math.max(1,parseInt(r.querySelector('.cday').value)||10));
+  c.last4=r.querySelector('.l4').value.replace(/\D/g,'').slice(0,4);c.limit=parseFloat(r.querySelector('.clim').value)||0;c.immediate=r.querySelector('.imm').checked;
+  const dv=parseFloat(r.querySelector('.cdebt').value);
+  if(c.immediate||!(dv>0)){if(c.debt&&c.debt.date>=today())delete c.debt}
+  else{const nd=nextDayDate(c.day);if(!c.debt||c.debt.amount!==dv||c.debt.date!==nd)c.debt={amount:r2(dv),date:nd,asOf:today()}}})}
 $('#addCard').onclick=()=>{syncCards();S.cards.push({id:uid(),name:'כרטיס חדש',acc:view==='biz'?'biz':'home'});renderSettings();const ins=$$('#cardsEdit .nm');ins[ins.length-1].select()};
 $('#saveCards').onclick=()=>{syncCards();save();render();toast('הכרטיסים נשמרו ✓')};
 $('#cardsEdit').addEventListener('click',async e=>{const b=e.target.closest('[data-rmcard]');if(!b)return;if(!await yes('למחוק את הכרטיס? ההוצאות שכבר נרשמו עליו יישארו.'))return;syncCards();S.cards=S.cards.filter(c=>c.id!==b.dataset.rmcard);save();renderSettings()});
