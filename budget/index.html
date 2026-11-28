@@ -1331,7 +1331,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#debtBox b
     form.pay='cash';paintForm();toast('בדוק את הסכום ואיך החזרת, ולחץ שמור')}});
 // one-tap import from a private link: #debts=<base64 JSON [{name,amount}]>
 addEventListener('hashchange',()=>checkHashImport());
-async function checkHashImport(){const m=location.hash.match(/^#debts=([A-Za-z0-9_\-+/=%]+)/);if(!m||readOnly)return;
+async function checkHashImport(){
+  const w=location.hash.match(/^#wallet=(\d{1,7}(?:\.\d{1,2})?)$/);
+  if(w&&!readOnly){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+    const v=r2(+w[1]);if(!await ask(`לעדכן את המזומן בארנק${multi()?' של '+pName(me):''} ל-${money(v)}?`,[['כן, עדכן',true,''],['לא',false,'ghost']]))return;
+    S.settings=Object.assign({},S.settings,{wallet:Object.assign({},S.settings.wallet||{},{[me||'']:{amount:v,date:today()}})});save();render();toast('המזומן בארנק עודכן ✓');return}const m=location.hash.match(/^#debts=([A-Za-z0-9_\-+/=%]+)/);if(!m||readOnly)return;
   let list;try{const b64=decodeURIComponent(m[1]).replace(/-/g,'+').replace(/_/g,'/');list=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64),c=>c.charCodeAt(0))))}catch(e){return}
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   if(!Array.isArray(list)||!list.length)return;
@@ -1752,7 +1756,7 @@ async function firstLoad(canWrite,localS){
 }
 
 applyTheme();render();initCloud();
-const APP_V='2026-11-28g';
+const APP_V='2026-11-28h';
 if(/\.web\.app$|firebaseapp\.com$/.test(location.hostname)){setTimeout(()=>{
   fetch('https://raw.githubusercontent.com/Michaelhajaj/Michael/refs/heads/claude/professional-plaster-website-nqz53v/budget/index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(h=>{
     if(!h||h.indexOf('</html>')<0)return;const m=h.match(/const APP_V='([^']+)'/);if(!m||m[1]<=APP_V)return;
