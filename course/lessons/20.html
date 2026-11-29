@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 20: סרטונים בעזרת קוד: היכרות עם ffmpeg | בונים עם Claude</title>
+<meta name="description" content="סכין שוויצרית לווידאו ולאודיו">
+<meta property="og:title" content="שיעור 20: סרטונים בעזרת קוד: היכרות עם ffmpeg | בונים עם Claude"><meta property="og:description" content="סכין שוויצרית לווידאו ולאודיו"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="20">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק ד׳: סרטונים ותוכן</div>
+<header class="lhead"><div class="lnum">שיעור 20 מתוך 30</div><h1>סרטונים בעזרת קוד: היכרות עם ffmpeg</h1><p class="lsub">סכין שוויצרית לווידאו ולאודיו · ⏱ כ-12 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>להבין מה זה ffmpeg ומה אפשר לעשות איתו</li><li>להכין סרטון מתמונות ומוזיקה</li><li>לבקש מ-Claude פקודות ffmpeg ולהבין אותן</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;מצגת לסרטון&quot;, &quot;steps&quot;: [[&quot;user&quot;, &quot;הפוך את slide01-slide10 לסרטון עם קריינות voice.mp3&quot;, &quot;תארו מה יש לכם ומה רוצים.&quot;], [&quot;tool&quot;, &quot;Bash  ffmpeg -framerate 1/4 -i slide%02d.png -i voice.mp3 …&quot;, &quot;Claude בונה את הפקודה בעצמו.&quot;], [&quot;out&quot;, &quot;frame=  40 fps=1.0 q=-1.0 size=  820kB time=00:00:40&quot;, &quot;ffmpeg עובד ומראה התקדמות.&quot;], [&quot;claude&quot;, &quot;נוצר lesson.mp4 באורך 40 שניות. רוצים להוסיף כתוביות?&quot;, &quot;וידאו אמיתי נוצר תוך שניות.&quot;]]}" aria-label="סרטון הסברה: מצגת לסרטון">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> מצגת לסרטון</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>מהחומר הגולמי לסרטון</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>תמונות / וידאו</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>אודיו וקריינות</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>ffmpeg מחבר</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>כתוביות</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>סרטון מוכן</div></div></figure>
+<div class="prose"><h2>מהו ffmpeg?</h2>
+<p>ffmpeg הוא כלי חינמי בשורת פקודה שיודע לחתוך, לחבר, לכווץ, להמיר ולהוסיף כתוביות לסרטונים ולשמע. כמעט כל תוכנת וידאו ברשת משתמשת בו מאחורי הקלעים. החדשות הטובות: <b>אתם לא צריכים לזכור את הפקודות</b> – Claude מכיר אותן היטב.</p>
+<h2>התקנה</h2>
+<ul><li><b>Mac:</b> <code>brew install ffmpeg</code> (דורש Homebrew).</li><li><b>Windows:</b> <code>winget install ffmpeg</code>.</li><li><b>Linux (Ubuntu):</b> <code>sudo apt install ffmpeg</code>.</li><li>בדיקה: <code>ffmpeg -version</code>.</li></ul>
+<p>או פשוט תבקשו מ-Claude: ״בדוק אם ffmpeg מותקן, ואם לא – הסבר איך מתקינים אצלי״.</p>
+<h2>מתכונים שימושיים</h2>
+<div class="tablewrap"><table><thead><tr><th>מטרה</th><th>בקשה ל-Claude</th></tr></thead><tbody><tr><td>כיווץ סרטון</td><td>״כווץ את video.mp4 לרוחב 1280 באיכות טובה״</td></tr><tr><td>חיתוך</td><td>״חתוך מהדקה 1:20 עד 2:05 מתוך lecture.mp4״</td></tr><tr><td>חילוץ אודיו</td><td>״הוצא את האודיו מהסרטון ל-mp3״</td></tr><tr><td>תמונות לסרטון</td><td>״הפוך את תמונות slide01.png עד slide10.png לסרטון, 4 שניות לכל תמונה״</td></tr><tr><td>הוספת מוזיקה</td><td>״הוסף music.mp3 לסרטון בעוצמה נמוכה״</td></tr><tr><td>כתוביות</td><td>״צרוב כתוביות מקובץ subs.srt בתחתית הסרטון״</td></tr><tr><td>GIF</td><td>״הפוך את 5 השניות הראשונות ל-GIF קטן״</td></tr></tbody></table></div>
+<h2>דוגמה: מצגת לסרטון</h2>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>ffmpeg -framerate 1/4 -i slide%02d.png -i voice.mp3 \
+  -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest lesson.mp4</code></pre></div>
+<p>הפקודה לוקחת תמונות בשם slide01.png, slide02.png… מציגה כל אחת 4 שניות, מוסיפה קריינות מ-voice.mp3, ושומרת סרטון בשם lesson.mp4. ההגדרה <code>yuv420p</code> מבטיחה שהסרטון יתנגן בכל מכשיר.</p>
+<div class="callout tip"><b>💡 טיפ</b><p>כשפקודה נראית ארוכה ומפחידה, פשוט שאלו: ״תסביר לי מה כל חלק בפקודה עושה״. תלמדו תוך כדי עבודה.</p></div>
+<div class="callout warn"><b>⚠️ שימו לב</b><p>בצעו תמיד עבודה על עותק של הסרטון המקורי. ffmpeg לא מוחק את המקור אלא אם ביקשתם, אבל הרגל טוב חוסך צער.</p></div></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="1"><p class="qt">1. מהו ffmpeg?</p><div class="opts"><button type="button" class="opt" data-i="0">אתר פרסום</button><button type="button" class="opt" data-i="1">כלי חינמי לעריכת וידאו ואודיו</button><button type="button" class="opt" data-i="2">דפדפן</button></div><p class="why" hidden>סכין שוויצרית לוידאו.</p></div><div class="q" data-correct="1"><p class="qt">2. מה עושים כשפקודה נראית מורכבת?</p><div class="opts"><button type="button" class="opt" data-i="0">מוותרים</button><button type="button" class="opt" data-i="1">מבקשים מ-Claude הסבר שורה-שורה</button><button type="button" class="opt" data-i="2">מוחקים</button></div><p class="why" hidden>כך לומדים תוך כדי עבודה.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>הכינו סרטון קצר מ-3 תמונות ושיר, 3 שניות לכל תמונה, ושמרו כ-mp4.</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="19.html">→ דומיין, SEO ושיפורים לאתר אמיתי</a><a class="pg next" href="21.html">סרטוני הסברה מונפשים: מ-HTML לווידאו ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>

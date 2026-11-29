@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 6: איך מבקשים נכון: אומנות הפרומפט | בונים עם Claude</title>
+<meta name="description" content="ההבדל בין תוצאה בינונית למעולה">
+<meta property="og:title" content="שיעור 6: איך מבקשים נכון: אומנות הפרומפט | בונים עם Claude"><meta property="og:description" content="ההבדל בין תוצאה בינונית למעולה"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="6">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק א׳: יסודות</div>
+<header class="lhead"><div class="lnum">שיעור 6 מתוך 30</div><h1>איך מבקשים נכון: אומנות הפרומפט</h1><p class="lsub">ההבדל בין תוצאה בינונית למעולה · ⏱ כ-12 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>ללמוד נוסחה לבקשה ברורה</li><li>לדעת לתת הקשר ודוגמאות</li><li>לתקן ולדייק בעזרת שיחה</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;פרומפט חלש מול חזק&quot;, &quot;steps&quot;: [[&quot;user&quot;, &quot;תבנה לי אתר&quot;, &quot;בקשה מעורפלת. Claude ישאל או ינחש – ויתכן שינחש לא נכון.&quot;], [&quot;claude&quot;, &quot;לאיזה סוג עסק? מי הקהל? באיזו שפה?&quot;, &quot;Claude טוב בשאלות. אבל עדיף לתת את התשובות מראש.&quot;], [&quot;user&quot;, &quot;אתר תדמית בעברית למאמן כושר בחיפה, ירוק ולבן, כפתור וואטסאפ, מתאים לנייד&quot;, &quot;עכשיו יש מטרה, הקשר, אילוצים ותוצר.&quot;], [&quot;claude&quot;, &quot;מצוין. הנה התוכנית: 1) עמוד ראשי 2) שירותים 3) המלצות 4) צור קשר. מאשר?&quot;, &quot;כשהבקשה ברורה – מקבלים תוכנית מדויקת.&quot;]]}" aria-label="סרטון הסברה: פרומפט חלש מול חזק">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> פרומפט חלש מול חזק</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>נוסחת הבקשה</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>מטרה</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>הקשר</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>אילוצים</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>תוצר רצוי</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>תיקון ודיוק</div></div></figure>
+<div class="prose"><h2>מהו פרומפט?</h2>
+<p>פרומפט (prompt) הוא פשוט ההוראה שאתם כותבים ל-AI. כמו עם עובד חדש: ככל שההוראה ברורה יותר, התוצאה קרובה יותר למה שרציתם.</p>
+<h2>הנוסחה: מטרה, הקשר, אילוצים, תוצר</h2>
+<div class="tablewrap"><table><thead><tr><th>חלק</th><th>שאלה</th><th>דוגמה</th></tr></thead><tbody><tr><td>מטרה</td><td>מה רוצים להשיג?</td><td>אתר תדמית לעסק</td></tr><tr><td>הקשר</td><td>מי אני, מי הקהל?</td><td>מאמן כושר בחיפה, לקוחות נשים 30-50</td></tr><tr><td>אילוצים</td><td>מה חובה / אסור?</td><td>עברית, מתאים לנייד, צבעים ירוק ולבן</td></tr><tr><td>תוצר</td><td>מה אני מצפה לקבל?</td><td>עמוד אחד עם כפתור וואטסאפ</td></tr></tbody></table></div>
+<h2>לפני ואחרי</h2>
+<p><b>פרומפט חלש:</b> ״תבנה לי אתר״</p>
+<p><b>פרומפט חזק:</b></p>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>בנה לי אתר תדמית בעברית (RTL) למאמן כושר בחיפה בשם ״דן כושר״.
+הקהל: נשים בגילאי 30-50.
+עמוד אחד עם: כותרת ראשית, 3 שירותים, המלצות, וכפתור וואטסאפ קבוע.
+עיצוב נקי, צבעים ירוק ולבן, מתאים לנייד.
+אל תשתמש בספריות חיצוניות – HTML ו-CSS בלבד.</code></pre></div>
+<h2>טכניקות שעובדות</h2>
+<ul><li><b>תנו דוגמה:</b> ״בסגנון של האתר הזה…״ או הדביקו טקסט אמיתי שתרצו שישתמש בו.</li><li><b>בקשו שאלות:</b> ״לפני שאתה מתחיל, שאל אותי כל מה שחסר לך״.</li><li><b>חלקו לשלבים:</b> קודם מבנה, אחר כך עיצוב, אחר כך תוכן.</li><li><b>בקשו להסביר:</b> ״תסביר לי מה עשית במילים פשוטות״.</li><li><b>הגדירו מתי סיימתם:</b> ״הוא מוכן כשהכפתור פותח וואטסאפ ואין שגיאות״.</li></ul>
+<h2>תיקון ודיוק</h2>
+<p>אל תתחילו מחדש כשלא מרוצים. תגידו מה לשנות: ״הכותרת גדולה מדי, והצבע הירוק כהה מדי. תבהיר אותו ותקטין את הכותרת ב-30%״. כמו שמעירים לצבע בשיפוץ.</p>
+<div class="callout tip"><b>💡 טיפ</b><p>משפט קסם שחוסך הרבה כאב: ״לפני שאתה כותב קוד, הצג לי תוכנית קצרה ותחכה לאישור שלי״.</p></div></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="0"><p class="qt">1. מה ארבעת חלקי הנוסחה?</p><div class="opts"><button type="button" class="opt" data-i="0">מטרה, הקשר, אילוצים, תוצר</button><button type="button" class="opt" data-i="1">שם, כתובת, טלפון, מייל</button><button type="button" class="opt" data-i="2">התחלה, אמצע, סוף, סיכום</button></div><p class="why" hidden>מטרה + הקשר + אילוצים + תוצר = בקשה שעובדת.</p></div><div class="q" data-correct="1"><p class="qt">2. כשהתוצאה לא מושלמת, מה עדיף?</p><div class="opts"><button type="button" class="opt" data-i="0">להתחיל מחדש</button><button type="button" class="opt" data-i="1">להסביר מה לשנות ולהמשיך באותה שיחה</button><button type="button" class="opt" data-i="2">לעבור לכלי אחר</button></div><p class="why" hidden>תיקונים ממוקדים חוסכים זמן וטוקנים.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>כתבו פרומפט חזק לפי הנוסחה לעמוד אינטרנט על נושא שמעניין אתכם, וקבלו מ-Claude רק תוכנית (בלי קוד). שמרו את הפרומפט – נשתמש בו בשיעור 14.</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="05.html">→ השיחה הראשונה: Claude Code בפעולה</a><a class="pg next" href="07.html">פקודות סלאש: לוח הבקרה ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 28: אוטומציה: Claude Code בלי ממשק | בונים עם Claude</title>
+<meta name="description" content="פקודה בודדת, סקריפטים ו-GitHub Actions">
+<meta property="og:title" content="שיעור 28: אוטומציה: Claude Code בלי ממשק | בונים עם Claude"><meta property="og:description" content="פקודה בודדת, סקריפטים ו-GitHub Actions"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="28">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק ה׳: מתקדם ועולם ה-AI</div>
+<header class="lhead"><div class="lnum">שיעור 28 מתוך 30</div><h1>אוטומציה: Claude Code בלי ממשק</h1><p class="lsub">פקודה בודדת, סקריפטים ו-GitHub Actions · ⏱ כ-10 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>להפעיל Claude בפקודה אחת (-p)</li><li>לשלב אותו בסקריפטים</li><li>להכיר את אפשרויות ה-CI</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;פקודה אחת&quot;, &quot;steps&quot;: [[&quot;cmd&quot;, &quot;git diff | claude -p \&quot;כתוב הודעת commit בעברית\&quot;&quot;, &quot;מעבירים את השינויים ל-Claude.&quot;], [&quot;out&quot;, &quot;עדכון עמוד שירותים: הוספת כרטיס חדש ותיקון ריווח בנייד&quot;, &quot;ומקבלים תשובה ישירות בטרמינל.&quot;], [&quot;cmd&quot;, &quot;claude -p \&quot;רשום 3 שמות לעסק\&quot; --output-format json&quot;, &quot;פלט מובנה לשימוש בתוכנות.&quot;], [&quot;out&quot;, &quot;{\&quot;result\&quot;: \&quot;1. …  2. …  3. …\&quot;}&quot;, &quot;אפשר לעבד אותו בסקריפט.&quot;]]}" aria-label="סרטון הסברה: פקודה אחת">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> פקודה אחת</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>מצב -p</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>קלט / צינור</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>claude -p</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>Claude מעבד</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>פלט לטקסט / json</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>תוכנית אחרת ממשיכה</div></div></figure>
+<div class="prose"><h2>מצב לא אינטראקטיבי</h2>
+<p>אפשר להריץ Claude בלי שיחה, בפקודה אחת שמחזירה תשובה ויוצאת. מתאים לשרשור פקודות, לאוטומציה ולסקריפטים:</p>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>claude -p &quot;סכם בשלוש שורות את הקובץ README.md&quot;</code></pre></div>
+<h2>שרשור עם פקודות אחרות</h2>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>git diff | claude -p &quot;כתוב הודעת commit בעברית לשינויים האלה&quot;
+
+cat errors.log | claude -p &quot;הסבר מה השגיאות ומה לתקן&quot;</code></pre></div>
+<p>המידע הנכנס דרך הצינור (<code>|</code>) הופך לחלק מהבקשה. כך Claude הופך לכלי בשרשרת העבודה שלכם.</p>
+<h2>פורמט פלט</h2>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>claude -p &quot;רשום 5 רעיונות לשם&quot; --output-format json</code></pre></div>
+<p>פורמט json נוח לשימוש בתוכנות אחרות; אפשר גם <code>text</code> (ברירת מחדל).</p>
+<h2>אוטומציה של משימות</h2>
+<ul><li><b>סקריפט לילי:</b> לבדוק שהאתר נטען ולדווח.</li><li><b>cron / מתזמן:</b> להריץ משימה כל בוקר.</li><li><b>GitHub Actions:</b> שילוב Claude בתהליך הפרויקט: למשל סקירת קוד אוטומטית ב-Pull Request, או תגובה ל-Issue. קיימת פעולה רשמית (claude-code-action); בקשו מ-Claude להציע הגדרה לפי התיעוד העדכני.</li></ul>
+<div class="callout warn"><b>⚠️ שימו לב</b><p>אוטומציה ללא השגחה דורשת הרשאות מוגדרות בקפידה. הגבילו אילו כלים מותרים, ואל תפתחו גישה רחבה בסביבה שאינה מבודדת.</p></div>
+<div class="callout tip"><b>💡 טיפ</b><p>בקשו: ״כתוב לי סקריפט bash שמריץ claude -p כל פעם שאני שומר קובץ חדש בתיקייה ומתרגם אותו לאנגלית״.</p></div></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="0"><p class="qt">1. מה עושה claude -p?</p><div class="opts"><button type="button" class="opt" data-i="0">מריץ בקשה בודדת ומחזיר תשובה</button><button type="button" class="opt" data-i="1">מדפיס</button><button type="button" class="opt" data-i="2">פותח אתר</button></div><p class="why" hidden>מצב לא אינטראקטיבי.</p></div><div class="q" data-correct="0"><p class="qt">2. מה חשוב באוטומציה ללא השגחה?</p><div class="opts"><button type="button" class="opt" data-i="0">הרשאות מוגבלות</button><button type="button" class="opt" data-i="1">להסיר הרשאות</button><button type="button" class="opt" data-i="2">אין חשיבות</button></div><p class="why" hidden>אין מי שיאשר, לכן מגבילים.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>הריצו git diff | claude -p בפרויקט שלכם וקבלו הודעת commit מוצעת.</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="27.html">→ Hooks: אוטומציה שרצה מעצמה</a><a class="pg next" href="29.html">עולם ה-AI: כלים, מודלים, אבטחה ואתיקה ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>

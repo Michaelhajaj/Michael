@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 21: סרטוני הסברה מונפשים: מ-HTML לווידאו | בונים עם Claude</title>
+<meta name="description" content="אנימציה שנבנית בקוד, בלי תוכנת עריכה">
+<meta property="og:title" content="שיעור 21: סרטוני הסברה מונפשים: מ-HTML לווידאו | בונים עם Claude"><meta property="og:description" content="אנימציה שנבנית בקוד, בלי תוכנת עריכה"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="21">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק ד׳: סרטונים ותוכן</div>
+<header class="lhead"><div class="lnum">שיעור 21 מתוך 30</div><h1>סרטוני הסברה מונפשים: מ-HTML לווידאו</h1><p class="lsub">אנימציה שנבנית בקוד, בלי תוכנת עריכה · ⏱ כ-13 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>להבין איך בונים אנימציה כקוד</li><li>להכיר שתי גישות: Remotion וצילום דפדפן</li><li>לתכנן סרטון הסברה מסודר</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;בונים נגן הסברה&quot;, &quot;steps&quot;: [[&quot;user&quot;, &quot;בנה סרטון הסברה של 60 שניות על Git, 5 סצנות&quot;, &quot;מגדירים אורך וכמות סצנות.&quot;], [&quot;claude&quot;, &quot;תוכנית: סצנה 1 בעיה, 2 פתרון, 3 commit, 4 ענפים, 5 סיכום. מאשרים?&quot;, &quot;מתחילים בתכנון (שיעור 10).&quot;], [&quot;tool&quot;, &quot;Write  git-video.html&quot;, &quot;בונה את הנגן.&quot;], [&quot;tool&quot;, &quot;Write  record.js&quot;, &quot;וסקריפט שמקליט אותו לווידאו.&quot;], [&quot;out&quot;, &quot;✓ נוצר git-video.mp4 (60 שנ׳, 1920x1080)&quot;, &quot;הרינדור מסתיים והסרטון מוכן.&quot;]]}" aria-label="סרטון הסברה: בונים נגן הסברה">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> בונים נגן הסברה</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>משרטוט לסרטון</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>מטרה ותסריט</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>אנימציה בקוד</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>הקלטה / רינדור</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>קריינות</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>סרטון סופי</div></div></figure>
+<div class="prose"><h2>הרעיון</h2>
+<p>סרטון הוא רצף של תמונות. אם אפשר לצייר תמונה בעזרת HTML ו-CSS, אפשר לצייר 30 תמונות בשנייה, ולהפוך אותן לסרטון. בדיוק על העיקרון הזה בנויים ה״סרטונים״ שבקורס הזה: אנימציות שנבנו בקוד.</p>
+<h2>שלוש דרכים</h2>
+<div class="tablewrap"><table><thead><tr><th>דרך</th><th>איך עובדת</th><th>מתאימה ל</th></tr></thead><tbody><tr><td><b>נגן אנימציה באתר</b></td><td>אנימציית HTML/JS שמתנגנת בדפדפן (כמו בשיעורי הקורס)</td><td>הסברים, הדגמות, קלות עדכון</td></tr><tr><td><b>Remotion</b></td><td>פריימוורק: כותבים סרטון כקומפוננטות React ומרנדרים ל-mp4</td><td>סרטונים מקצועיים, כותרות, תבניות</td></tr><tr><td><b>הקלטת דפדפן</b></td><td>סקריפט (Playwright) מקליט אנימציית HTML כסרטון</td><td>המרת נגן אינטרנטי ל-mp4</td></tr></tbody></table></div>
+<h2>תכנון סרטון הסברה</h2>
+<ol><li><b>מטרה:</b> משפט אחד: ״אחרי הסרטון הצופה יידע ל…״.</li><li><b>תסריט:</b> 5-8 סצנות, כל אחת עד 15 שניות.</li><li><b>חזותיות:</b> לכל סצנה מה רואים (טרמינל, דיאגרמה, טקסט גדול).</li><li><b>קריינות:</b> טקסט קצר שנקרא בקול (שיעור הבא).</li><li><b>הרכבה:</b> מרכיבים למוצר אחד.</li></ol>
+<h2>בקשה לדוגמה</h2>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>צור סרטון הסברה של 60 שניות בעברית על ״מהו Git״.
+חמש סצנות: בעיה, פתרון, commit, ענפים, סיכום.
+צבעי רקע כהים, טקסט גדול, אנימציות כניסה עדינות.
+בנה כנגן HTML עם כפתורי ניגון, ובנוסף סקריפט שמקליט אותו ל-mp4.</code></pre></div>
+<h2>Remotion בקצרה</h2>
+<p>אפשר ליצור פרויקט עם <code>npx create-video@latest</code>. זה דורש Node.js. Claude יכול לכתוב את הסצנות, ובסוף מרנדרים: <code>npx remotion render</code>. הדגמה: ״תיצור סרטון Remotion עם 3 כותרות שנכנסות לפי תור״. שימו לב שהרישוי של Remotion לשימוש מסחרי עשוי לדרוש רישיון – בדקו באתר שלהם.</p>
+<div class="callout tip"><b>💡 טיפ</b><p>קבעו מראש גודל: 1920x1080 ליוטיוב, 1080x1920 לסטורי וטיקטוק. בקשו מ-Claude ״אותו סרטון בשני פורמטים״.</p></div></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="0"><p class="qt">1. מהו Remotion?</p><div class="opts"><button type="button" class="opt" data-i="0">פריימוורק ליצירת סרטונים בקוד React</button><button type="button" class="opt" data-i="1">משחק</button><button type="button" class="opt" data-i="2">דפדפן</button></div><p class="why" hidden>כותבים סרטון כקומפוננטות ומרנדרים.</p></div><div class="q" data-correct="1"><p class="qt">2. מה השלב הראשון בתכנון סרטון?</p><div class="opts"><button type="button" class="opt" data-i="0">לבחור מוזיקה</button><button type="button" class="opt" data-i="1">להגדיר מטרה ברורה</button><button type="button" class="opt" data-i="2">להקליט קול</button></div><p class="why" hidden>בלי מטרה אין סרטון טוב.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>תכננו סרטון הסברה של 30 שניות על נושא שאתם מכירים, וקבלו מ-Claude תסריט בן 4 סצנות (עדיין בלי קוד).</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="20.html">→ סרטונים בעזרת קוד: היכרות עם ffmpeg</a><a class="pg next" href="22.html">קול וכתוביות: קריינות ותמלול בעברית ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>

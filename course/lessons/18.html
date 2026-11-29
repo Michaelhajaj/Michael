@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 18: פרסום האתר לעולם | בונים עם Claude</title>
+<meta name="description" content="GitHub Pages, Netlify ו-Vercel – בחינם">
+<meta property="og:title" content="שיעור 18: פרסום האתר לעולם | בונים עם Claude"><meta property="og:description" content="GitHub Pages, Netlify ו-Vercel – בחינם"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="18">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק ג׳: בניית אתרים</div>
+<header class="lhead"><div class="lnum">שיעור 18 מתוך 30</div><h1>פרסום האתר לעולם</h1><p class="lsub">GitHub Pages, Netlify ו-Vercel – בחינם · ⏱ כ-11 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>לפרסם אתר סטטי בחינם</li><li>להכיר את שלוש האפשרויות הפופולריות</li><li>לעדכן אתר מפורסם</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;הפעלת פרסום&quot;, &quot;steps&quot;: [[&quot;user&quot;, &quot;הכן לי את האתר לפרסום ב-GitHub Pages ובדוק שהקישורים יחסיים&quot;, &quot;מכינים לפני שמפרסמים.&quot;], [&quot;tool&quot;, &quot;Grep  href=\&quot;/\&quot;&quot;, &quot;בודק קישורים בעייתיים.&quot;], [&quot;tool&quot;, &quot;Edit  index.html&quot;, &quot;מתקן קישורים ליחסיים.&quot;], [&quot;tool&quot;, &quot;Bash  git push&quot;, &quot;מעלה ל-GitHub.&quot;], [&quot;claude&quot;, &quot;עכשיו היכנסו להגדרות הריפו: Settings ← Pages, ובחרו main. האתר יעלה בדקה.&quot;, &quot;הצעד האחרון עושים בעצמכם.&quot;]]}" aria-label="סרטון הסברה: הפעלת פרסום">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> הפעלת פרסום</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>מהמחשב לעולם</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>אתר במחשב</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>push ל-GitHub</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>הפעלת Pages</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>כתובת ציבורית</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>כולם רואים</div></div></figure>
+<div class="prose"><h2>מה זה פרסום?</h2>
+<p>כרגע האתר נמצא רק אצלכם. ״פרסום״ פירושו שמישהו אחר – שרת – מחזיק את הקבצים ומציג אותם לכל מי שנכנס לכתובת. לאתרים סטטיים (HTML, CSS, JS) יש פתרונות חינמיים וטובים.</p>
+<div class="tablewrap"><table><thead><tr><th>שירות</th><th>איך מפרסמים</th><th>הערות</th></tr></thead><tbody><tr><td><b>GitHub Pages</b></td><td>מפעילים בהגדרות הריפו: Settings ← Pages</td><td>פשוט כשכבר יש GitHub</td></tr><tr><td><b>Netlify</b></td><td>גוררים תיקייה לאתר (Drop) או מחברים ריפו</td><td>קל מאוד, נוח לטפסים</td></tr><tr><td><b>Vercel</b></td><td>מחברים ריפו, פורסים אוטומטית</td><td>מצוין לפרויקטים מורכבים</td></tr></tbody></table></div>
+<h2>GitHub Pages שלב אחר שלב</h2>
+<ol><li>ודאו שהפרויקט ב-GitHub (שיעור 17), ושקובץ index.html בשורש.</li><li>בריפו: Settings ← Pages.</li><li>בחרו Deploy from a branch, ענף main, תיקייה / (root), ושמרו.</li><li>אחרי דקה-שתיים תופיע כתובת כמו <code>https://שם-משתמש.github.io/שם-ריפו/</code>.</li></ol>
+<div class="callout tip"><b>💡 טיפ</b><p>בקשו מ-Claude: ״תכין לי הוראות פרסום בGitHub Pages לפרויקט הזה, ובדוק שכל הקישורים יחסיים ויעבדו בתת-כתובת״. הבעיה הנפוצה היא קישורים שמתחילים ב-/ ושוברים אתר בתת-תיקייה.</p></div>
+<h2>Netlify Drop</h2>
+<p>הדרך המהירה ביותר: להיכנס ל-app.netlify.com/drop, לגרור את תיקיית האתר – ותוך שניות מקבלים כתובת. מצוין לניסוי.</p>
+<h2>עדכון אחרי פרסום</h2>
+<p>עושים שינוי, מבקשים מ-Claude commit ו-push, והאתר מתעדכן אוטומטית אחרי דקה בערך (ב-Pages ו-Vercel; ב-Netlify כשמחוברים לריפו).</p>
+<div class="callout warn"><b>⚠️ שימו לב</b><p>בדקו תמיד את האתר המפורסם בנייד וגם במחשב, וודאו שהתמונות נטענות וטפסים עובדים.</p></div></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="0"><p class="qt">1. איזה שירות מאפשר גרירת תיקייה לפרסום מהיר?</p><div class="opts"><button type="button" class="opt" data-i="0">Netlify Drop</button><button type="button" class="opt" data-i="1">Excel</button><button type="button" class="opt" data-i="2">Word</button></div><p class="why" hidden>גרירה ושחרור, וקיבלתם כתובת.</p></div><div class="q" data-correct="0"><p class="qt">2. מה הבעיה הנפוצה בפרסום תחת תת-כתובת?</p><div class="opts"><button type="button" class="opt" data-i="0">קישורים שמתחילים ב-/</button><button type="button" class="opt" data-i="1">צבעים</button><button type="button" class="opt" data-i="2">פונטים</button></div><p class="why" hidden>קישורים יחסיים פותרים זאת.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>פרסמו את האתר שלכם באחד השירותים, ושלחו את הכתובת לחבר/ה כדי לוודא שהוא נפתח גם אצלו.</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="17.html">→ Git ו-GitHub: כפתור ביטול לפרויקט</a><a class="pg next" href="19.html">דומיין, SEO ושיפורים לאתר אמיתי ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>

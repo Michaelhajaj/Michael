@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 10: מצב תכנון: קודם חושבים, אחר כך בונים | בונים עם Claude</title>
+<meta name="description" content="הטריק שמונע 80% מהתקלות">
+<meta property="og:title" content="שיעור 10: מצב תכנון: קודם חושבים, אחר כך בונים | בונים עם Claude"><meta property="og:description" content="הטריק שמונע 80% מהתקלות"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="10">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק ב׳: עבודה יומיומית</div>
+<header class="lhead"><div class="lnum">שיעור 10 מתוך 30</div><h1>מצב תכנון: קודם חושבים, אחר כך בונים</h1><p class="lsub">הטריק שמונע 80% מהתקלות · ⏱ כ-9 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>להבין מהו מצב Plan ומה היתרון שלו</li><li>להשתמש בו בבניית פרויקטים</li><li>לעבוד בשיטת ״תוכנית ← אישור ← ביצוע״</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;מצב תכנון בפעולה&quot;, &quot;steps&quot;: [[&quot;out&quot;, &quot;⏸ plan mode on  (shift+tab to cycle)&quot;, &quot;מופיע סימן שמצב תכנון פעיל.&quot;], [&quot;user&quot;, &quot;אני רוצה גלריית עבודות עם סינון לפי קטגוריה&quot;, &quot;מתארים משימה גדולה.&quot;], [&quot;claude&quot;, &quot;תוכנית:\n1. ליצור gallery.html\n2. להוסיף gallery.css\n3. סקריפט סינון gallery.js\n4. קישור בתפריט הראשי&quot;, &quot;הוא לא נוגע בקבצים – רק מציע תוכנית.&quot;], [&quot;user&quot;, &quot;בסדר, אבל בלי gallery.js, תעשה זאת עם CSS בלבד&quot;, &quot;אפשר לשנות לפני שמתחילים.&quot;], [&quot;claude&quot;, &quot;מעולה, מעדכן את התוכנית. מאשרים?&quot;, &quot;ורק אחרי אישור – מתחילים לעבוד.&quot;]]}" aria-label="סרטון הסברה: מצב תכנון בפעולה">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> מצב תכנון בפעולה</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>תוכנית ← ביצוע</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>Shift+Tab: Plan</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>Claude חוקר</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>מציג תוכנית</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>אתם מאשרים</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>ביצוע</div></div></figure>
+<div class="prose"><h2>למה לתכנן?</h2>
+<p>כשבונים בית, אף אחד לא מתחיל לבנות לפני תוכנית. אותו דבר כאן: אם Claude מתחיל לכתוב קוד מיד, הוא עלול ללכת לכיוון לא רצוי. <b>מצב תכנון</b> (Plan Mode) מאלץ אותו לבדוק, לחשוב ולהציג תוכנית – בלי לשנות שום קובץ.</p>
+<h2>איך מפעילים</h2>
+<ol><li>לחצו Shift+Tab עד שמופיע סימון של מצב תכנון (Plan).</li><li>תארו את המשימה כרגיל.</li><li>Claude יחקור את הפרויקט ויציג תוכנית.</li><li>קראו, העירו, תקנו.</li><li>כשמרוצים – אשרו, והוא יעבור לביצוע.</li></ol>
+<h2>דוגמה לבקשה במצב תכנון</h2>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>אני רוצה להוסיף לאתר עמוד ״גלריית עבודות״ עם 12 תמונות, סינון לפי קטגוריה ותצוגה מוגדלת.
+הצע תוכנית ובדוק מה כבר קיים בפרויקט.</code></pre></div>
+<p>נקבל תוכנית עם שלבים: קבצים שייווצרו, שינויים בקבצים קיימים, ומה צריך מכם. זה הזמן לשנות דברים: ״בלי תצוגה מוגדלת, רק רשת תמונות״.</p>
+<h2>שיטת העבודה של מקצוענים</h2>
+<div class="tablewrap"><table><thead><tr><th>שלב</th><th>מה עושים</th></tr></thead><tbody><tr><td>1. חקירה</td><td>Claude קורא ומבין את הקיים</td></tr><tr><td>2. תוכנית</td><td>מציג מה בכוונתו לעשות</td></tr><tr><td>3. אישור</td><td>אתם משנים ומאשרים</td></tr><tr><td>4. ביצוע</td><td>בונה, מריץ בדיקות</td></tr><tr><td>5. בדיקה</td><td>אתם מסתכלים בתוצאה</td></tr></tbody></table></div>
+<div class="callout tip"><b>💡 טיפ</b><p>שימוש במצב תכנון מצוין גם ללמידה: ״הסבר לי איך הפרויקט הזה בנוי״ – בלי חשש שהוא ישנה משהו.</p></div></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="1"><p class="qt">1. מה הוא עושה במצב Plan?</p><div class="opts"><button type="button" class="opt" data-i="0">עורך קבצים מהר</button><button type="button" class="opt" data-i="1">רק קורא ומתכנן בלי לשנות</button><button type="button" class="opt" data-i="2">מוחק קבצים</button></div><p class="why" hidden>זהו מצב בטוח לתכנון וללמידה.</p></div><div class="q" data-correct="0"><p class="qt">2. איך עוברים בין מצבים?</p><div class="opts"><button type="button" class="opt" data-i="0">Shift+Tab</button><button type="button" class="opt" data-i="1">Ctrl+P</button><button type="button" class="opt" data-i="2">Alt+F4</button></div><p class="why" hidden>Shift+Tab מחליף ביניהם.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>הפעילו מצב תכנון ובקשו תוכנית לאתר תדמית של עסק שאתם מכירים. שנו שני דברים בתוכנית לפני שמאשרים.</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="09.html">→ עבודה עם קבצים: לקרוא, לערוך, ליצור</a><a class="pg next" href="11.html">ניהול הקשר: זיכרון קצר ושיחות ארוכות ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>

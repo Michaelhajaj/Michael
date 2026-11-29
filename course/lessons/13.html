@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 13: איך אתר בנוי: HTML, CSS ו-JavaScript | בונים עם Claude</title>
+<meta name="description" content="שלושה חלקים, בלי לכתוב שורת קוד בעצמכם">
+<meta property="og:title" content="שיעור 13: איך אתר בנוי: HTML, CSS ו-JavaScript | בונים עם Claude"><meta property="og:description" content="שלושה חלקים, בלי לכתוב שורת קוד בעצמכם"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="13">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק ג׳: בניית אתרים</div>
+<header class="lhead"><div class="lnum">שיעור 13 מתוך 30</div><h1>איך אתר בנוי: HTML, CSS ו-JavaScript</h1><p class="lsub">שלושה חלקים, בלי לכתוב שורת קוד בעצמכם · ⏱ כ-12 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>להבין מה תפקיד כל אחד משלושת החלקים</li><li>לקרוא קובץ HTML בסיסי</li><li>לדעת מה לבקש מ-Claude בכל חלק</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;מבקשים וממחישים את שלושת החלקים&quot;, &quot;steps&quot;: [[&quot;user&quot;, &quot;הסבר לי בקצרה מה כל קובץ בפרויקט עושה&quot;, &quot;מבקשים מ-Claude להסביר פרויקט קיים.&quot;], [&quot;claude&quot;, &quot;index.html הוא המבנה והתוכן.\nstyle.css הוא העיצוב: צבעים וגדלים.\nscript.js הוא ההתנהגות: למשל תפריט נפתח.&quot;, &quot;הסבר פשוט ושימושי לכל מי שנכנס לפרויקט.&quot;], [&quot;user&quot;, &quot;תוסיף כפתור ירוק עם פינות מעוגלות&quot;, &quot;בקשה לעיצוב.&quot;], [&quot;tool&quot;, &quot;Edit  style.css&quot;, &quot;העיצוב משתנה בקובץ CSS.&quot;], [&quot;out&quot;, &quot;+ .btn { background: green; border-radius: 8px; }&quot;, &quot;שורה חדשה נוספה.&quot;]]}" aria-label="סרטון הסברה: מבקשים וממחישים את שלושת החלקים">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> מבקשים וממחישים את שלושת החלקים</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>שלושת החלקים</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>HTML: מבנה</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>CSS: עיצוב</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>JavaScript: התנהגות</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>דפדפן מרכיב</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>אתר מוכן</div></div></figure>
+<div class="prose"><h2>הדימוי של הבית</h2>
+<div class="tablewrap"><table><thead><tr><th>חלק</th><th>תפקיד</th><th>בדימוי הבית</th></tr></thead><tbody><tr><td><b>HTML</b></td><td>המבנה והתוכן: כותרות, פסקאות, תמונות, כפתורים</td><td>השלד והחדרים</td></tr><tr><td><b>CSS</b></td><td>העיצוב: צבעים, גודל, מיקום, פונטים</td><td>צבע, ריצוף ועיצוב פנים</td></tr><tr><td><b>JavaScript</b></td><td>ההתנהגות: תפריט שנפתח, טפסים, אנימציות</td><td>חשמל, מעלית ומערכות חכמות</td></tr></tbody></table></div>
+<h2>קובץ HTML קטן</h2>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;he&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;האתר שלי&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;שלום עולם&lt;/h1&gt;
+  &lt;p&gt;זה האתר הראשון שלי.&lt;/p&gt;
+  &lt;button&gt;צרו קשר&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p>כל פריט נמצא בין ״תגיות״ בסוגריים משולשים: <code>&lt;h1&gt;</code> פותח כותרת ו-<code>&lt;/h1&gt;</code> סוגר אותה. <code>lang="he"</code> ו-<code>dir="rtl"</code> הם שני הפרטים שהופכים את הדף לעברי: שפה עברית וכיוון מימין לשמאל.</p>
+<h2>CSS בשתי שורות</h2>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>button {
+  background: green;
+  color: white;
+  border-radius: 8px;
+}</code></pre></div>
+<p>הכלל אומר: ״לכל כפתור – רקע ירוק, כתב לבן, פינות מעוגלות״.</p>
+<h2>מה לבקש בכל חלק</h2>
+<ul><li><b>מבנה:</b> ״הוסף אזור המלצות עם 3 כרטיסים״.</li><li><b>עיצוב:</b> ״תן לכרטיסים צל עדין ופינות מעוגלות״.</li><li><b>התנהגות:</b> ״כשלוחצים על השאלה, התשובה נפתחת״.</li></ul>
+<div class="callout tip"><b>💡 טיפ</b><p>אתם לא צריכים לדעת לכתוב קוד. מספיק לדעת מה שלושת החלקים עושים – כדי לדעת למי לפנות ומה לבקש.</p></div>
+<h2>איך רואים את האתר?</h2>
+<p>פשוט פותחים את קובץ ה-index.html בדפדפן (לחיצה כפולה). אין צורך בשרת בשלב הזה.</p></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="1"><p class="qt">1. איזה חלק אחראי על צבעים?</p><div class="opts"><button type="button" class="opt" data-i="0">HTML</button><button type="button" class="opt" data-i="1">CSS</button><button type="button" class="opt" data-i="2">JavaScript</button></div><p class="why" hidden>CSS = עיצוב.</p></div><div class="q" data-correct="0"><p class="qt">2. מה הופך עמוד לעברי מימין לשמאל?</p><div class="opts"><button type="button" class="opt" data-i="0">lang=&quot;he&quot; ו-dir=&quot;rtl&quot;</button><button type="button" class="opt" data-i="1">שם הקובץ</button><button type="button" class="opt" data-i="2">הצבע</button></div><p class="why" hidden>שתי התכונות האלה מגדירות עברית וכיוון RTL.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>בקשו מ-Claude ליצור index.html ו-style.css פשוטים, ובקשו ממנו להסביר שורה-שורה מה קורה בכל אחד.</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="12.html">→ CLAUDE.md: הזיכרון הקבוע של הפרויקט</a><a class="pg next" href="14.html">האתר הראשון שלכם תוך דקות ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>

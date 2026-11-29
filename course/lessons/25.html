@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 25: סוכני משנה: צוות של עוזרים | בונים עם Claude</title>
+<meta name="description" content="כל מומחה עם תפקיד והקשר משלו">
+<meta property="og:title" content="שיעור 25: סוכני משנה: צוות של עוזרים | בונים עם Claude"><meta property="og:description" content="כל מומחה עם תפקיד והקשר משלו"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="25">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק ה׳: מתקדם ועולם ה-AI</div>
+<header class="lhead"><div class="lnum">שיעור 25 מתוך 30</div><h1>סוכני משנה: צוות של עוזרים</h1><p class="lsub">כל מומחה עם תפקיד והקשר משלו · ⏱ כ-10 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>להבין מהו סוכן משנה (subagent)</li><li>ליצור סוכן משלכם</li><li>לדעת מתי זה שימושי</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;מגיה עברית&quot;, &quot;steps&quot;: [[&quot;user&quot;, &quot;/agents&quot;, &quot;יוצרים סוכן חדש.&quot;], [&quot;tool&quot;, &quot;Write  .claude/agents/hebrew-proofreader.md&quot;, &quot;קובץ שמגדיר את הסוכן.&quot;], [&quot;user&quot;, &quot;תעביר את הגיהוי של כל עמודי האתר לסוכן hebrew-proofreader&quot;, &quot;מפעילים אותו.&quot;], [&quot;tool&quot;, &quot;Agent  hebrew-proofreader&quot;, &quot;הסוכן עובד בחלון נפרד.&quot;], [&quot;claude&quot;, &quot;הסוכן תיקן 9 שגיאות ב-4 עמודים. הנה הרשימה.&quot;, &quot;מקבלים רק סיכום.&quot;]]}" aria-label="סרטון הסברה: מגיה עברית">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> מגיה עברית</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>סוכן משנה</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>משימה גדולה</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>Claude מפעיל סוכן</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>הסוכן עובד בנפרד</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>מחזיר סיכום</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>השיחה נשארת נקייה</div></div></figure>
+<div class="prose"><h2>הרעיון</h2>
+<p>אפשר ל-Claude Code להפעיל ״עוזרים״ שכל אחד מהם עובד בחלון הקשר נפרד משלו, ומחזיר רק סיכום. כך השיחה הראשית נשארת נקייה. זה שימושי כשמשימה דורשת חיפוש נרחב, או כשרוצים מומחה עם הוראות קבועות: מבקר קוד, מתקן עברית, בודק נגישות.</p>
+<h2>יצירת סוכן</h2>
+<p>דרך <code>/agents</code> אפשר ליצור סוכן בצורה מונחית, או לכתוב קובץ md בתיקייה <code>.claude/agents/</code>:</p>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>---
+name: hebrew-proofreader
+description: מגיה טקסטים בעברית. השתמש אחרי כתיבת תוכן באתר.
+tools: Read, Edit
+---
+אתה מגיה מקצועי לעברית.
+בדוק איות, פיסוק, ניסוח והתאמת לשון (זכר/נקבה, יחיד/רבים).
+שמור על הטון של הטקסט. תקן רק טעויות, ואל תשכתב.
+בסוף הצג רשימה של מה תוקן.</code></pre></div>
+<p>השדות: <code>name</code> שם, <code>description</code> מתי להפעיל אותו, <code>tools</code> לאילו כלים יש לו גישה. מעכשיו אפשר לבקש: ״תעביר את הגיהוי לסוכן hebrew-proofreader״, ו-Claude גם יפעיל אותו אוטומטית כשהתיאור מתאים.</p>
+<h2>מתי שווה</h2>
+<ul><li>חיפוש וקריאה של הרבה קבצים בלי להעמיס על השיחה.</li><li>ביקורת עצמאית: מי שכתב לא תמיד הכי טוב בביקורת.</li><li>משימות מקבילות: כמה סוכנים במקביל על חלקים שונים.</li></ul>
+<div class="callout tip"><b>💡 טיפ</b><p>הגבלת הכלים מגבירה בטיחות: סוכן שרק קורא לא יכול לשבור כלום.</p></div>
+<div class="callout warn"><b>⚠️ שימו לב</b><p>סוכנים צורכים שימוש נוסף. אל תשתמשו בהם לכל דבר קטן; הם מיועדים למשימות גדולות או חוזרות.</p></div></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="0"><p class="qt">1. מה היתרון של סוכן משנה?</p><div class="opts"><button type="button" class="opt" data-i="0">הוא עובד בהקשר נפרד ומחזיר סיכום</button><button type="button" class="opt" data-i="1">הוא בחינם</button><button type="button" class="opt" data-i="2">הוא מהיר פי 100</button></div><p class="why" hidden>השיחה הראשית נשארת נקייה.</p></div><div class="q" data-correct="0"><p class="qt">2. איפה נשמרים הגדרות של סוכנים?</p><div class="opts"><button type="button" class="opt" data-i="0">.claude/agents/</button><button type="button" class="opt" data-i="1">בענן בלבד</button><button type="button" class="opt" data-i="2">בשולחן העבודה</button></div><p class="why" hidden>קובץ md עם הגדרות.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>צרו סוכן בדיקת נגישות לאתר שלכם, והפעילו אותו על עמוד אחד.</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="24.html">→ MCP: מחברים את Claude לעולם</a><a class="pg next" href="26.html">Skills: מלמדים את Claude מומחיות ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>

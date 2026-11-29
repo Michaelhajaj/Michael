@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 14: האתר הראשון שלכם תוך דקות | בונים עם Claude</title>
+<meta name="description" content="מבקשים, פותחים בדפדפן, ורואים">
+<meta property="og:title" content="שיעור 14: האתר הראשון שלכם תוך דקות | בונים עם Claude"><meta property="og:description" content="מבקשים, פותחים בדפדפן, ורואים"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="14">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק ג׳: בניית אתרים</div>
+<header class="lhead"><div class="lnum">שיעור 14 מתוך 30</div><h1>האתר הראשון שלכם תוך דקות</h1><p class="lsub">מבקשים, פותחים בדפדפן, ורואים · ⏱ כ-13 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>לבנות עמוד נחיתה שלם</li><li>לפתוח ולבדוק בדפדפן</li><li>לשפר בסבבי תיקונים</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;בונים עמוד נחיתה&quot;, &quot;steps&quot;: [[&quot;user&quot;, &quot;בנה לי עמוד נחיתה בעברית RTL לדן כושר, ירוק ולבן, עם וואטסאפ&quot;, &quot;הפרומפט המפורט מהשיעור 6.&quot;], [&quot;tool&quot;, &quot;Write  index.html&quot;, &quot;יוצר את המבנה.&quot;], [&quot;tool&quot;, &quot;Write  style.css&quot;, &quot;יוצר את העיצוב.&quot;], [&quot;claude&quot;, &quot;מוכן! פתחו את index.html בדפדפן. כולל כפתור וואטסאפ קבוע ותפריט שאלות נפוצות.&quot;, &quot;עשינו עמוד שלם בכמה שניות.&quot;], [&quot;user&quot;, &quot;הכותרת גדולה מדי בנייד, תקטין&quot;, &quot;מסתכלים בדפדפן, ומבקשים תיקון ממוקד.&quot;], [&quot;tool&quot;, &quot;Edit  style.css&quot;, &quot;תיקון קטן בלבד.&quot;]]}" aria-label="סרטון הסברה: בונים עמוד נחיתה">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> בונים עמוד נחיתה</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>סבב עבודה</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>פרומפט מפורט</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>Claude בונה</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>פותחים בדפדפן</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>מתעדים תיקונים</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>מבקשים שיפורים</div></div></figure>
+<div class="prose"><h2>מתחילים</h2>
+<ol><li>צרו תיקייה חדשה: <code>mkdir my-site</code> ו-<code>cd my-site</code>.</li><li>הפעילו <code>claude</code>.</li><li>הדביקו את הפרומפט מהשיעור 6 (או כתבו חדש).</li></ol>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>בנה לי עמוד נחיתה בעברית (RTL) לעסק: מאמן כושר אישי בשם ״דן כושר״.
+כלול: אזור ראשי עם כותרת וכפתור וואטסאפ, שלושה שירותים, שלוש המלצות, שאלות נפוצות, וטופס קשר.
+עיצוב נקי, צבעים ירוק ולבן, מתאים לנייד.
+HTML ו-CSS בלבד ובסוף שורת JavaScript לפתיחת שאלות נפוצות.</code></pre></div>
+<h2>פתיחה בדפדפן</h2>
+<ul><li>לחיצה כפולה על index.html.</li><li>או בקשו מ-Claude: ״תפתח את הקובץ בדפדפן״ (בחלק מהמערכות זה עובד).</li></ul>
+<h2>סבבי שיפור</h2>
+<p>התוצאה הראשונה כמעט אף פעם אינה סופית. עובדים בסבבים: מסתכלים, מתעדים מה לשפר, ומבקשים. הנה דוגמאות לתיקונים טובים:</p>
+<ul><li>״הכותרת גדולה מדי בנייד״</li><li>״הוסף רווחים גדולים יותר בין החלקים״</li><li>״החלף את שלוש ההמלצות בכרטיסים עם תמונות עגולות״</li><li>״הוסף כפתור וואטסאפ צף בפינה: wa.me/972500000000״</li></ul>
+<h2>בדיקת נייד</h2>
+<p>בדפדפן Chrome: לחצו F12 ואז סמל המכשיר (Toggle device toolbar) כדי לראות איך האתר נראה בנייד. או בקשו מ-Claude: ״בדוק שאין גלילה אופקית בנייד״.</p>
+<div class="callout warn"><b>⚠️ שימו לב</b><p>את התמונות והטקסטים האמיתיים חשוב להחליף. אל תפרסמו המלצות או נתונים שהמצאתם – זה מטעה, ובעסק אמיתי גם בעייתי חוקית.</p></div>
+<div class="callout tip"><b>💡 טיפ</b><p>בקשו תמונות חינמיות מ-Unsplash או השתמשו בתמונות שלכם. אפשר לבקש מ-Claude: ״הכן מקום לתמונה, אני אעלה בעצמי״.</p></div></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="0"><p class="qt">1. איך בודקים איך האתר נראה בנייד?</p><div class="opts"><button type="button" class="opt" data-i="0">F12 ו-Toggle device toolbar</button><button type="button" class="opt" data-i="1">מחכים לפרסום</button><button type="button" class="opt" data-i="2">אי אפשר</button></div><p class="why" hidden>כלי המפתחים בדפדפן מדמים נייד.</p></div><div class="q" data-correct="1"><p class="qt">2. למה חשוב לעבוד בסבבים?</p><div class="opts"><button type="button" class="opt" data-i="0">כי ה-AI לא מצליח</button><button type="button" class="opt" data-i="1">כי הגרסה הראשונה כמעט אף פעם לא סופית</button><button type="button" class="opt" data-i="2">כי זה יותר יקר</button></div><p class="why" hidden>שיפור הדרגתי הוא דרך העבודה.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>בנו עמוד נחיתה לעסק או לתחביב שלכם והגיעו ל-3 סבבי שיפור לפחות.</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="13.html">→ איך אתר בנוי: HTML, CSS ו-JavaScript</a><a class="pg next" href="15.html">עיצוב מתקדם: צבעים, פונטים וצילומי מסך ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>

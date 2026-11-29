@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 3: התקנת Claude Code צעד אחר צעד | בונים עם Claude</title>
+<meta name="description" content="מ-0 ועד ״claude --version״">
+<meta property="og:title" content="שיעור 3: התקנת Claude Code צעד אחר צעד | בונים עם Claude"><meta property="og:description" content="מ-0 ועד ״claude --version״"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="3">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק א׳: יסודות</div>
+<header class="lhead"><div class="lnum">שיעור 3 מתוך 30</div><h1>התקנת Claude Code צעד אחר צעד</h1><p class="lsub">מ-0 ועד ״claude --version״ · ⏱ כ-12 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>להתקין את Claude Code ב-Windows, Mac או Linux</li><li>לוודא שההתקנה הצליחה</li><li>לדעת מה לעשות כשיש שגיאה</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;התקנה בפועל (Mac/Linux)&quot;, &quot;steps&quot;: [[&quot;cmd&quot;, &quot;curl -fsSL https://claude.ai/install.sh | bash&quot;, &quot;מדביקים את פקודת ההתקנה ולוחצים Enter.&quot;], [&quot;out&quot;, &quot;Downloading Claude Code…\n✓ Installed successfully&quot;, &quot;ההתקנה אורכת בדרך כלל פחות מדקה.&quot;], [&quot;cmd&quot;, &quot;claude --version&quot;, &quot;בודקים שהתוכנה זמינה.&quot;], [&quot;out&quot;, &quot;2.x.x (Claude Code)&quot;, &quot;מופיע מספר גרסה – הכל תקין. המספר אצלכם יהיה שונה.&quot;]]}" aria-label="סרטון הסברה: התקנה בפועל (Mac/Linux)">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> התקנה בפועל (Mac/Linux)</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>תהליך ההתקנה</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>פותחים טרמינל</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>מדביקים פקודת התקנה</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>ממתינים כדקה</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>claude --version</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>מוכנים!</div></div></figure>
+<div class="prose"><h2>מה צריך לפני שמתחילים</h2>
+<ul><li>מחשב עם Windows 10/11, macOS או Linux.</li><li>חיבור אינטרנט.</li><li>חשבון Claude בתשלום (מנוי Pro או Max) או חשבון API עם קרדיט – נסביר בשיעור הבא.</li></ul>
+<div class="callout warn"><b>⚠️ שימו לב</b><p>פקודות ההתקנה והדרישות עשויות להשתנות עם הזמן. אם משהו לא תואם למה שכתוב כאן, בדקו את התיעוד הרשמי: docs.claude.com (בחיפוש ״Claude Code overview״).</p></div>
+<h2>התקנה ב-Mac או Linux</h2>
+<p>פתחו טרמינל והדביקו:</p>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre></div>
+<h2>התקנה ב-Windows</h2>
+<p>פתחו PowerShell והדביקו:</p>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>irm https://claude.ai/install.ps1 | iex</code></pre></div>
+<div class="callout tip"><b>💡 טיפ</b><p>ב-Windows מומלץ להתקין גם Git for Windows (git-scm.com). Claude Code משתמש בו מאחורי הקלעים. לחלופין אפשר לעבוד דרך WSL, אך זה לא חובה למתחילים.</p></div>
+<h2>דרך חלופית: npm</h2>
+<p>אם מותקן אצלכם Node.js (גרסה 18 ומעלה), אפשר גם:</p>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>npm install -g @anthropic-ai/claude-code</code></pre></div>
+<p>אל תשתמשו ב-sudo עם הפקודה הזו. אם מקבלים שגיאת הרשאות, עדיף להשתמש בהתקנה הרגילה שלמעלה.</p>
+<h2>בדיקה שהכל עובד</h2>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>claude --version</code></pre></div>
+<p>אם מופיע מספר גרסה – ההתקנה הצליחה. אפשר גם להריץ <code>claude doctor</code> שבודק את ההתקנה ומדווח על בעיות.</p>
+<h2>שגיאות נפוצות</h2>
+<div class="tablewrap"><table><thead><tr><th>הודעה</th><th>משמעות</th><th>פתרון</th></tr></thead><tbody><tr><td>command not found: claude</td><td>הטרמינל לא מוצא את התוכנה</td><td>סגרו את הטרמינל ופתחו חדש; אם עדיין – הריצו שוב את ההתקנה</td></tr><tr><td>permission denied</td><td>אין הרשאה</td><td>אל תשתמשו ב-sudo; נסו את הסקריפט הרשמי</td></tr><tr><td>not recognized (Windows)</td><td>PowerShell לא מכיר את הפקודה</td><td>פתחו PowerShell חדש אחרי ההתקנה</td></tr></tbody></table></div>
+<div class="callout tip"><b>💡 טיפ</b><p>תקועים? העתיקו את הודעת השגיאה המלאה לצ׳אט ב-claude.ai ובקשו: ״אני מתקין Claude Code ב-Windows ומקבל את השגיאה הזו, תסביר מה לעשות״. זה עובד מצוין.</p></div></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="0"><p class="qt">1. איך בודקים שההתקנה הצליחה?</p><div class="opts"><button type="button" class="opt" data-i="0">claude --version</button><button type="button" class="opt" data-i="1">install claude</button><button type="button" class="opt" data-i="2">ls claude</button></div><p class="why" hidden>אם מוצגת גרסה, התוכנה מותקנת ופועלת.</p></div><div class="q" data-correct="1"><p class="qt">2. מה עושים כשמקבלים הודעת שגיאה לא מוכרת?</p><div class="opts"><button type="button" class="opt" data-i="0">מוותרים</button><button type="button" class="opt" data-i="1">מעתיקים אותה לצ׳אט עם Claude ומבקשים הסבר</button><button type="button" class="opt" data-i="2">מפרמטים את המחשב</button></div><p class="why" hidden>ה-AI הוא פותר בעיות מצוין להודעות שגיאה.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>התקינו את Claude Code והריצו claude --version. צלמו את התוצאה ושמרו – זו ההוכחה שאתם בחוץ מהשער הראשון.</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="02.html">→ מחשב בלי פחד: קבצים, תיקיות וטרמינל</a><a class="pg next" href="04.html">חשבון, התחברות ועלויות ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>

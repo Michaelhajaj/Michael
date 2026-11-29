@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 17: Git ו-GitHub: כפתור ביטול לפרויקט | בונים עם Claude</title>
+<meta name="description" content="שומרים גרסאות, וחוזרים אחורה בלי פחד">
+<meta property="og:title" content="שיעור 17: Git ו-GitHub: כפתור ביטול לפרויקט | בונים עם Claude"><meta property="og:description" content="שומרים גרסאות, וחוזרים אחורה בלי פחד"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="17">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק ג׳: בניית אתרים</div>
+<header class="lhead"><div class="lnum">שיעור 17 מתוך 30</div><h1>Git ו-GitHub: כפתור ביטול לפרויקט</h1><p class="lsub">שומרים גרסאות, וחוזרים אחורה בלי פחד · ⏱ כ-13 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>להבין מהו Git ומהו GitHub</li><li>ליצור commit ראשון</li><li>להעלות פרויקט ל-GitHub בעזרת Claude</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;שמירת גרסה ראשונה&quot;, &quot;steps&quot;: [[&quot;user&quot;, &quot;אתחל git, שמור commit ראשון בעברית, והסבר מה עשית&quot;, &quot;בקשה פשוטה.&quot;], [&quot;tool&quot;, &quot;Bash  git init&quot;, &quot;יוצר ריפו מקומי.&quot;], [&quot;tool&quot;, &quot;Bash  git add . &amp;&amp; git commit -m \&quot;גרסה ראשונה של האתר\&quot;&quot;, &quot;שומר את כל הקבצים.&quot;], [&quot;out&quot;, &quot;[main a1b2c3d] גרסה ראשונה של האתר\n 4 files changed&quot;, &quot;הגרסה נשמרה.&quot;], [&quot;claude&quot;, &quot;מעכשיו אפשר לחזור לכל גרסה שנשמרה.&quot;, &quot;זה כפתור הביטול של הפרויקט.&quot;]]}" aria-label="סרטון הסברה: שמירת גרסה ראשונה">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> שמירת גרסה ראשונה</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>מחזור Git</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>משנים קבצים</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>git add</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>git commit</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>git push</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>הפרויקט ב-GitHub</div></div></figure>
+<div class="prose"><h2>הבעיה שאותה פותר Git</h2>
+<p>שיפרתם את האתר ופתאום הוא מתקלקל. איך חוזרים לגרסה של אתמול? ללא גיבוי – אי אפשר. <b>Git</b> הוא תוכנה ששומרת ״תמונות מצב״ (commits) של הפרויקט לאורך הזמן. כל אחת מהן אפשר לשחזר. <b>GitHub</b> הוא אתר שמאחסן את הפרויקט ברשת, כמו Google Drive לקוד.</p>
+<h2>מושגים</h2>
+<div class="tablewrap"><table><thead><tr><th>מושג</th><th>פירוש</th></tr></thead><tbody><tr><td>repository (ריפו)</td><td>הפרויקט כולו עם ההיסטוריה שלו</td></tr><tr><td>commit</td><td>שמירת גרסה עם הודעה, כמו ״הוספתי עמוד אודות״</td></tr><tr><td>branch (ענף)</td><td>מסלול מקביל לניסויים בלי לפגוע בגרסה הראשית</td></tr><tr><td>push</td><td>העלאת שינויים ל-GitHub</td></tr><tr><td>pull request</td><td>בקשה למזג שינויים אחרי סקירה</td></tr></tbody></table></div>
+<h2>הדרך הכי קלה: לבקש מ-Claude</h2>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>אתחל Git בפרויקט, צור commit ראשון עם הודעה בעברית, והסבר לי בקצרה מה עשית.</code></pre></div>
+<p>ובהמשך, אחרי כל שלב טוב:</p>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>שמור commit עם הודעה שמתארת מה שיניתי.</code></pre></div>
+<h2>חיבור ל-GitHub</h2>
+<ol><li>פתחו חשבון חינם ב-github.com.</li><li>צרו ריפו חדש (New repository), ללא README.</li><li>בקשו מ-Claude: ״חבר את הפרויקט לריפו הזה ועשה push״ והדביקו את הכתובת.</li><li>יתכן שתתבקשו להתחבר (בעזרת GitHub CLI או Personal Access Token). Claude ידריך.</li></ol>
+<div class="callout warn"><b>⚠️ שימו לב</b><p>לפני push – ודאו שאין סיסמאות או קבצי .env בפרויקט. קובץ בשם <code>.gitignore</code> מונע העלאת קבצים מסוימים. בקשו מ-Claude ליצור אחד.</p></div>
+<h2>חזרה אחורה</h2>
+<p>אפשר לבקש: ״תחזיר את הפרויקט למצב של ה-commit האחרון״ או ״הראה לי היסטוריה של שינויים״. כל עוד שמרתם commit – אין שינוי שאי אפשר לבטל.</p>
+<div class="callout tip"><b>💡 טיפ</b><p>הרגל זהב: commit לפני כל ניסוי גדול. אם נכשל – חוזרים בלחיצה.</p></div></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="1"><p class="qt">1. מהו commit?</p><div class="opts"><button type="button" class="opt" data-i="0">מחיקת פרויקט</button><button type="button" class="opt" data-i="1">שמירת גרסה עם הודעה</button><button type="button" class="opt" data-i="2">שם של קובץ</button></div><p class="why" hidden>תמונת מצב שאפשר לחזור אליה.</p></div><div class="q" data-correct="0"><p class="qt">2. מה מונע העלאת קבצים רגישים?</p><div class="opts"><button type="button" class="opt" data-i="0">.gitignore</button><button type="button" class="opt" data-i="1">README</button><button type="button" class="opt" data-i="2">index.html</button></div><p class="why" hidden>הקובץ מגדיר מה Git מתעלם ממנו.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>פתחו חשבון GitHub, והעלו את האתר שלכם לריפו חדש בעזרת Claude.</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="16.html">→ אתר מרובה עמודים וטפסים</a><a class="pg next" href="18.html">פרסום האתר לעולם ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>

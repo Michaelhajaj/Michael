@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 22: קול וכתוביות: קריינות ותמלול בעברית | בונים עם Claude</title>
+<meta name="description" content="מהטקסט לקול, ומהקול לטקסט">
+<meta property="og:title" content="שיעור 22: קול וכתוביות: קריינות ותמלול בעברית | בונים עם Claude"><meta property="og:description" content="מהטקסט לקול, ומהקול לטקסט"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="22">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק ד׳: סרטונים ותוכן</div>
+<header class="lhead"><div class="lnum">שיעור 22 מתוך 30</div><h1>קול וכתוביות: קריינות ותמלול בעברית</h1><p class="lsub">מהטקסט לקול, ומהקול לטקסט · ⏱ כ-11 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>ליצור קריינות מטקסט</li><li>לתמלל אודיו לכתוביות</li><li>לחבר הכל לסרטון</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;תמלול לכתוביות&quot;, &quot;steps&quot;: [[&quot;user&quot;, &quot;תמלל את lecture.mp3 בעברית לכתוביות srt&quot;, &quot;בקשה אחת.&quot;], [&quot;tool&quot;, &quot;Bash  whisper lecture.mp3 --language Hebrew --output_format srt&quot;, &quot;מפעיל Whisper.&quot;], [&quot;out&quot;, &quot;1\n00:00:00,000 --&gt; 00:00:04,200\nשלום וברוכים הבאים לשיעור&quot;, &quot;כתוביות עם זמנים.&quot;], [&quot;user&quot;, &quot;עבור על הכתוביות ותקן שגיאות&quot;, &quot;תיקון כתיב.&quot;], [&quot;claude&quot;, &quot;תיקנתי 6 שגיאות כתיב ושלוש טעויות בשמות.&quot;, &quot;תמיד בודקים תמלול – הוא לא מושלם.&quot;]]}" aria-label="סרטון הסברה: תמלול לכתוביות">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> תמלול לכתוביות</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>קול וכתוביות</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>תסריט</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>TTS: קריינות</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>ffmpeg: חיבור</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>Whisper: כתוביות</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>סרטון עם קול וכתוביות</div></div></figure>
+<div class="prose"><h2>טקסט לדיבור (TTS)</h2>
+<p>כלי TTS (Text to Speech) הופכים טקסט לקול. קיימים שירותים רבים עם תמיכה בעברית, חלקם בחינם בנפח קטן וחלקם בתשלום. דוגמאות לסוגים: שירותי ענן של חברות גדולות (Google, Microsoft, Amazon, OpenAI), שירותים ייעודיים לקול איכותי, ואפילו קול מובנה בדפדפן. איכות העברית משתנה – תמיד נסו כמה שירותים והאזינו.</p>
+<div class="callout tip"><b>💡 טיפ</b><p>בדפדפן אפשר להפעיל קריינות מובנית בחינם דרך Web Speech API. זה מה שמפעיל כפתור ״🔊 קריינות״ בנגני השיעורים כאן. האיכות תלויה במכשיר שלכם.</p></div>
+<h2>תמלול: מקול לטקסט</h2>
+<p>תמלול (Speech to Text) הופך הקלטה לטקסט. מודל Whisper הפתוח של OpenAI, למשל, תומך בעברית ואפשר להריץ אותו במחשב:</p>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>pip install openai-whisper
+whisper lecture.mp3 --language Hebrew --model small --output_format srt</code></pre></div>
+<p>התוצאה: קובץ <code>lecture.srt</code> – כתוביות עם זמנים, שאפשר לצרוב לסרטון (שיעור 20) או לתקן ידנית.</p>
+<h2>תהליך מלא</h2>
+<ol><li>כותבים תסריט (עם Claude).</li><li>מייצרים קריינות מהתסריט (TTS).</li><li>מחברים לתמונות/אנימציה (ffmpeg).</li><li>מתמללים את הקריינות ליצירת כתוביות מדויקות לזמן.</li><li>מתקנים טעויות בכתוביות עם Claude: ״עבור על ה-srt ותקן שגיאות בעברית״.</li><li>צורבים כתוביות ומייצאים.</li></ol>
+<h2>טיפים לקריינות טובה</h2>
+<ul><li>משפטים קצרים, בלי סימנים מסובכים.</li><li>כתבו מספרים ואנגלית כמו שנשמעים (״ג׳יט״ במקום Git, אם הקול מתקשה).</li><li>הוסיפו נקודות ופסיקים כהפסקות נשימה.</li><li>האזינו לפני פרסום – תמיד.</li></ul>
+<div class="callout warn"><b>⚠️ שימו לב</b><p>אל תשכפלו קול של אדם אחר בלי אישור מפורש. שימוש בקול של אדם אחר ללא הסכמה בעייתי אתית וחוקית.</p></div></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="0"><p class="qt">1. מהו קובץ srt?</p><div class="opts"><button type="button" class="opt" data-i="0">קובץ כתוביות עם זמנים</button><button type="button" class="opt" data-i="1">קובץ תמונה</button><button type="button" class="opt" data-i="2">קובץ מוזיקה</button></div><p class="why" hidden>פורמט כתוביות נפוץ.</p></div><div class="q" data-correct="1"><p class="qt">2. האם מותר לשכפל קול של אדם בלי רשות?</p><div class="opts"><button type="button" class="opt" data-i="0">כן</button><button type="button" class="opt" data-i="1">לא</button><button type="button" class="opt" data-i="2">רק בלילה</button></div><p class="why" hidden>זה בעייתי אתית וחוקית.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>הקליטו 30 שניות דיבור בנייד, תמללו אותן, ובקשו מ-Claude לתקן את הכתוביות.</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="21.html">→ סרטוני הסברה מונפשים: מ-HTML לווידאו</a><a class="pg next" href="23.html">תמונות ותוכן שיווקי עם AI ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>

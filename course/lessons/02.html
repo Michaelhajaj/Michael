@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 2: מחשב בלי פחד: קבצים, תיקיות וטרמינל | בונים עם Claude</title>
+<meta name="description" content="שלושה מושגים שהופכים את הכל לפשוט">
+<meta property="og:title" content="שיעור 2: מחשב בלי פחד: קבצים, תיקיות וטרמינל | בונים עם Claude"><meta property="og:description" content="שלושה מושגים שהופכים את הכל לפשוט"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="2">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק א׳: יסודות</div>
+<header class="lhead"><div class="lnum">שיעור 2 מתוך 30</div><h1>מחשב בלי פחד: קבצים, תיקיות וטרמינל</h1><p class="lsub">שלושה מושגים שהופכים את הכל לפשוט · ⏱ כ-12 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>להבין מהם קובץ, תיקייה ונתיב</li><li>להבין מהו הטרמינל ולמה אין ממה לפחד</li><li>להכיר 6 פקודות בסיס</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;הצעדים הראשונים בטרמינל&quot;, &quot;steps&quot;: [[&quot;cmd&quot;, &quot;pwd&quot;, &quot;פקודת pwd שואלת: ״באיזו תיקייה אני?״&quot;], [&quot;out&quot;, &quot;/home/michael&quot;, &quot;התשובה: אנחנו בתיקיית הבית.&quot;], [&quot;cmd&quot;, &quot;mkdir my-first-project&quot;, &quot;יוצרים תיקייה חדשה בשם my-first-project.&quot;], [&quot;cmd&quot;, &quot;cd my-first-project&quot;, &quot;נכנסים אליה.&quot;], [&quot;cmd&quot;, &quot;ls&quot;, &quot;בודקים מה יש בפנים.&quot;], [&quot;out&quot;, &quot;(ריק – עדיין אין כאן קבצים)&quot;, &quot;תיקייה חדשה ריקה. עוד מעט Claude ימלא אותה.&quot;]]}" aria-label="סרטון הסברה: הצעדים הראשונים בטרמינל">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> הצעדים הראשונים בטרמינל</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>עץ תיקיות לדוגמה</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>Documents</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>my-site</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>index.html</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>style.css</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>images</div></div></figure>
+<div class="prose"><h2>קבצים ותיקיות</h2>
+<p><b>קובץ</b> הוא פריט בודד: תמונה, מסמך, או דף אתר. <b>תיקייה</b> היא ארגז שמכיל קבצים ותיקיות אחרות. יחד הם יוצרים עץ: תיקיית ״מסמכים״ מכילה תיקיית ״האתר שלי״ שמכילה את הקבצים של האתר.</p>
+<p><b>נתיב</b> (path) הוא ״הכתובת״ של קובץ במחשב. למשל <code>Documents/my-site/index.html</code> אומר: בתוך Documents, בתוך my-site, יש קובץ index.html. הסיומת (למשל <code>.html</code>) אומרת לנו איזה סוג קובץ זה.</p>
+<h2>מהו הטרמינל?</h2>
+<p>הטרמינל (אצל חלק: ״שורת פקודה״) הוא חלון שבו מדברים עם המחשב בטקסט במקום בעכבר. במקום ללחוץ על תיקייה, כותבים פקודה. נשמע מפחיד, אבל זו בעצם שיחה: אתם כותבים משפט קצר, המחשב עונה.</p>
+<div class="callout tip"><b>💡 טיפ</b><p>אי אפשר ״לשבור״ את המחשב מפקודות הקריאה שנלמד כאן. ואת Claude Code תמיד נריץ כך שהוא שואל אישור לפני שינוי.</p></div>
+<h2>איך פותחים טרמינל</h2>
+<ul><li><b>Windows:</b> לחצו על כפתור התחל, הקלידו <code>PowerShell</code> ולחצו Enter.</li><li><b>Mac:</b> לחצו Cmd+רווח, הקלידו <code>Terminal</code> ולחצו Enter.</li><li><b>Linux:</b> Ctrl+Alt+T.</li></ul>
+<h2>שש פקודות שמספיקות להתחלה</h2>
+<div class="tablewrap"><table><thead><tr><th>פקודה</th><th>מה היא עושה</th><th>דוגמה</th></tr></thead><tbody><tr><td><code>pwd</code></td><td>איפה אני עכשיו?</td><td>pwd</td></tr><tr><td><code>ls</code> (ב-Windows: <code>dir</code>)</td><td>מה יש כאן?</td><td>ls</td></tr><tr><td><code>cd</code></td><td>להיכנס לתיקייה</td><td>cd Documents</td></tr><tr><td><code>cd ..</code></td><td>לעלות תיקייה אחת למעלה</td><td>cd ..</td></tr><tr><td><code>mkdir</code></td><td>ליצור תיקייה חדשה</td><td>mkdir my-site</td></tr><tr><td><code>clear</code></td><td>לנקות את המסך</td><td>clear</td></tr></tbody></table></div>
+<p>זה הכל. את שאר העבודה Claude יעשה בשבילכם, אבל כשאתם מבינים מה הוא עושה – אתם בשליטה.</p>
+<h2>תרגול קצר</h2>
+<ol><li>פתחו טרמינל.</li><li>כתבו <code>mkdir my-first-project</code> ו-Enter.</li><li>כתבו <code>cd my-first-project</code> ו-Enter.</li><li>כתבו <code>pwd</code> – וראו שאתם בתוך התיקייה החדשה.</li></ol>
+<div class="callout warn"><b>⚠️ שימו לב</b><p>פקודות כמו <code>rm</code> (מחיקה) הן לא להתחלה. לא נשתמש בהן ידנית; ו-Claude תמיד שואל לפני מחיקה.</p></div></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="1"><p class="qt">1. מה עושה הפקודה cd my-site?</p><div class="opts"><button type="button" class="opt" data-i="0">מוחקת את my-site</button><button type="button" class="opt" data-i="1">נכנסת לתיקייה my-site</button><button type="button" class="opt" data-i="2">יוצרת קובץ</button></div><p class="why" hidden>cd = change directory, כלומר ״להיכנס לתיקייה״.</p></div><div class="q" data-correct="1"><p class="qt">2. מהו נתיב?</p><div class="opts"><button type="button" class="opt" data-i="0">סיסמה</button><button type="button" class="opt" data-i="1">כתובת של קובץ או תיקייה במחשב</button><button type="button" class="opt" data-i="2">סוג של תוכנה</button></div><p class="why" hidden>הנתיב מראה את הדרך אל הקובץ דרך התיקיות.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>צרו תיקייה בשם claude-course במחשב דרך הטרמינל, היכנסו אליה, והריצו pwd. תשמרו אותה – נעבוד בה בשיעורים הבאים.</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="01.html">→ מה זה בינה מלאכותית, ומה זה Claude?</a><a class="pg next" href="03.html">התקנת Claude Code צעד אחר צעד ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>

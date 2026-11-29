@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 11: ניהול הקשר: זיכרון קצר ושיחות ארוכות | בונים עם Claude</title>
+<meta name="description" content="למה Claude ״שוכח״ ואיך מונעים את זה">
+<meta property="og:title" content="שיעור 11: ניהול הקשר: זיכרון קצר ושיחות ארוכות | בונים עם Claude"><meta property="og:description" content="למה Claude ״שוכח״ ואיך מונעים את זה"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="11">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק ב׳: עבודה יומיומית</div>
+<header class="lhead"><div class="lnum">שיעור 11 מתוך 30</div><h1>ניהול הקשר: זיכרון קצר ושיחות ארוכות</h1><p class="lsub">למה Claude ״שוכח״ ואיך מונעים את זה · ⏱ כ-10 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>להבין מהו חלון ההקשר</li><li>להשתמש ב-/clear, /compact ו-/resume</li><li>לעבוד בשיחות ארוכות ללא בלבול</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;מסירת משמרת&quot;, &quot;steps&quot;: [[&quot;user&quot;, &quot;סכם לי בקובץ NOTES.md מה עשינו ומה נשאר&quot;, &quot;לפני שמנקים – שומרים את הידע.&quot;], [&quot;tool&quot;, &quot;Write  NOTES.md&quot;, &quot;הסיכום נשמר בקובץ אמיתי.&quot;], [&quot;user&quot;, &quot;/clear&quot;, &quot;מנקים את השיחה.&quot;], [&quot;user&quot;, &quot;קרא את NOTES.md והמשך משם&quot;, &quot;בשיחה החדשה מחזירים את ההקשר החשוב בלבד.&quot;], [&quot;claude&quot;, &quot;קראתי. נשארו שתי משימות: דף צור קשר ובדיקת נייד. מתחיל?&quot;, &quot;המשכיות מלאה, והשולחן נקי.&quot;]]}" aria-label="סרטון הסברה: מסירת משמרת">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> מסירת משמרת</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>מה עושים כשהשיחה מתארכת</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>השיחה ארוכה</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>שומרים סיכום ל-NOTES.md</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>/clear</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>קוראים את NOTES.md</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>ממשיכים</div></div></figure>
+<div class="prose"><h2>חלון ההקשר</h2>
+<p>ל-Claude יש ״שולחן עבודה״ מוגבל שבו נמצאים כל מה שנאמר, הקבצים שנקראו והפלטים. זה נקרא <b>חלון הקשר</b> (context window). כשהשולחן מתמלא, Claude מתחיל להתבלבל, לשכוח פרטים מוקדמים, ולעבוד פחות טוב.</p>
+<h2>הכלים שלכם</h2>
+<div class="tablewrap"><table><thead><tr><th>פעולה</th><th>מתי</th><th>מה קורה</th></tr></thead><tbody><tr><td><code>/clear</code></td><td>מעבר למשימה חדשה</td><td>מנקה הכל. כאילו נפתחה שיחה חדשה</td></tr><tr><td><code>/compact</code></td><td>אותה משימה אבל השיחה ארוכה</td><td>מסכם את מה שהיה ושומר רק את העיקר</td></tr><tr><td><code>/resume</code></td><td>חזרה לעבודה ישנה</td><td>בוחרים שיחה קודמת מהרשימה</td></tr><tr><td><code>claude --continue</code></td><td>המשך השיחה האחרונה</td><td>מהטרמינל, בלי תפריט</td></tr></tbody></table></div>
+<p>אפשר גם להנחות את הסיכום: <code>/compact התמקד בהחלטות העיצוב ובקבצים ששונו</code>.</p>
+<h2>כללי אצבע</h2>
+<ul><li>משימה אחת = שיחה אחת. סיימתם? <code>/clear</code>.</li><li>אם Claude חוזר על טעויות או שוכח הנחיות – זה סימן שהשיחה ארוכה מדי.</li><li>דברים חשובים וקבועים לא נשארים בשיחה אלא נכתבים ל-CLAUDE.md (השיעור הבא).</li><li>אל תדביקו קבצים ענקיים אם אינם נחוצים.</li></ul>
+<div class="callout tip"><b>💡 טיפ</b><p>לפני /clear בקשו: ״סכם לי בקובץ NOTES.md מה עשינו ומה נשאר לעשות״. בשיחה החדשה תכתבו: ״קרא את NOTES.md והמשך משם״. זו שיטת ״מסירת משמרת״ מצוינת.</p></div></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="0"><p class="qt">1. מתי מומלץ /clear?</p><div class="opts"><button type="button" class="opt" data-i="0">כשעוברים למשימה חדשה</button><button type="button" class="opt" data-i="1">אחרי כל משפט</button><button type="button" class="opt" data-i="2">אף פעם</button></div><p class="why" hidden>שיחה נקייה = ביצועים טובים.</p></div><div class="q" data-correct="1"><p class="qt">2. מה עושה /compact?</p><div class="opts"><button type="button" class="opt" data-i="0">מוחק קבצים</button><button type="button" class="opt" data-i="1">מסכם את השיחה ומקצר</button><button type="button" class="opt" data-i="2">משנה מודל</button></div><p class="why" hidden>שומר את העיקר ומפנה מקום.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>נהלו שיחה ארוכה בת 10 הודעות, ואז הפעילו /compact והשוו מה נשאר בהקשר.</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="10.html">→ מצב תכנון: קודם חושבים, אחר כך בונים</a><a class="pg next" href="12.html">CLAUDE.md: הזיכרון הקבוע של הפרויקט ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>

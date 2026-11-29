@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 5: השיחה הראשונה: Claude Code בפעולה | בונים עם Claude</title>
+<meta name="description" content="מבקשים, רואים, מאשרים">
+<meta property="og:title" content="שיעור 5: השיחה הראשונה: Claude Code בפעולה | בונים עם Claude"><meta property="og:description" content="מבקשים, רואים, מאשרים"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="5">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק א׳: יסודות</div>
+<header class="lhead"><div class="lnum">שיעור 5 מתוך 30</div><h1>השיחה הראשונה: Claude Code בפעולה</h1><p class="lsub">מבקשים, רואים, מאשרים · ⏱ כ-11 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>להתנסות בשיחה ראשונה עם Claude Code</li><li>להבין את מסך העבודה</li><li>להכיר קיצורי מקלדת חשובים</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;בקשה ראשונה&quot;, &quot;steps&quot;: [[&quot;user&quot;, &quot;צור קובץ hello.txt עם הטקסט: שלום, זה הקובץ הראשון שלי&quot;, &quot;כותבים בעברית בדיוק כמו בצ׳אט.&quot;], [&quot;tool&quot;, &quot;Write  hello.txt&quot;, &quot;Claude מציע ליצור קובץ ושואל אישור.&quot;], [&quot;out&quot;, &quot;האם ליצור את הקובץ?  [ Yes ]  No&quot;, &quot;בוחרים Yes. בלי אישור – שום דבר לא משתנה.&quot;], [&quot;out&quot;, &quot;✓ hello.txt נוצר&quot;, &quot;הקובץ באמת קיים עכשיו.&quot;], [&quot;user&quot;, &quot;עכשיו תתרגם אותו לאנגלית בקובץ חדש&quot;, &quot;אפשר להמשיך את השיחה: Claude זוכר מה נעשה.&quot;], [&quot;claude&quot;, &quot;יצרתי hello-en.txt: Hello, this is my first file.&quot;, &quot;תרגום בוצע וכל הקבצים נשמרו.&quot;]]}" aria-label="סרטון הסברה: בקשה ראשונה">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> בקשה ראשונה</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>מחזור העבודה</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>כותבים בקשה</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>Claude מציע פעולה</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>מאשרים</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>הוא מבצע</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>בודקים ומבקשים תיקון</div></div></figure>
+<div class="prose"><h2>מתחילים</h2>
+<p>נכנסים לתיקייה שלנו ומפעילים:</p>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>cd claude-course
+claude</code></pre></div>
+<p>מופיע תיבת קלט. כאן כותבים בעברית או באנגלית – בדיוק כמו בצ׳אט. נתחיל בבקשה פשוטה.</p>
+<h2>בקשה ראשונה</h2>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>צור קובץ בשם hello.txt עם הטקסט: שלום, זה הקובץ הראשון שלי</code></pre></div>
+<p>Claude יציג הצעה: ״אני עומד ליצור את הקובץ hello.txt״ ויבקש אישור. תבחרו ב-Yes. הקובץ נוצר. זו הרגע שבו הבנתם: הוא עושה, לא רק מדבר.</p>
+<h2>בקשות להתנסות</h2>
+<ul><li>״מה יש בתיקייה הזו?״</li><li>״תקרא את hello.txt ותתרגם אותו לאנגלית בקובץ חדש״</li><li>״תסביר לי מה הפרויקט הזה עושה״ (כשיש בתיקייה פרויקט)</li></ul>
+<h2>קיצורי מקלדת חיוניים</h2>
+<div class="tablewrap"><table><thead><tr><th>קיצור</th><th>מה עושה</th></tr></thead><tbody><tr><td>Enter</td><td>שולח הודעה</td></tr><tr><td>Esc</td><td>עוצר את Claude באמצע עבודה</td></tr><tr><td>Esc פעמיים</td><td>פותח חזרה אחורה לנקודה קודמת בשיחה</td></tr><tr><td>Shift+Tab</td><td>מחליף מצב עבודה (נלמד בשיעור 10)</td></tr><tr><td>Ctrl+C</td><td>ביטול / יציאה (פעמיים)</td></tr><tr><td>@</td><td>מזכיר קובץ: כתבו @ ואז שם קובץ</td></tr><tr><td>!</td><td>מריץ פקודת טרמינל ישירות, למשל <code>!ls</code></td></tr></tbody></table></div>
+<div class="callout tip"><b>💡 טיפ</b><p>אם משהו הולך לכיוון לא נכון – לחצו Esc מיד. אפשר תמיד לעצור, להסביר ולהמשיך.</p></div>
+<h2>יציאה וחזרה</h2>
+<p>כדי לצאת: <code>/exit</code> או Ctrl+C פעמיים. כדי לחזור לשיחה האחרונה: <code>claude --continue</code>.</p></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="0"><p class="qt">1. איך עוצרים את Claude אם הוא הולך בכיוון הלא נכון?</p><div class="opts"><button type="button" class="opt" data-i="0">Esc</button><button type="button" class="opt" data-i="1">מכבים את המחשב</button><button type="button" class="opt" data-i="2">מחכים</button></div><p class="why" hidden>Esc עוצר מיד, ואפשר להבהיר ולהמשיך.</p></div><div class="q" data-correct="0"><p class="qt">2. איך חוזרים לשיחה האחרונה?</p><div class="opts"><button type="button" class="opt" data-i="0">claude --continue</button><button type="button" class="opt" data-i="1">claude --new</button><button type="button" class="opt" data-i="2">אי אפשר</button></div><p class="why" hidden>--continue ממשיך את השיחה האחרונה בתיקייה.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>בקשו מ-Claude ליצור 3 קבצי טקסט עם רעיונות לשמות לעסק, ואז בקשו ממנו לאחד אותם לקובץ אחד ולמחוק את השאר (הוא ישאל אישור!).</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="04.html">→ חשבון, התחברות ועלויות</a><a class="pg next" href="06.html">איך מבקשים נכון: אומנות הפרומפט ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 27: Hooks: אוטומציה שרצה מעצמה | בונים עם Claude</title>
+<meta name="description" content="כללים שמופעלים תמיד, בלי להסתמך על זיכרון">
+<meta property="og:title" content="שיעור 27: Hooks: אוטומציה שרצה מעצמה | בונים עם Claude"><meta property="og:description" content="כללים שמופעלים תמיד, בלי להסתמך על זיכרון"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="27">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק ה׳: מתקדם ועולם ה-AI</div>
+<header class="lhead"><div class="lnum">שיעור 27 מתוך 30</div><h1>Hooks: אוטומציה שרצה מעצמה</h1><p class="lsub">כללים שמופעלים תמיד, בלי להסתמך על זיכרון · ⏱ כ-10 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>להבין מהו Hook ומתי הוא מופעל</li><li>ליצור Hook בסיסי</li><li>להבין את ההבדל בין הוראה לאכיפה</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;הוספת Hook&quot;, &quot;steps&quot;: [[&quot;user&quot;, &quot;צור Hook שמריץ בדיקת איות אחרי כל עריכת HTML&quot;, &quot;בקשה ל-Claude.&quot;], [&quot;tool&quot;, &quot;Edit  .claude/settings.json&quot;, &quot;מוסיף הגדרת hooks.&quot;], [&quot;user&quot;, &quot;תשנה כותרת בעמוד הבית&quot;, &quot;עריכה רגילה.&quot;], [&quot;tool&quot;, &quot;Edit  index.html&quot;, &quot;Claude עורך.&quot;], [&quot;out&quot;, &quot;[hook] spell-check index.html ✓ אין שגיאות&quot;, &quot;ה-Hook רץ אוטומטית.&quot;]]}" aria-label="סרטון הסברה: הוספת Hook">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> הוספת Hook</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>Hook</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>Claude עורך קובץ</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>אירוע PostToolUse</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>הפקודה שלכם רצה</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>תוצאה חוזרת</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>אכיפה ללא תלות בזיכרון</div></div></figure>
+<div class="prose"><h2>הבעיה</h2>
+<p>כשכותבים ב-CLAUDE.md ״תמיד תריץ בדיקות אחרי עריכה״, זו <b>בקשה</b>. Claude בדרך כלל יעשה, אך לא תמיד. Hook הוא <b>אכיפה</b>: פקודה שהמערכת מריצה בעצמה בנקודה מסוימת, בלי תלות ב-AI.</p>
+<h2>נקודות הפעלה נפוצות</h2>
+<div class="tablewrap"><table><thead><tr><th>אירוע</th><th>מתי</th></tr></thead><tbody><tr><td>PreToolUse</td><td>לפני שכלי מופעל (אפשר לחסום)</td></tr><tr><td>PostToolUse</td><td>אחרי שכלי הסתיים (למשל פורמט אחרי עריכה)</td></tr><tr><td>UserPromptSubmit</td><td>כשאתם שולחים הודעה</td></tr><tr><td>Stop</td><td>כש-Claude סיים תגובה</td></tr><tr><td>SessionStart</td><td>בתחילת שיחה</td></tr></tbody></table></div>
+<h2>דוגמה: בדיקה אחרי עריכת HTML</h2>
+<p>בקובץ <code>.claude/settings.json</code>:</p>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>{
+  &quot;hooks&quot;: {
+    &quot;PostToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Edit|Write&quot;,
+        &quot;hooks&quot;: [
+          { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;echo עודכן קובץ &gt;&gt; .claude/log.txt&quot; }
+        ]
+      }
+    ]
+  }
+}</code></pre></div>
+<p>כאן, אחרי כל עריכה או כתיבה, נרשמת שורה ביומן. בהמשך אפשר להחליף את הפקודה בבדיקת תקינות HTML או הרצת פורמטר.</p>
+<div class="callout tip"><b>💡 טיפ</b><p>הדרך הקלה ביותר: הפקודה <code>/hooks</code> או בקשה ישירה: ״צור Hook שמריץ בדיקת איות אחרי כל עריכת קובץ HTML״. Claude יכתוב את ההגדרה.</p></div>
+<div class="callout warn"><b>⚠️ שימו לב</b><p>Hook מריץ פקודות במחשב שלכם באופן אוטומטי. הגדירו רק פקודות שאתם מבינים, ואל תעתיקו Hooks ממקורות לא מוכרים.</p></div></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="0"><p class="qt">1. מה ההבדל בין Hook להוראה ב-CLAUDE.md?</p><div class="opts"><button type="button" class="opt" data-i="0">Hook נאכף אוטומטית</button><button type="button" class="opt" data-i="1">אין הבדל</button><button type="button" class="opt" data-i="2">Hook איטי</button></div><p class="why" hidden>המערכת מריצה אותו תמיד.</p></div><div class="q" data-correct="0"><p class="qt">2. איפה מגדירים Hooks?</p><div class="opts"><button type="button" class="opt" data-i="0">settings.json</button><button type="button" class="opt" data-i="1">בקובץ הסרטון</button><button type="button" class="opt" data-i="2">בדפדפן</button></div><p class="why" hidden>בהגדרות Claude Code.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>הוסיפו Hook שרושם ליומן בכל פעם ש-Claude עורך קובץ, ובדקו שהוא עובד.</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="26.html">→ Skills: מלמדים את Claude מומחיות</a><a class="pg next" href="28.html">אוטומציה: Claude Code בלי ממשק ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>

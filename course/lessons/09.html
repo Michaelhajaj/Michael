@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 9: עבודה עם קבצים: לקרוא, לערוך, ליצור | בונים עם Claude</title>
+<meta name="description" content="הכלים שמאחורי הקלעים">
+<meta property="og:title" content="שיעור 9: עבודה עם קבצים: לקרוא, לערוך, ליצור | בונים עם Claude"><meta property="og:description" content="הכלים שמאחורי הקלעים"><meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body class="lessonpage">
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="logo">🛠️</span> בונים עם Claude</a>
+<nav><a href="../index.html#lessons">כל השיעורים</a><button id="theme" type="button" aria-label="מצב כהה/בהיר">🌓</button></nav>
+</div><div class="progress"><div id="pbar"></div></div></header>
+<main id="main"><article class="wrap lesson" data-n="9">
+<div class="crumbs"><a href="../index.html">ראשי</a> / חלק ב׳: עבודה יומיומית</div>
+<header class="lhead"><div class="lnum">שיעור 9 מתוך 30</div><h1>עבודה עם קבצים: לקרוא, לערוך, ליצור</h1><p class="lsub">הכלים שמאחורי הקלעים · ⏱ כ-11 דקות</p></header>
+<section class="goals"><h2>🎯 מה נלמד בשיעור</h2><ul><li>להבין אילו כלים Claude מפעיל</li><li>לדעת לכוון אותו לקבצים ספציפיים</li><li>לעבוד עם תמונות וקבצים חיצוניים</li></ul></section>
+<section class="player" data-demo="{&quot;title&quot;: &quot;עריכה ממוקדת&quot;, &quot;steps&quot;: [[&quot;user&quot;, &quot;תסתכל על @index.html ותשנה את צבע הכפתור לירוק&quot;, &quot;מציינים קובץ עם @.&quot;], [&quot;tool&quot;, &quot;Read  index.html&quot;, &quot;קודם הוא קורא כדי להבין.&quot;], [&quot;tool&quot;, &quot;Edit  index.html&quot;, &quot;אחרי זה הוא עורך רק את מה שצריך.&quot;], [&quot;out&quot;, &quot;- background: blue;\n+ background: green;&quot;, &quot;זה diff: שורה אדומה נמחקה, ירוקה נוספה.&quot;], [&quot;claude&quot;, &quot;שיניתי את צבע הכפתור לירוק. רוצים גוון בהיר יותר?&quot;, &quot;הוא מסכם ומציע המשך.&quot;]]}" aria-label="סרטון הסברה: עריכה ממוקדת">
+<div class="ptitle"><span class="rec">● סרטון הסברה</span> עריכה ממוקדת</div>
+<div class="screen"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><div class="term" dir="ltr" aria-live="polite"><div class="start">לחצו על ▶ כדי להתחיל</div></div></div>
+<div class="caption" aria-live="polite">&nbsp;</div>
+<div class="dots"></div>
+<div class="controls">
+<button type="button" class="b-play">▶ נגן</button>
+<button type="button" class="b-prev" aria-label="צעד אחורה">⏮</button>
+<button type="button" class="b-next" aria-label="צעד קדימה">⏭</button>
+<button type="button" class="b-restart" aria-label="התחל מחדש">↺</button>
+<label>מהירות <select class="b-speed"><option value="1.5">איטי</option><option value="1" selected>רגיל</option><option value="0.6">מהיר</option></select></label>
+<label class="narr"><input type="checkbox" class="b-voice"> 🔊 קריינות</label>
+</div></section>
+<figure class="flow"><figcaption>איך Claude עורך קובץ</figcaption><div class="flowrow"><div class="node"><span class="num">1</span>Read: קורא</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">2</span>מתכנן שינוי</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">3</span>Edit: משנה</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">4</span>מציג diff</div><div class="arrow" aria-hidden="true">←</div><div class="node"><span class="num">5</span>מחכה לאישור</div></div></figure>
+<div class="prose"><h2>הכלים של Claude</h2>
+<p>כשאתם רואים בשורת העבודה שמות כמו <code>Read</code> או <code>Edit</code>, אלה ״הכלים״ שהוא מפעיל. הכרה שלהם עוזרת להבין מה קורה:</p>
+<div class="tablewrap"><table><thead><tr><th>כלי</th><th>מה עושה</th></tr></thead><tbody><tr><td>Read</td><td>קורא קובץ</td></tr><tr><td>Write</td><td>יוצר קובץ חדש</td></tr><tr><td>Edit</td><td>משנה חלק מקובץ קיים</td></tr><tr><td>Grep / Glob</td><td>מחפש טקסט או קבצים בפרויקט</td></tr><tr><td>Bash</td><td>מריץ פקודות טרמינל</td></tr><tr><td>WebSearch / WebFetch</td><td>מחפש וקורא עמודי אינטרנט</td></tr></tbody></table></div>
+<h2>להצביע על קובץ עם @</h2>
+<p>כשכותבים <code>@</code> ואחריו התחלת שם קובץ, Claude מציע השלמה, ומכניס את הקובץ ישירות להקשר. למשל:</p>
+<div class="codebox"><button class="copy" type="button" aria-label="העתקה">העתק</button><pre dir="ltr"><code>תסתכל על @index.html ותתקן את הכפתור שלא נראה טוב בנייד</code></pre></div>
+<h2>תמונות וצילומי מסך</h2>
+<p>אפשר לגרור תמונה לטרמינל או להדביק (Ctrl+V; ב-Mac לעיתים Ctrl+V ולא Cmd+V) – ו-Claude רואה אותה. זה מעולה לעיצוב: צלמו את האתר ואמרו ״תתקן את מה שרע כאן״. או תנו תמונת השראה ובקשו ״בנה משהו בסגנון הזה״.</p>
+<h2>פיקוד על כמה קבצים</h2>
+<p>כדי לבצע שינוי רחב אפשר לבקש: ״בכל עמודי ה-HTML בתיקייה, שנה את מספר הטלפון ל-050-0000000״. Claude יחפש, יציג ויאשר לפני שהוא עורך הכל.</p>
+<div class="callout tip"><b>💡 טיפ</b><p>אל תפחדו לבקש ״תראה לי קודם מה אתה מתכנן לשנות״. תוכלו לראות diff – תצוגת שינויים: אדום = נמחק, ירוק = נוסף.</p></div>
+<div class="callout warn"><b>⚠️ שימו לב</b><p>אל תתנו ל-Claude לגשת לקבצים אישיים שאינם קשורים לפרויקט. עבדו בתיקייה ייעודית.</p></div></div>
+<section class="quiz"><h2>🧠 בדקו את עצמכם</h2><div class="q" data-correct="1"><p class="qt">1. איך מצביעים על קובץ ספציפי?</p><div class="opts"><button type="button" class="opt" data-i="0">!file</button><button type="button" class="opt" data-i="1">@file</button><button type="button" class="opt" data-i="2">#file</button></div><p class="why" hidden>@ מוסיף קובץ להקשר.</p></div><div class="q" data-correct="1"><p class="qt">2. מה זה diff?</p><div class="opts"><button type="button" class="opt" data-i="0">סוג קובץ</button><button type="button" class="opt" data-i="1">תצוגה של מה שהשתנה</button><button type="button" class="opt" data-i="2">שגיאה</button></div><p class="why" hidden>מראה מה נמחק ומה נוסף.</p></div></section>
+<section class="task"><h2>✅ משימה לשיעור</h2><p>צלמו מסך של אתר שאתם אוהבים, הדביקו ל-Claude Code, ובקשו תיאור מפורט של העיצוב: צבעים, פונטים ומבנה.</p></section>
+<div class="donebox"><button type="button" id="done" class="btn big">סימון השיעור כהושלם ✔</button></div>
+<nav class="pager"><a class="pg prev" href="08.html">→ הרשאות ובטיחות: להישאר בשליטה</a><a class="pg next" href="10.html">מצב תכנון: קודם חושבים, אחר כך בונים ←</a></nav>
+</article></main>
+<footer class="foot"><div class="wrap"><p>קורס עצמאי בעברית על Claude Code והאינטרנט של ה-AI. התוכנות משתנות במהירות, ולכן בדקו תמיד גם בתיעוד הרשמי.</p><p class="small">הקורס אינו קשור לחברת Anthropic ואינו מטעמה.</p></div></footer>
+<script>window.TOTAL=30;</script>
+<script src="../assets/course.js"></script>
+</body></html>
