@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Assistant:wght@200;300;400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=202611280200">
   <link rel="stylesheet" href="css/planner.css?v=202611280200">
-  <link rel="stylesheet" href="css/plans.css?v=202611280300">
+  <link rel="stylesheet" href="css/plans.css?v=202611290900">
   <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="images/icons/apple-180.png">
@@ -65,6 +65,7 @@
           <strong>העלאת תוכנית אדריכלית</strong>
           <small>PDF, JPG או PNG: תוכנית תקרה, תוכנית חשמל או תוכנית קומה</small>
         </label>
+        <button type="button" class="pl-btn gp-quick-open" id="quickBtn">📐 מחיצה לפי מידות – בלי תוכנית (קיר ישר / L / ח, דלת, חדר רטוב)</button>
         <button type="button" class="pl-btn" id="noPlanBtn">להתחיל בלי תוכנית (שרטוט על רשת)</button>
         <p class="gp-hint" id="pdfPageRow" hidden>עמוד ב-PDF: <select id="pdfPage"></select></p>
       </div>
@@ -92,6 +93,7 @@
           <button id="zoomOut" title="הקטנה">－</button>
           <button id="zoomFit" title="התאמה למסך">⤢</button>
           <button id="delBtn" title="מחיקת הפריט הנבחר">🗑</button>
+          <button id="quickBtn2" class="gp-quick-open" title="מחיצה לפי מידות שמודדים בשטח">📐 מחיצה לפי מידות</button>
         </div>
         <div class="gp-layers">
           <label><input type="checkbox" id="lyProfiles" checked> פרופילים / ניצבים</label>
@@ -180,18 +182,61 @@
     <!-- Report for print -->
     <section id="report" class="gp-report" aria-hidden="true"></section>
   </main>
+  <dialog class="gp-quick" id="quickDlg" dir="rtl">
+    <form method="dialog" id="quickForm">
+      <h3>📐 מחיצה לפי מידות מהשטח</h3>
+      <p class="gp-hint">מכניסים את המידות שמדדתם. המערכת משרטטת, מפזרת ניצבים ולוחות לפי התקן ומוציאה כתב כמויות. אפשר לשנות הכל אחר כך.</p>
+      <div class="gp-q-shape" role="radiogroup" aria-label="צורת המחיצה">
+        <label><input type="radio" name="q-shape" value="I"> ▬ קיר ישר</label>
+        <label><input type="radio" name="q-shape" value="L" checked> ⌐ צורת L</label>
+        <label><input type="radio" name="q-shape" value="U"> ⊓ צורת ח</label>
+      </div>
+      <div class="gp-q-grid">
+        <label class="gp-f"><span>שם / חדר</span><input id="q-name" type="text" value="חדר רחצה"></label>
+        <label class="gp-f"><span>גובה הקיר – רצפה עד תקרה (ס״מ)</span><input id="q-h" type="number" inputmode="decimal" min="50" step="1" value="270"></label>
+        <label class="gp-f"><span>קטע א׳ (ס״מ)</span><input id="q-a" type="number" inputmode="decimal" min="10" step="1" value="190"></label>
+        <label class="gp-f" data-q="LU"><span>קטע ב׳ (ס״מ)</span><input id="q-b" type="number" inputmode="decimal" min="10" step="1" value="118"></label>
+        <label class="gp-f" data-q="U"><span>קטע ג׳ (ס״מ)</span><input id="q-c" type="number" inputmode="decimal" min="10" step="1" value="190"></label>
+        <label class="gp-f"><span>ניצב</span><select id="q-prof"><option value="C50">ניצב 50</option><option value="C70" selected>ניצב 70</option><option value="C100">ניצב 100</option><option value="C100h">ניצב 100 עובי 0.8 (מחוזק)</option></select></label>
+      </div>
+      <fieldset class="gp-q-door">
+        <legend>דלת / פתח</legend>
+        <div class="gp-q-grid">
+          <label class="gp-f"><span>באיזה קטע?</span><select id="q-dseg"><option value="">בלי דלת</option><option value="0">קטע א׳</option><option value="1" selected>קטע ב׳</option><option value="2">קטע ג׳</option></select></label>
+          <label class="gp-f"><span>כנף הדלת (ס״מ)</span><select id="q-leaf"><option selected>60</option><option>70</option><option>80</option><option>90</option><option value="0">אחר – לפי מידת פתח</option></select></label>
+          <label class="gp-f"><span>רוחב הפתח בשלד (ס״מ)</span><input id="q-dw" type="number" inputmode="decimal" min="30" step="1" value="70"></label>
+          <label class="gp-f"><span>גובה הפתח (ס״מ)</span><input id="q-dh" type="number" inputmode="decimal" min="100" step="1" value="210"></label>
+          <label class="gp-f"><span id="q-doff-lab">מרחק הפתח מהפינה (ס״מ)</span><input id="q-doff" type="number" inputmode="decimal" min="0" step="1" value="10"></label>
+        </div>
+        <small class="gp-hint">רוחב הפתח בשלד = הכנף + המשקוף. בדרך כלל כ־10 ס״מ יותר מהכנף, אבל תמיד לבדוק מול ספק הדלת לפני שסוגרים.</small>
+      </fieldset>
+      <div class="gp-q-checks">
+        <label><input type="checkbox" id="q-wet" checked> חדר רטוב (אמבטיה / מקלחת / שירותים) – לוח ירוק, ניצבים צפופים, שורת בלוקים</label>
+        <label><input type="checkbox" id="q-tiles" checked> חיפוי אריחים בצד החדר</label>
+        <label><input type="checkbox" id="q-ins" checked> בידוד צמר סלעים בחלל המחיצה</label>
+        <label class="gp-f gp-f--row"><span>אורך לוחות</span><select id="q-blen"><option value="auto" selected>אוטומטי לפי הגובה</option><option value="2600">120×260 (קצר – נוח לסחיבה במדרגות)</option><option value="3000">120×300</option></select></label>
+      </div>
+      <svg class="gp-q-prev" id="q-prev" viewBox="0 0 300 200" role="img" aria-label="תצוגה מקדימה של המחיצה"></svg>
+      <p class="gp-q-err" id="q-err" role="alert"></p>
+      <div class="gp-q-actions">
+        <button type="submit" value="ok" class="btn-lux" id="q-ok">לחשב ולשרטט ←</button>
+        <button type="submit" value="cancel" class="pl-btn" formnovalidate>ביטול</button>
+      </div>
+    </form>
+  </dialog>
+
 
   <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="וואטסאפ">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.1 17.3L2 22l4.8-1.1A11 11 0 1 0 20.5 3.5zM12 20.1a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-2.9.7.7-2.8-.2-.3a8.1 8.1 0 1 1 6.8 3.7zm4.5-6c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.2-.3-.2-.5-.3z"/></svg>
   </a>
 
   <script src="vendor/pdfjs/pdf.min.js"></script>
-  <script src="js/config.js?v=202611280300"></script>
-  <script src="js/ai-chat.js?v=202611280300" defer></script>
-  <script src="js/gypsum-rules.js?v=202611280300"></script>
-  <script src="js/gypsum-engine.js?v=202611280300"></script>
-  <script src="js/plans.js?v=202611280300"></script>
-  <script type="module" src="js/plans3d.js?v=202611280300"></script>
-  <script src="js/pwa.js?v=202611280300" defer></script>
+  <script src="js/config.js?v=202611290900"></script>
+  <script src="js/ai-chat.js?v=202611290900" defer></script>
+  <script src="js/gypsum-rules.js?v=202611290900"></script>
+  <script src="js/gypsum-engine.js?v=202611290900"></script>
+  <script src="js/plans.js?v=202611290900"></script>
+  <script type="module" src="js/plans3d.js?v=202611290900"></script>
+  <script src="js/pwa.js?v=202611290900" defer></script>
 </body>
 </html>

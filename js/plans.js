@@ -849,6 +849,89 @@
     showEditor(); setTool("ceiling"); save();
   };
 
+  /* ---------------- מחיצה לפי מידות (בלי תוכנית) ---------------- */
+  const qd = $("#quickDlg");
+  const qv = id => document.getElementById(id);
+  const qnum = id => parseFloat(String(qv(id).value).replace(",", ".")) || 0;
+  function quickModel() {
+    const shape = (qd.querySelector('input[name="q-shape"]:checked') || {}).value || "L";
+    const segs = [qnum("q-a"), qnum("q-b"), qnum("q-c")].slice(0, shape === "I" ? 1 : shape === "L" ? 2 : 3);
+    const dseg = qv("q-dseg").value === "" ? -1 : +qv("q-dseg").value;
+    return { shape, segs, H: qnum("q-h"), dseg, dw: qnum("q-dw"), dh: qnum("q-dh"), doff: qnum("q-doff") };
+  }
+  // נקודות הקטעים (ס״מ): א׳ מהקצה החופשי אל הפינה, ב׳ מהפינה, ג׳ מהפינה השנייה
+  function quickPts(m) {
+    const [A, B, C] = m.segs, pts = [[0, 0], [A, 0]];
+    if (m.shape !== "I") pts.push([A, B]);
+    if (m.shape === "U") pts.push([A - C, B]);
+    return pts;
+  }
+  // מרכז הפתח לאורך הקטע (ס״מ מתחילת הקטע). בקטע א׳ של L / ח המרחק נמדד מהפינה.
+  function quickDoorCenter(m) {
+    const len = m.segs[m.dseg];
+    if (m.shape !== "I" && m.dseg === 0) return len - m.doff - m.dw / 2;
+    return m.doff + m.dw / 2;
+  }
+  function quickCheck(m) {
+    if (!m.H || m.H < 50) return "חסר גובה קיר.";
+    if (m.segs.some(v => !v || v < 10)) return "חסרה מידה של אחד הקטעים.";
+    if (m.dseg >= 0) {
+      if (m.dseg >= m.segs.length) return "הדלת בקטע שלא קיים בצורה הזו – בחרו קטע אחר.";
+      if (!m.dw || !m.dh) return "חסרות מידות לפתח.";
+      if (m.dh >= m.H) return "גובה הפתח גבוה מהקיר.";
+      const c = quickDoorCenter(m), len = m.segs[m.dseg];
+      if (c - m.dw / 2 < 0 || c + m.dw / 2 > len) return `הפתח (${m.dw} ס״מ) לא נכנס בקטע (${len} ס״מ) במרחק הזה. בדקו את המרחק מהפינה.`;
+    }
+    return "";
+  }
+  function quickPreview() {
+    const m = quickModel(), svg = qv("q-prev");
+    qd.querySelectorAll("[data-q]").forEach(el => { el.hidden = !el.dataset.q.includes(m.shape); });
+    [...qv("q-dseg").options].forEach(o => { o.hidden = o.value !== "" && +o.value >= m.segs.length; });
+    qv("q-doff-lab").textContent = m.shape === "I" ? "מרחק הפתח מתחילת הקיר – הצד השמאלי בשרטוט (ס״מ)" : "מרחק הפתח מהפינה (ס״מ)";
+    const err = quickCheck(m); qv("q-err").textContent = err;
+    if (m.segs.some(v => !v)) { svg.innerHTML = ""; return; }
+    const pts = quickPts(m), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+    const sc = Math.min(200 / Math.max(1, maxX - minX), 120 / Math.max(1, maxY - minY));
+    const T = p => [50 + (p[0] - minX) * sc + (200 - (maxX - minX) * sc) / 2, 40 + (p[1] - minY) * sc];
+    let g = `<polyline points="${pts.map(p => T(p).join(",")).join(" ")}" fill="none" stroke="#2b2a27" stroke-width="7" stroke-linejoin="miter"/>`;
+    const names = ["א׳", "ב׳", "ג׳"];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = T(pts[i]), b = T(pts[i + 1]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, vert = Math.abs(a[0] - b[0]) < 1;
+      g += `<text x="${vert ? mx + 12 : mx}" y="${vert ? my : my - 10}" font-size="12" text-anchor="${vert ? "start" : "middle"}" fill="#7a6a45">${names[i]} ${m.segs[i]} ס״מ</text>`;
+      if (i === m.dseg && !err) {
+        const c = quickDoorCenter(m), ux = (pts[i + 1][0] - pts[i][0]) / m.segs[i], uy = (pts[i + 1][1] - pts[i][1]) / m.segs[i];
+        const p0 = T([pts[i][0] + ux * (c - m.dw / 2), pts[i][1] + uy * (c - m.dw / 2)]), p1 = T([pts[i][0] + ux * (c + m.dw / 2), pts[i][1] + uy * (c + m.dw / 2)]);
+        g += `<line x1="${p0[0]}" y1="${p0[1]}" x2="${p1[0]}" y2="${p1[1]}" stroke="#fcfbf8" stroke-width="9"/><line x1="${p0[0]}" y1="${p0[1]}" x2="${p1[0]}" y2="${p1[1]}" stroke="#c9a55c" stroke-width="3" stroke-dasharray="4 3"/>`;
+        g += `<text x="${(p0[0] + p1[0]) / 2 + (vert ? -10 : 0)}" y="${(p0[1] + p1[1]) / 2 + (vert ? 4 : 18)}" font-size="11" text-anchor="${vert ? "end" : "middle"}" fill="#a07f3a">פתח ${m.dw}</text>`;
+      }
+    }
+    svg.innerHTML = g;
+  }
+  qv("q-leaf").onchange = () => { const l = +qv("q-leaf").value; if (l) qv("q-dw").value = l + 10; quickPreview(); };
+  qd.addEventListener("input", quickPreview);
+  qd.addEventListener("change", quickPreview);
+  $$(".gp-quick-open").forEach(b => { b.onclick = () => { quickPreview(); if (qd.showModal) qd.showModal(); else qd.setAttribute("open", ""); }; });
+  qv("quickForm").addEventListener("submit", ev => {
+    if (ev.submitter && ev.submitter.value === "cancel") return;
+    const m = quickModel(), err = quickCheck(m);
+    if (err) { ev.preventDefault(); qv("q-err").textContent = err; return; }
+    const wet = qv("q-wet").checked, H = Math.round(m.H * 10);
+    const blen = qv("q-blen").value === "auto" ? (H <= 2600 ? 2600 : 3000) : +qv("q-blen").value;
+    const p = newPlan((qv("q-name").value || "מחיצה").trim()); p.roomH = m.H / 100;
+    S.plans.push(p); S.cur = S.plans.length - 1; S.sel = null;
+    const pts = quickPts(m).map(q => ({ x: 1 + q[0] / 100, y: 1 + q[1] / 100 })), names = ["א׳", "ב׳", "ג׳"];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const opts = { ...defaultsWall(false), name: `קטע ${names[i]}`, height: H, profile: qv("q-prof").value, wet, tiles: qv("q-tiles").checked,
+        insulation: qv("q-ins").checked, boardLen: blen, boardType: wet ? "water" : "regular", cornerStuds: i > 0 ? 1 : 0 };
+      const elements = i === m.dseg ? [{ id: uid(), kind: "door", pos: quickDoorCenter(m) / 100, w: Math.round(m.dw * 10), h: Math.round(m.dh * 10), y: 0 }] : [];
+      p.items.push({ id: uid(), type: "wall", a: pts[i], b: pts[i + 1], opts, elements });
+    }
+    computeAll(); showEditor(); setTool("select"); renderTabs(); renderResults(); save();
+    setTimeout(() => { const r = $("#results"); if (r && !r.hidden) r.scrollIntoView({ behavior: "smooth", block: "start" }); }, 350);
+  });
+
   /* ---------------- Results ---------------- */
   function allItems() { return S.plans.flatMap((p, pi) => p.items.map(it => ({ p, pi, it, res: S.results[it.id] }))).filter(x => x.res); }
   function paidCount() { return S.plans.filter(p => p.items.length).length; }
@@ -958,7 +1041,7 @@
     const items = allItems();
     const rows = E.mergeBills(items.map(x => x.res.bill));
     const reserve = (parseFloat($("#reserve").value) || 0) / 100;
-    return rows.map(r => ({ ...r, qty: r.unit === "יח׳" ? Math.ceil(r.qty * (1 + reserve)) : Math.round(r.qty * (1 + reserve) * 10) / 10 }));
+    return rows.map(r => ({ ...r, qty: (r.unit === "יח׳" || r.unit === "שפופרת" || r.unit === "שק") ? Math.ceil(r.qty * (1 + reserve)) : Math.round(r.qty * (1 + reserve) * 10) / 10 }));
   }
   const ORDER = ["board", "stud", "track", "prof", "doorstud", "cross", "ext", "hanger", "ceilAnchor", "anchor", "bracket", "doorangle", "board1", "board2", "board3", "metal", "seal", "wool", "tape", "compound", "corner", "sealant"];
   const ordKey = k => { const i = ORDER.findIndex(o => k.startsWith(o)); return i < 0 ? 99 : i; };

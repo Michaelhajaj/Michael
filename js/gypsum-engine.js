@@ -589,6 +589,11 @@
     const bill = new Bill();
     bill.add(boardKey(o.boardType, o.thickness, BL), boardName(o.boardType, o.thickness, BL), "יח׳", pack.boards);
     bill.add("stud-" + o.profile + "-" + (stock || "x"), `${prof.name} – ${(stock || Math.max(...prof.lengths)) / 1000} מ׳`, "יח׳", studPack.count);
+    if (o.cornerStuds && !o.lining) {   // פינת L / ח בין שני קטעי מחיצה
+      bill.add("stud-" + o.profile + "-" + (stock || "x"), `${prof.name} – ${(stock || Math.max(...prof.lengths)) / 1000} מ׳`, "יח׳", o.cornerStuds);
+      bill.add("corner", "פינת מגן קשיחה (לפינות חוץ ופתחים)", "מ׳", Hh / 1000 * o.cornerStuds);
+      notes.push("פינת המחיצה (L): בפינה 3 ניצבים – ניצב הקצה של כל קטע ועוד ניצב נוסף, כך שלכל לוח בפנים ובחוץ יש פרופיל להברגה. מחברים את הניצבים בברגי פח-פח כל ≤60 ס״מ. בפינה החיצונית פינת מגן לכל הגובה.");
+    }
     bill.add("track-" + trackW, (R.profiles[trackW]?.name || "מסילה") + " – 3 מ׳", "יח׳", trackPack.count);
     const fixS = strict ? P.trackFixWet : P.trackFix;
     bill.add("anchor", R.screws.anchor, "יח׳", (ceil(bottom / fixS) + 1) + (ceil(L / fixS) + 1) + 2 * (ceil(Hh / P.endStudFix) + 1));

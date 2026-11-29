@@ -195,3 +195,24 @@
   .gp-report td, .gp-report th { border: 1px solid #999; padding: 1.5mm 2mm; text-align: right; }
   .header, .wa-float { display: none !important; }
 }
+
+/* ===== מחיצה לפי מידות (בלי תוכנית) ===== */
+.gp-quick-open { border-color: var(--brass) !important; }
+#startBox .gp-quick-open { font-weight: 600; }
+.gp-quick { width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border: 1px solid var(--brass); padding: 0; background: var(--ivory, #f6f2ea); color: var(--ink); box-sizing: border-box; }
+.gp-quick::backdrop { background: rgba(10,10,9,.6); }
+.gp-quick form { padding: 18px 16px 16px; }
+.gp-quick h3 { margin: 0 0 6px; font: 400 22px var(--serif); }
+.gp-q-shape { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0 12px; }
+.gp-q-shape label { border: 1px solid var(--hair); padding: 10px 6px; text-align: center; cursor: pointer; background: #fff; font-size: 15px; position: relative; }
+.gp-q-shape label:has(input:checked) { border-color: var(--brass); background: #fbf5e7; font-weight: 600; }
+.gp-q-shape input { position: absolute; opacity: 0; pointer-events: none; }
+.gp-q-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.gp-q-door { border: 1px solid var(--hair); padding: 8px 10px 6px; margin: 4px 0 10px; min-width: 0; }
+.gp-q-door legend { padding: 0 6px; font-weight: 600; }
+.gp-q-checks { display: grid; gap: 8px; margin: 6px 0 10px; font-size: 14px; }
+.gp-q-checks > label:not(.gp-f) { display: flex; gap: 8px; align-items: flex-start; }
+.gp-q-prev { display: block; width: 100%; height: auto; max-height: 220px; background: #fcfbf8; border: 1px solid var(--hair); }
+.gp-q-err { color: #a3321f; min-height: 1.2em; margin: 6px 0; font-size: 14px; }
+.gp-q-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.gp-quick [hidden] { display: none !important; }
