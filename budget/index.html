@@ -721,6 +721,8 @@ const catOf=(type,id)=>(S.cats[type]||[]).find(c=>c.id===id)||{id,name:'(נמח�
 const catsFor=(type,acc)=>S.cats[type].filter(c=>c.acc===acc||c.acc==='both');
 const cardLbl=c=>c?(c.name||'')+(c.last4?' '+c.last4:''):'';
 const cardName=id=>cardLbl(S.cards.find(c=>c.id===id));
+function swapAcc(t,to){t.acc=to;if(!catsFor(t.type,to).some(c=>c.id===t.cat)){const mp=to==='biz'?{fuel:'b_car',car:'b_car',comm:'b_phone',insur:'b_ins',other:'b_other',home:'b_mat'}:{b_mat:'home',b_tools:'home',b_car:'fuel',b_phone:'comm',b_ins:'insur',b_fees:'other',b_other:'other'};
+  const g=mp[t.cat];t.cat=g&&catsFor(t.type,to).some(c=>c.id===g)?g:guessCat(t.desc||'',t.type,to)}}
 const accPill=a=>ACC[a]?`<span class="pill ${a}">${ACC[a].i} ${ACC[a].n}</span>`:'';
 
 // ---------- calculations ----------
@@ -910,7 +912,7 @@ function renderList(){
     if(multi())t2=pPill(t.by)+t2;
     t2+=`${t.inst?`<span class="pill">תשלום ${esc(t.inst)}</span>`:''}${t.fixed?'<span class="pill fix">קבוע</span>':''}${t.planned?'<span class="pill plan">צפוי</span>':''}`;
     html+=`<div class="tx"><div class="ico">${ico}</div><div class="mid"><div class="t1">${esc(t1)}</div><div class="t2">${t2}</div></div>
-      <div class="end"><div class="amt ${cls}">${amt}</div><div class="acts">${t.planned?`<button data-done="${esc(t.id)}" title="סמן שקרה" aria-label="סמן שקרה">✓</button>`:''}${t.type==='deposit'||t.type==='withdraw'?'':`<button data-edit="${esc(t.id)}" title="עריכה" aria-label="עריכה">✏️</button>`}<button data-del="${esc(t.id)}" title="מחיקה" aria-label="מחיקה">🗑️</button></div></div></div>`;
+      <div class="end"><div class="amt ${cls}">${amt}</div><div class="acts">${t.planned?`<button data-done="${esc(t.id)}" title="סמן שקרה" aria-label="סמן שקרה">✓</button>`:''}${(t.type==='expense'||t.type==='income')&&ACC[t.acc]?`<button data-swapacc="${esc(t.id)}" title="העבר ל${ACC[other(t.acc)].n}" aria-label="העבר ל${ACC[other(t.acc)].n}">↔</button>`:''}${t.type==='deposit'||t.type==='withdraw'?'':`<button data-edit="${esc(t.id)}" title="עריכה" aria-label="עריכה">✏️</button>`}<button data-del="${esc(t.id)}" title="מחיקה" aria-label="מחיקה">🗑️</button></div></div></div>`;
   }
   $('#txList').innerHTML=html;
 }
@@ -1523,7 +1525,7 @@ $('#qForm').addEventListener('submit',async e=>{e.preventDefault();const text=$(
   qQueue.push(...entries.slice(0,10).map(x=>toDraft(x,text)));pump()});
 $('#qOut').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.swap!=null){const x=qDone[+b.dataset.swap];const to=other(x.acc);
-    for(const t of S.tx){if(!x.ids.includes(t.id))continue;t.acc=to;if(!catsFor(t.type,to).some(c=>c.id===t.cat)){const mp=to==='biz'?BIZMAP:HOMEMAP;const g=mp[t.cat];t.cat=g&&catsFor(t.type,to).some(c=>c.id===g)?g:guessCat(t.desc||'',t.type,to)}}
+    for(const t of S.tx){if(x.ids.includes(t.id))swapAcc(t,to)}
     x.acc=to;const t0=S.tx.find(t=>t.id===x.ids[0]);if(t0){const c=catOf(t0.type,t0.cat);x.line=x.line.replace(/(🏠 משותף|🧰 עסקי)/,ACC[to].i+' '+ACC[to].n);}
     save();render();renderQ();toast('הועבר ל'+ACC[to].n+' ✓');return}
   if(b.dataset.undo!=null){const x=qDone[+b.dataset.undo];S.tx=S.tx.filter(t=>!x.ids.includes(t.id));qDone.splice(+b.dataset.undo,1);save();render();renderQ();toast('בוטל');return}
@@ -1565,6 +1567,8 @@ $('#saveMore').onclick=()=>submitForm(true);
 ['#fSearch','#fType','#fCat','#fPay','#fWho'].forEach(s=>$(s).addEventListener('input',renderList));
 $('#txList').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.swapacc){const t=S.tx.find(x=>x.id===b.dataset.swapacc);if(!t)return;const to=other(t.acc);
+    const grp=t.group?S.tx.filter(x=>x.group===t.group):[t];grp.forEach(x=>swapAcc(x,to));save();render();toast(`"${t.desc||catOf(t.type,t.cat).name}" הועבר ל${ACC[to].i} ${ACC[to].n} ✓`);return}
   if(b.dataset.edit)openForm(S.tx.find(t=>t.id===b.dataset.edit));
   if(b.dataset.done){S.tx.find(t=>t.id===b.dataset.done).planned=false;save();render();toast('סומן ✓')}
   if(b.dataset.del){const t=S.tx.find(x=>x.id===b.dataset.del);
@@ -1767,7 +1771,7 @@ async function firstLoad(canWrite,localS){
 }
 
 applyTheme();render();initCloud();
-const APP_V='2026-11-29a';
+const APP_V='2026-11-29b';
 if(/\.web\.app$|firebaseapp\.com$/.test(location.hostname)){setTimeout(()=>{
   fetch('https://raw.githubusercontent.com/Michaelhajaj/Michael/refs/heads/claude/professional-plaster-website-nqz53v/budget/index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(h=>{
     if(!h||h.indexOf('</html>')<0)return;const m=h.match(/const APP_V='([^']+)'/);if(!m||m[1]<=APP_V)return;
