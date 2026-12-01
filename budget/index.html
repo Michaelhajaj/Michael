@@ -242,6 +242,14 @@ ol.steps{padding-inline-start:20px;margin:8px 0;font-size:14.5px}
 .nowbar .sub2 b{color:var(--ink)}
 .nowbar .brk{display:flex;flex-wrap:wrap;gap:2px 12px;width:100%}
 .nowbar .cashpart{text-decoration:underline dotted;text-underline-offset:3px}
+.uplist{display:flex;flex-direction:column;margin-top:8px}
+.up{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.up:last-child{border-bottom:0}
+.up .ud{font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:13.5px;flex:none;width:44px}
+.up .ui{flex:none}
+.up .ul{flex:1;min-width:0;font-weight:600}
+.up .ua{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up button{border:0;background:var(--surface-2);border-radius:8px;width:32px;height:30px;cursor:pointer;flex:none}
 .bankhead .bigline{font-size:24px;font-weight:800;letter-spacing:-.3px}
 ol.steps li{margin-bottom:6px}
 </style>
@@ -293,6 +301,7 @@ ol.steps li{margin-bottom:6px}
 <div id="roBanner" class="status warn" style="margin-top:16px" hidden><div class="ic">🔒</div><div><b>אפשר רק לצפות</b><p>כדי לרשום תנועות צריך הרשאת עריכה. בקש ממי ששיתף איתך את הקישור לשתף אותך כ"עורך" (Editor).</p></div></div>
 <section class="view on" id="v-dash">
   <div id="statusBox"></div>
+  <div id="upBox"></div>
   <div class="grid stats" id="stats"></div>
   <div style="height:14px"></div>
   <div id="bankBox"></div>
@@ -435,8 +444,14 @@ ol.steps li{margin-bottom:6px}
         <input type="month" id="mStart">
       </label>
     </div>
-    <p class="muted" style="font-size:13.5px;margin-top:0">רווח נטו = כל ההכנסות (עסק + בית) פחות כל ההוצאות של החשבון העסקי. העברות בין החשבונות לא נספרות. הכנסה מקטגוריה שמסומנת "בלי מעשר" (כמו החזרים) לא נספרת.</p>
+    <p class="muted" style="font-size:13.5px;margin-top:0">בשיטת "רווח נטו": על כל הכנסה רגילה (משכורת, מענק לידה, קצבה) המעשר הוא מהסכום המלא, בלי להוריד הוצאות בית כמו סופר. על העסק המעשר הוא מהרווח: הכנסות העסק פחות הוצאות העסק. חודש עם הפסד בעסק לא מוריד מהמעשר על המשכורת. העברות בין החשבונות והחזרי חובות לא נספרים, וגם הכנסה מקטגוריה שמסומנת "בלי מעשר" (כמו החזרים).</p>
     <button class="btn small" id="saveMaaser">שמור</button>
+  </div>
+  <div class="card">
+    <h2>🔁 קבועים כל חודש</h2>
+    <p class="sub">תשלומים והכנסות שחוזרים כל חודש באותו יום. כל אחד נכנס לבד לחודש הנוכחי ולחודש הבא כ"צפוי". מוסיפים חדש דרך "+ הוסף תנועה" עם סימון "קבוע כל חודש".</p>
+    <div class="list-edit" id="recEdit"></div>
+    <div class="btns" style="margin-top:8px"><button class="btn small" id="saveRec">שמור</button></div>
   </div>
   <div class="card">
     <h2>🐷 יעד חיסכון</h2>
@@ -493,7 +508,8 @@ ol.steps li{margin-bottom:6px}
     <p>כשאתה מעביר כסף מהעסק הביתה (או הפוך), רושמים <b>"↔️ העברה"</b>. העברה היא לא הכנסה ולא הוצאה: בתצוגת "הכל" היא לא נספרת, ובתצוגה של חשבון אחד היא מופיעה ככסף שנכנס או יצא ממנו. ככה תמיד רואים כמה העסק הרוויח, כמה הבית הוציא, וכמה עבר ביניהם.</p>
     <h3>💝 מעשרות</h3>
     <ul>
-      <li>האפליקציה מחשבת 10% מה<b>רווח נטו</b> של החודש: כל ההכנסות פחות הוצאות העסק.</li>
+      <li>על כל הכנסה רגילה (משכורת, מענק לידה) – 10% מהסכום המלא. הוצאות בית כמו סופר לא מורידות מהמעשר.</li>
+      <li>על העסק – 10% מהרווח: הכנסות העסק פחות הוצאות העסק. למשל חומרים ב-700 והכנסה של 3,500 ← רווח 2,800 ← מעשר 280.</li>
       <li>כשאתה נותן מעשר או צדקה, לוחצים <b>"💝 רשום מעשר"</b> ורושמים את הסכום. לדוגמה: צריך לתת 1,000 ₪ ונתת 100 ₪, אז נשאר לך לתת עוד 900 ₪.</li>
       <li>מה שלא נתת עובר לחודש הבא ("מחודשים קודמים"). אם נתת יותר, זה נזקף לזכותך בחודשים הבאים.</li>
       <li>אפשר לשנות את האחוז ואת שיטת החישוב בהגדרות.</li>
@@ -670,7 +686,7 @@ const sgn=v=>v<0?'−':'';
 // ---------- state ----------
 function migrate(s){
   s=s||{};s.tx=Array.isArray(s.tx)?s.tx:[];s.cards=Array.isArray(s.cards)?s.cards:[];s.rules=s.rules||{};s.settings=s.settings||{};
-  s.people=s.people&&typeof s.people==='object'?s.people:{};s.debts=Array.isArray(s.debts)?s.debts:[];
+  s.people=s.people&&typeof s.people==='object'?s.people:{};s.debts=Array.isArray(s.debts)?s.debts:[];s.recurring=Array.isArray(s.recurring)?s.recurring:[];
   s.cats=s.cats||{};s.cats.expense=s.cats.expense||[];s.cats.income=s.cats.income||[];
   if(!s.cats.expense.length)s.cats.expense=[{id:'maaser',name:'מעשרות וצדקה',icon:'💝',budget:0,acc:'both'}].concat(DEF_EXP.map(([id,name,icon])=>({id,name,icon,budget:0,acc:'home'})),BIZ_EXP.map(([id,name,icon])=>({id,name,icon,budget:0,acc:'biz'})));
   if(!s.cats.income.length)s.cats.income=DEF_INC.map(([id,name,icon])=>({id,name,icon,acc:'home',nm:id==='refund'})).concat(BIZ_INC.map(([id,name,icon])=>({id,name,icon,acc:'biz'})));
@@ -742,10 +758,12 @@ function totals(m,v=view){
   const M=maaserInfo(m);const maaserDue=(v!=='biz'&&st.maaserOn)?Math.max(M.total,0):0;
   return{inc,incP,exp,expP,tin,tout,profit,flow,saving,M,maaserDue,left:flow-saving-maaserDue,tx,debtPay};
 }
-function maaserMonth(m){let inc=0,bexp=0,given=0;
-  for(const t of monthTx(m)){if(t.type==='income'){if(!catOf('income',t.cat).nm)inc+=t.amount}else if(t.type==='expense'&&!t.debt){if(t.cat==='maaser')given+=t.amount;else if(t.acc==='biz')bexp+=t.amount}}
-  const base=S.settings.maaserBase==='gross'?inc:inc-bexp;
-  return{inc,bexp,base,owed:Math.max(base,0)*(+S.settings.maaserPct||0)/100,given}}
+function maaserMonth(m){let hinc=0,binc=0,bexp=0,given=0;
+  for(const t of monthTx(m)){if(t.type==='income'){if(catOf('income',t.cat).nm)continue;if(t.acc==='biz')binc+=t.amount;else hinc+=t.amount}
+    else if(t.type==='expense'&&!t.debt){if(t.cat==='maaser')given+=t.amount;else if(t.acc==='biz')bexp+=t.amount}}
+  const bprofit=Math.max(0,binc-bexp),inc=hinc+binc;
+  const base=S.settings.maaserBase==='gross'?inc:hinc+bprofit;
+  return{inc,hinc,binc,bexp,bprofit,base,owed:Math.max(base,0)*(+S.settings.maaserPct||0)/100,given}}
 function firstMonth(){let f=null;for(const m in monthIdx())if(!f||m<f)f=m;return f}
 function maaserInfo(m){const x=maaserMonth(m);let carry=0;const start=S.settings.maaserStart||firstMonth();
   if(start&&start<m){let k=start,g=0;while(k<m&&g++<240){const y=maaserMonth(k);carry+=y.owed-y.given;k=addM(k,1)}}
@@ -814,11 +832,11 @@ function renderDash(){
         ${Math.abs(M.carry)>=1?`<span>${M.carry>0?'נשאר מחודשים קודמים':'נתת מראש בחודשים קודמים'}</span><span class="v">${M.carry>0?'':'−'}${money(M.carry)}</span>`:''}
         <span class="big">${M.total>0.5?'סה"כ לתת עכשיו':'סה"כ'}</span><span class="v big" style="color:var(--maaser)">${M.total>0.5?money(M.total):'✓ הכל ניתן'+(M.total<-0.5?` (+${money(M.total)} מראש)`:'')}</span>
       </div>
-      <p class="muted" style="font-size:13px;margin:0">${st.maaserBase==='net'?`רווח נטו = הכנסות ${money(M.inc)} פחות הוצאות העסק ${money(M.bexp)}`:`לפי כל ההכנסות: ${money(M.inc)}`}</p></div>`;
+      <p class="muted" style="font-size:13px;margin:0">${maaserText(M)}</p></div>`;
     $('#giveMaaser').onclick=()=>openForm(null,{type:'expense',acc:'home',cat:'maaser',amount:M.total>0?r2(M.total):'',desc:'מעשרות'});
   }else $('#maaserBox').innerHTML='';
 
-  renderWallet();renderDebts();
+  renderWallet();renderDebts();renderUpcoming();
   if(view==='all'){
     const A=totals(cur,'home'),B=totals(cur,'biz');
     const row=(a,X)=>`<tr><td>${accPill(a)}</td><td class="num">${money(X.inc)}</td><td class="num">${money(X.exp)}</td><td class="num" style="color:${X.profit>=0?'var(--good)':'var(--bad)'}">${sgn(X.profit)}${money(X.profit)}</td><td class="num">${X.tin-X.tout>0?'+':sgn(X.tin-X.tout)}${money(X.tin-X.tout)}</td><td class="num" style="font-weight:700">${sgn(X.flow)}${money(X.flow)}</td></tr>`;
@@ -970,7 +988,7 @@ function renderSettings(){
     $(type==='expense'?'#catExpEdit':'#catIncEdit').innerHTML=S.cats[type].map(c=>`<div class="it" data-type="${type}" data-id="${esc(c.id)}"><input class="ic" type="text" value="${esc(c.icon)}" maxlength="4" aria-label="אימוג'י"><input type="text" class="nm" value="${esc(c.name)}" aria-label="שם">${accSel(c.acc,true)}${type==='income'?`<label title="הכנסה שלא חייבת במעשר"><input type="checkbox" class="nmc"${c.nm?' checked':''}>בלי מעשר</label>`:''}${c.id==='maaser'?'':`<button data-rmcat="${type}:${esc(c.id)}" aria-label="מחק">🗑️</button>`}</div>`).join('');
   $('#theme').value=st.theme||'';
   $('#peopleEdit').innerHTML=Object.entries(people()).map(([k,x])=>`<div class="it" data-pid="${esc(k)}"><span class="dotc" style="--pc:${esc(x.color)}"></span><input type="text" class="nm" value="${esc(x.name)}" maxlength="20" aria-label="שם"><label style="font-size:12.5px;white-space:nowrap">הכנסות ל:</label><select class="ia" aria-label="לאן נכנסות ההכנסות"><option value="biz"${incAccOf(k)==='biz'?' selected':''}>🧰 עסקי</option><option value="home"${incAccOf(k)==='home'?' selected':''}>🏠 משותף</option><option value="ask"${incAccOf(k)==='ask'?' selected':''}>❓ לשאול</option></select>${k===me?'<span class="pill">אתה</span>':''}</div>`).join('')||'<div class="muted">עוד לא נבחר שם</div>';
-  $('#meName').textContent=pName(me)||'…';renderSrv();
+  $('#meName').textContent=pName(me)||'…';renderSrv();renderRecSettings();
   $('#shareHow').hidden=backend!=='claude';
   $('#whoNote').textContent=cloud&&backend==='firebase'?'☁️ הנתונים נשמרים בשרת שלכם ומסונכרנים בין כל מי שנכנס עם מייל וסיסמה. כל תנועה מסומנת בשם של מי שרשם אותה.':cloud?(readOnly?'🔒 אתה מחובר עם הרשאת צפייה בלבד.':'☁️ הנתונים משותפים לכל מי שהקישור משותף איתו בהרשאת עריכה, ומתעדכנים אצל כולם תוך שניות. כל תנועה מסומנת בשם של מי שרשם אותה.'):'📱 כרגע הנתונים שמורים רק במכשיר הזה. כדי לסנכרן עם אסתר, פותחים את האפליקציה מהקישור ב-Claude (ההסבר למטה).';
 }
@@ -991,7 +1009,7 @@ function openForm(t,preset){
   $('#iFrom').value=t&&t.type==='transfer'?t.acc:'biz';$('#iTo').value=t&&t.type==='transfer'?t.to:'home';
   $('#iCard').innerHTML=S.cards.map(c=>`<option value="${esc(c.id)}">${esc(cardLbl(c))} (${ACC[c.acc].n})</option>`).join('')||'<option value="">אין כרטיסים – הוסף בהגדרות</option>';
   if(t&&t.card)$('#iCard').value=t.card;else pickCard();
-  paintForm();$('#modal').classList.add('on');setTimeout(()=>$('#iAmount').focus(),50);
+  paintForm();$('#modal').classList.add('on');setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#txForm')&&a.tagName!=='BUTTON')return;$('#iAmount').focus()},50);
 }
 function pickCard(){const c=S.cards.find(c=>c.acc===form.acc);if(c)$('#iCard').value=c.id}
 function closeForm(){$('#modal').classList.remove('on')}
@@ -1035,6 +1053,9 @@ function submitForm(keepOpen){
       for(let i=k;i<=n;i++){const m=addM(ym(date),i-k),d=Math.min(+date.slice(8),daysIn(m));
         S.tx.push(Object.assign({},base,{id:uid(),ts:Date.now()+i,group:g,inst:i+'/'+n,amount:i===1?firstAmt:per,date:m+'-'+pad(d),fixed:false,planned:i>k||base.planned}))}
       msg=`נשמר ✓ – ${n-k+1} תשלומים`}
+    else if(base.fixed&&(base.type==='expense'||base.type==='income')){const rid=uid();
+      S.recurring=(S.recurring||[]).concat([{id:rid,type:base.type,acc:base.acc,cat:base.cat,pay:base.pay||null,card:base.card||'',desc:base.desc||catOf(base.type,base.cat).name,amount:r2(amount),day:+date.slice(8),from:ym(date),by:me}]);
+      S.tx.push(Object.assign({},base,{id:'r_'+rid+'_'+ym(date),ts:Date.now(),amount,date,rec:rid}));idx=null;ensureRecurring();msg='נשמר ✓ – יחזור כל חודש ב-'+(+date.slice(8))}
     else S.tx.push(Object.assign({},base,{id:uid(),ts:Date.now(),amount,date}));
   }
   const wasEdit=!!form.editId;
@@ -1341,6 +1362,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#debtBox b
 // one-tap import from a private link: #debts=<base64 JSON [{name,amount}]>
 addEventListener('hashchange',()=>checkHashImport());
 async function checkHashImport(){
+  const rc=location.hash.match(/^#rec=([A-Za-z0-9_\-+/=%]+)/);
+  if(rc&&!readOnly){let list;try{const b64=decodeURIComponent(rc[1]).replace(/-/g,'+').replace(/_/g,'/');list=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64),c=>c.charCodeAt(0))))}catch(e){return}
+    try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(!Array.isArray(list)||!list.length)return;
+    const lines=list.map(x=>`• ${x.desc}: ${money(+x.amount)} ב-${x.day} לחודש`).join('\n');
+    if(!await ask(`להוסיף ${list.length} תשלומים קבועים?\n${lines}`,[['כן, הוסף',true,''],['לא',false,'ghost']]))return;
+    const n=addRecurring(list);toast(n?`נוספו ${n} תשלומים קבועים ✓`:'כבר קיימים');return}
   const w=location.hash.match(/^#wallet=(\d{1,7}(?:\.\d{1,2})?)$/);
   if(w&&!readOnly){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
     const v=r2(+w[1]);if(!await ask(`לעדכן את המזומן בארנק${multi()?' של '+pName(me):''} ל-${money(v)}?`,[['כן, עדכן',true,''],['לא',false,'ghost']]))return;
@@ -1353,10 +1380,56 @@ async function checkHashImport(){
   const n=addDebts(list);toast(n?`נוספו ${n} חובות ✓`:'החובות כבר קיימים');
 }
 
+// ---------- recurring monthly items (rent, standing orders, salary) ----------
+const recLbl=r=>r.type==='income'?'💰':r.pay==='cash'?'💵':r.pay==='standing'?'🔁':r.pay==='credit'?'💳':r.pay==='bit'?'📱':'🏦';
+function ensureRecurring(){if(readOnly)return false;const T=S.recurring||[];if(!T.length)return false;
+  const skip=(S.settings&&S.settings.recSkip)||{};const m0=ym(today());let added=0;const have=new Set(S.tx.map(t=>t.id));
+  for(const r of T)for(const m of [m0,addM(m0,1)]){if(r.from&&m<r.from)continue;const id='r_'+r.id+'_'+m;if(have.has(id)||skip[id])continue;
+    const d=m+'-'+pad(Math.min(r.day||1,daysIn(m)));
+    S.tx.push({id,ts:Date.now()+added,type:r.type,acc:r.acc,cat:r.cat,pay:r.type==='expense'?r.pay:undefined,card:r.pay==='credit'?r.card||'':undefined,desc:r.desc,amount:r.amount,date:d,planned:true,fixed:true,rec:r.id,by:r.by||me});added++}
+  if(added){idx=null;save()}return added>0}
+function addRecurring(list){S.recurring=(S.recurring||[]).slice();let n=0;
+  for(const x of list){const amount=r2(+x.amount),day=Math.min(31,Math.max(1,parseInt(x.day)||1));const desc=String(x.desc||'').trim().slice(0,60);
+    if(!(amount>0)||!desc)continue;if(S.recurring.some(r=>r.desc===desc&&r.amount===amount&&r.day===day))continue;
+    const type=x.type==='income'?'income':'expense',acc=x.acc==='biz'?'biz':'home';
+    const cat=S.cats[type].some(c=>c.id===x.cat)?x.cat:guessCat(desc,type,acc);
+    S.recurring.push({id:uid(),type,acc,cat,pay:type==='expense'?(PAY[x.pay]?x.pay:'standing'):null,card:x.card||'',desc,amount,day,from:ym(today()),by:me});n++}
+  if(n){ensureRecurring();save();render()}return n}
+function upcomingItems(days){const t0=today(),t1=dayAdd(t0,days),out=[];
+  for(const t of S.tx){if(!t.planned||t.date<t0||t.date>t1||!inView(t))continue;if(t.type==='transfer'||t.type==='deposit'||t.type==='withdraw')continue;
+    out.push({date:t.date,amt:t.type==='income'?t.amount:-t.amount,label:t.desc||catOf(t.type,t.cat).name,icon:recLbl(t),via:t.type==='income'?'הכנסה צפויה':t.pay==='cash'?'במזומן':t.pay==='standing'?'הוראת קבע':t.pay==='credit'?'באשראי':(PAY[t.pay]||{}).n||'',id:t.id,acc:t.acc})}
+  const accs=view==='all'?['home','biz']:[view];const byCard={};
+  for(const A of accs)for(const e of bankEffects(A))if(e[3]===1&&e[0]>=t0&&e[0]<=t1){const k=e[2]+'|'+e[0];byCard[k]=(byCard[k]||0)+e[1]}
+  for(const k in byCard){const [cid,d]=k.split('|');const c=cardById(cid);out.push({date:d,amt:byCard[k],label:'חיוב '+cardLbl(c),icon:'💳',via:'מהבנק',acc:c&&c.acc})}
+  return out.sort((a,b)=>a.date.localeCompare(b.date))}
+function renderUpcoming(){const box=$('#upBox');const items=upcomingItems(31);
+  if(!items.length&&!(S.recurring||[]).length){box.innerHTML='';return}
+  const out=items.filter(i=>i.amt<0).reduce((s,i)=>s-i.amt,0),inn=items.filter(i=>i.amt>0).reduce((s,i)=>s+i.amt,0);
+  box.innerHTML=`<div class="card"><div class="flex"><h2 style="margin:0">📅 תשלומים קרובים</h2><span class="muted right" style="font-size:13px">30 הימים הבאים</span></div>
+    ${items.length?`<div class="uplist">${items.map(i=>`<div class="up"><span class="ud">${i.date.slice(8)}/${i.date.slice(5,7)}</span><span class="ui">${i.icon}</span><span class="ul">${esc(i.label)}<span class="h">${esc(i.via)}${view==='all'&&ACC[i.acc]?' · '+ACC[i.acc].n:''}</span></span><span class="ua" style="color:${i.amt<0?'var(--ink)':'var(--good)'}">${i.amt<0?'−':'+'}${money(i.amt)}</span>${i.id?`<button type="button" data-done="${esc(i.id)}" title="סמן ששולם" aria-label="סמן ששולם">✓</button>`:'<span style="width:32px"></span>'}</div>`).join('')}</div>
+      <div class="mrows" style="margin:10px 0 0"><span class="big">סה"כ יוצא</span><span class="v big">${money(out)}</span>${inn?`<span>צפוי להיכנס</span><span class="v" style="color:var(--good)">+${money(inn)}</span>`:''}</div>`
+    :'<p class="muted" style="margin:6px 0 0">אין תשלומים קרובים.</p>'}
+    <p class="muted" style="font-size:13px;margin:8px 0 0">תשלום קבוע מוסיפים ב"+ הוסף תנועה" עם סימון "קבוע כל חודש", ומנהלים בהגדרות ← "🔁 קבועים כל חודש". כשתשלום יורד בפועל, לוחצים ✓.</p></div>`;}
+document.addEventListener('click',e=>{const b=e.target.closest('#upBox [data-done]');if(!b)return;const t=S.tx.find(x=>x.id===b.dataset.done);if(!t)return;t.planned=false;save();render();toast('סומן ששולם ✓')});
+function renderRecSettings(){const L=S.recurring||[];
+  $('#recEdit').innerHTML=L.length?L.map(r=>`<div class="it" data-rec="${esc(r.id)}"><span style="flex:none">${recLbl(r)}</span><input type="text" class="rd" value="${esc(r.desc)}" aria-label="תיאור"><input type="number" class="ra" value="${r.amount}" min="0" step="1" aria-label="סכום" style="width:90px;flex:none"><label style="font-size:12px;white-space:nowrap">ב-<input type="number" class="rday" value="${r.day}" min="1" max="31" aria-label="יום בחודש" style="width:52px;padding:11px 4px;text-align:center"></label>${accPill(r.acc)}<button type="button" data-rmrec="${esc(r.id)}" aria-label="מחק">🗑️</button></div>`).join(''):'<div class="muted">אין עדיין תשלומים קבועים.</div>'}
+function syncRec(){S.recurring=(S.recurring||[]).map(r=>{const row=$(`#recEdit [data-rec="${r.id}"]`);if(!row)return r;
+  const n=Object.assign({},r,{desc:row.querySelector('.rd').value.trim()||r.desc,amount:r2(parseFloat(row.querySelector('.ra').value)||r.amount),day:Math.min(31,Math.max(1,parseInt(row.querySelector('.rday').value)||r.day))});
+  if(n.amount!==r.amount||n.day!==r.day||n.desc!==r.desc){for(const t of S.tx)if(t.rec===r.id&&t.planned&&t.date>=today()){t.amount=n.amount;t.desc=n.desc;const m=ym(t.date);t.date=m+'-'+pad(Math.min(n.day,daysIn(m)))}}return n})}
+// ---------- maaser explanation helper ----------
+function maaserText(M){const st=S.settings;if(st.maaserBase==='gross')return`לפי כל ההכנסות: ${money(M.inc)}`;
+  const parts=[];if(M.hinc)parts.push(`הכנסות (משכורת, מענקים וכו'): ${money(M.hinc)} ← ${money(M.hinc*(+st.maaserPct||0)/100)}`);
+  if(M.binc||M.bexp)parts.push(`רווח העסק: ${money(M.binc)} פחות הוצאות העסק ${money(M.bexp)} = ${M.binc-M.bexp<0?'הפסד ':''}${money(M.binc-M.bexp)} ← ${money(M.bprofit*(+st.maaserPct||0)/100)}`);
+  return parts.join('<br>')||'אין עדיין הכנסות החודש'}
+$('#saveRec').onclick=()=>{try{document.activeElement.blur()}catch(x){}syncRec();save();render();renderRecSettings();toast('הקבועים נשמרו ✓')};
+$('#recEdit').addEventListener('click',async e=>{const b=e.target.closest('[data-rmrec]');if(!b)return;const r=(S.recurring||[]).find(x=>x.id===b.dataset.rmrec);if(!r)return;
+  if(!await yes(`להפסיק את "${r.desc}" כל חודש? תשלומים שכבר שולמו יישארו.`,'כן, הפסק'))return;
+  S.recurring=S.recurring.filter(x=>x!==r);S.tx=S.tx.filter(t=>!(t.rec===r.id&&t.planned&&t.date>=today()));save();render();renderRecSettings();toast('הופסק')});
+
 // ---------- wallet: cash that hasn't reached the bank ----------
 function walletOf(pid,upto){let b=0,any=false;const W=(S.settings&&S.settings.wallet)||{};
   for(const k in W){if(pid!==undefined&&k!==(pid||''))continue;if(upto&&ym(W[k].date)>upto)continue;b+=+W[k].amount||0;any=true}
-  for(const t of S.tx){if(upto&&ym(t.date)>upto)continue;const who=t.by||'';if(pid!==undefined&&who!==(pid||''))continue;
+  const td=today();for(const t of S.tx){if(upto&&ym(t.date)>upto)continue;if(t.date>td)continue;const who=t.by||'';if(pid!==undefined&&who!==(pid||''))continue;
     const an=W[who];if(an&&t.date<=an.date)continue;
     if(t.type==='income'&&t.cash){b+=t.amount;any=true}
     else if(t.type==='expense'&&t.pay==='cash'){b-=t.amount;any=true}
@@ -1365,14 +1438,14 @@ function walletOf(pid,upto){let b=0,any=false;const W=(S.settings&&S.settings.wa
   return{b:r2(b),any}}
 function renderWallet(){if(typingIn('#walletBox'))return;
   const box=$('#walletBox');if(view==='biz'&&false)return;
-  const all=walletOf(undefined,cur);
+  const all=walletOf(undefined);
   const setForm=`<div class="bank-set" id="walSet" ${walFormOpen?'':'hidden'}><div class="flex"><span>כמה מזומן יש לך${multi()?' ('+esc(pName(me))+')':''} בארנק עכשיו?</span>
     <input type="number" id="walAmt" inputmode="decimal" min="0" step="1" placeholder="סכום ₪" aria-label="כמה מזומן בארנק" style="max-width:130px;margin:0"></div>
     <div class="btns" style="margin-top:8px"><button class="btn small" type="button" id="walSave">שמור</button><button class="btn small ghost" type="button" id="walCancel">ביטול</button></div></div>`;
   if(!all.any){box.innerHTML=`<div class="card wallet-card"><div class="flex"><h2 style="margin:0">👛 מזומן בארנק</h2><button class="btn small ghost right" type="button" id="walEdit">✏️ כמה יש לי בארנק</button></div>${setForm}</div>`;bindWallet();return}
   let cin=0,cout=0,dep=0,wd=0;
   for(const t of monthTx(cur)){if(t.type==='income'&&t.cash)cin+=t.amount;else if(t.type==='expense'&&t.pay==='cash')cout+=t.amount;else if(t.type==='deposit')dep+=t.amount;else if(t.type==='withdraw')wd+=t.amount}
-  const per=multi()?Object.keys(people()).map(k=>[k,walletOf(k,cur)]).filter(([,w])=>w.any):[];
+  const per=multi()?Object.keys(people()).map(k=>[k,walletOf(k)]).filter(([,w])=>w.any):[];
   const leak=cin>0&&cout>0?Math.min(100,Math.round(cout/cin*100)):0;
   box.innerHTML=`<div class="card wallet-card"><div class="flex"><h2 style="margin:0">👛 מזומן בארנק</h2><button class="btn small ghost right" type="button" id="walEdit">✏️ כמה יש לי בארנק</button></div>${setForm}
     <div class="mrows">
@@ -1573,10 +1646,10 @@ $('#txList').addEventListener('click',e=>{
   if(b.dataset.done){S.tx.find(t=>t.id===b.dataset.done).planned=false;save();render();toast('סומן ✓')}
   if(b.dataset.del){const t=S.tx.find(x=>x.id===b.dataset.del);
     (t.group?ask('זו עסקה בתשלומים. מה למחוק?',[['את כל התשלומים','all','danger'],['רק את התשלום הזה','one','danger'],['ביטול',null,'ghost']]):yes('למחוק את "'+(t.desc||(t.type==='transfer'?'העברה':catOf(t.type,t.cat).name))+'"?').then(v=>v?'one':null))
-    .then(v=>{if(!v)return;S.tx=v==='all'?S.tx.filter(x=>x.group!==t.group):S.tx.filter(x=>x.id!==t.id);save();render();toast('נמחק')})}
+    .then(v=>{if(!v)return;if(t.rec)S.settings=Object.assign({},S.settings,{recSkip:Object.assign({},S.settings.recSkip||{},{[t.id]:1})});S.tx=v==='all'?S.tx.filter(x=>x.group!==t.group):S.tx.filter(x=>x.id!==t.id);save();render();toast('נמחק')})}
 });
 $('#copyFixed').onclick=()=>{
-  const prev=monthTx(addM(cur,-1)).filter(t=>t.fixed&&inView(t));
+  const prev=monthTx(addM(cur,-1)).filter(t=>t.fixed&&!t.rec&&inView(t));
   if(!prev.length){toast('אין תנועות "קבוע" בחודש הקודם');return}
   const exist=monthTx(cur);let n=0;
   for(const t of prev){if(exist.some(x=>x.fixed&&x.type===t.type&&x.acc===t.acc&&x.cat===t.cat&&(x.desc||'')===(t.desc||'')))continue;
@@ -1633,10 +1706,10 @@ $('#savePeople').onclick=()=>{const np=Object.assign({},S.people);$$('#peopleEdi
 // ---------- shared household storage (claude.ai) ----------
 // meta doc: settings, cards, categories, people, members (account id -> person)
 // tx-YYYY-MM docs: {items:{<txId>: tx}} – each change merges only its own item, so two people never overwrite each other
-const TXK=['id','ts','type','acc','to','amount','date','cat','pay','card','desc','fixed','planned','group','inst','src','by','cash','debt'];
+const TXK=['id','ts','type','acc','to','amount','date','cat','pay','card','desc','fixed','planned','group','inst','src','by','cash','debt','rec'];
 const normTx=t=>{const o={};for(const k of TXK)o[k]=t[k]===undefined?null:t[k];return o};
 const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
-const META_KEYS=['cards','cats','settings','rules','people','debts','v'];
+const META_KEYS=['cards','cats','settings','rules','people','debts','recurring','v'];
 const metaOf=o=>{const m={};for(const k of META_KEYS)m[k]=o[k]===undefined?null:o[k];return m};
 let base={},pend={},metaBase='',metaPend=null,memberPend=null,members={},hasMeta=false,houseMonths=new Set(),flushing=Promise.resolve(),afterFlush=null;
 const HOUSE='house';
@@ -1675,12 +1748,12 @@ function applyHouse(snap){
   base={};for(const id in items)base[id]={m:ym(items[id].date),c:canon(normTx(items[id]))};
   let m=meta?metaOf(meta):null;metaBase=m?canon(m):'';
   if(metaPend)m=Object.assign({},m||{},metaPend);
-  if(m){S=migrate({v:m.v||0,cards:m.cards||[],cats:m.cats||fresh().cats,settings:m.settings||{},rules:m.rules||{},people:m.people||{},debts:m.debts||[],tx:Object.values(items).map(t=>Object.assign({},t))})}
+  if(m){S=migrate({v:m.v||0,cards:m.cards||[],cats:m.cats||fresh().cats,settings:m.settings||{},rules:m.rules||{},people:m.people||{},debts:m.debts||[],recurring:m.recurring||[],tx:Object.values(items).map(t=>Object.assign({},t))})}
   else{S.tx=Object.values(items).map(t=>Object.assign({},t))}
   idx=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 }
 let backend='local';
-async function goLocal(){backend='local';setSync('local');if(!me||!people()[me])await askWho();checkHashImport()}
+async function goLocal(){backend='local';setSync('local');if(!me||!people()[me])await askWho();if(ensureRecurring())render();checkHashImport()}
 async function initCloud(){
   if(window.claude&&typeof window.claude.use==='function'){
     let db=null,user=null;try{[db,user]=await Promise.all([claude.use('db'),claude.use('user')])}catch(e){}
@@ -1766,12 +1839,13 @@ async function firstLoad(canWrite,localS){
     if(markPriv)afterFlush=async()=>{const r=cloud.db.doc('data/users/'+cloud.uid+'/meta');const g=await r.get();if(g.exists)await r.update({movedToHouse:true});else await r.set({movedToHouse:true})};
     save();
   }
+  if(ensureRecurring())render();
   render();if($('#v-settings').classList.contains('on'))renderSettings();
   checkHashImport();
 }
 
 applyTheme();render();initCloud();
-const APP_V='2026-11-29b';
+const APP_V='2026-12-01b';
 if(/\.web\.app$|firebaseapp\.com$/.test(location.hostname)){setTimeout(()=>{
   fetch('https://raw.githubusercontent.com/Michaelhajaj/Michael/refs/heads/claude/professional-plaster-website-nqz53v/budget/index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(h=>{
     if(!h||h.indexOf('</html>')<0)return;const m=h.match(/const APP_V='([^']+)'/);if(!m||m[1]<=APP_V)return;
