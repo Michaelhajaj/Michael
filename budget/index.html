@@ -445,7 +445,7 @@ ol.steps li{margin-bottom:6px}
         <input type="month" id="mStart">
       </label>
     </div>
-    <p class="muted" style="font-size:13.5px;margin-top:0">בשיטת "רווח נטו": על כל הכנסה רגילה (משכורת, מענק לידה, קצבה) המעשר הוא מהסכום המלא, בלי להוריד הוצאות בית כמו סופר. על העסק המעשר הוא מהרווח: הכנסות העסק פחות הוצאות העסק. חודש עם הפסד בעסק לא מוריד מהמעשר על המשכורת. העברות בין החשבונות והחזרי חובות לא נספרים, וגם הכנסה מקטגוריה שמסומנת "בלי מעשר" (כמו החזרים).</p>
+    <p class="muted" style="font-size:13.5px;margin-top:0">בשיטת "רווח נטו": כל הכנסה (משכורת, מענק, הכנסה מהעסק – מכל חשבון) מקזזת קודם את הוצאות העסק שעוד לא קוזזו, מהישנה לחדשה, גם מחודשים קודמים. הוצאה שקוזזה עד הסוף מסומנת ✓. מה שנשאר מההכנסה – עליו מחשבים מעשר. הוצאות הבית (סופר, שכר דירה וכו') לא מקוזזות. העברות בין החשבונות, החזרי חובות והכנסות שמסומנות "בלי מעשר" לא נספרים.</p>
     <button class="btn small" id="saveMaaser">שמור</button>
   </div>
   <div class="card">
@@ -509,9 +509,9 @@ ol.steps li{margin-bottom:6px}
     <p>כשאתה מעביר כסף מהעסק הביתה (או הפוך), רושמים <b>"↔️ העברה"</b>. העברה היא לא הכנסה ולא הוצאה: בתצוגת "הכל" היא לא נספרת, ובתצוגה של חשבון אחד היא מופיעה ככסף שנכנס או יצא ממנו. ככה תמיד רואים כמה העסק הרוויח, כמה הבית הוציא, וכמה עבר ביניהם.</p>
     <h3>💝 מעשרות</h3>
     <ul>
-      <li>על כל הכנסה רגילה (משכורת, מענק לידה) – 10% מהסכום המלא. הוצאות בית כמו סופר לא מורידות מהמעשר.</li>
-      <li>על העסק – 10% מהרווח: הכנסות העסק פחות הוצאות העסק. למשל חומרים ב-700 והכנסה של 3,500 ← רווח 2,800 ← מעשר 280.</li>
-      <li>הוצאות עסק שעוד לא קוזזו (למשל חומרים שקנית בחודש שעבר לפני שהגיע התשלום מהלקוח) מקוזזות מול ההכנסות של החודשים הבאים.</li>
+      <li>כל הכנסה – משכורת, מענק, הכנסה מהעסק, מכל חשבון – מקזזת קודם את הוצאות העסק (חומרים, כלים, פועלים וכו') שעוד לא קוזזו. על מה שנשאר מחשבים 10%.</li>
+      <li>למשל: חומרים ב-700 בחודש שעבר, ועכשיו נכנסו 3,500 ← 700 מקוזזים, המעשר על 2,800 = 280. החומרים מסומנים "✓ קוזז במעשר".</li>
+      <li>הוצאות עסק שעוד לא קוזזו מסומנות "⏳ ממתין לקיזוז" ויקוזזו מההכנסה הבאה. הוצאות הבית לא מקוזזות.</li>
       <li>כשאתה נותן מעשר או צדקה, לוחצים <b>"💝 רשום מעשר"</b> ורושמים את הסכום. לדוגמה: צריך לתת 1,000 ₪ ונתת 100 ₪, אז נשאר לך לתת עוד 900 ₪.</li>
       <li>מה שלא נתת עובר לחודש הבא ("מחודשים קודמים"). אם נתת יותר, זה נזקף לזכותך בחודשים הבאים.</li>
       <li>אפשר לשנות את האחוז ואת שיטת החישוב בהגדרות.</li>
@@ -760,16 +760,30 @@ function totals(m,v=view){
   const M=maaserInfo(m);const maaserDue=(v!=='biz'&&st.maaserOn)?Math.max(M.total,0):0;
   return{inc,incP,exp,expP,tin,tout,profit,flow,saving,M,maaserDue,left:flow-saving-maaserDue,tx,debtPay};
 }
-function maaserMonth(m,bcarry=0){let hinc=0,binc=0,bexp=0,given=0;
-  for(const t of monthTx(m)){if(t.type==='income'){if(catOf('income',t.cat).nm)continue;if(t.acc==='biz')binc+=t.amount;else hinc+=t.amount}
-    else if(t.type==='expense'&&!t.debt){if(t.cat==='maaser')given+=t.amount;else if(t.acc==='biz')bexp+=t.amount}}
-  const bnet=binc-bexp-bcarry,bprofit=Math.max(0,bnet),bcarryOut=Math.max(0,-bnet),inc=hinc+binc;
-  const base=S.settings.maaserBase==='gross'?inc:hinc+bprofit;
-  return{inc,hinc,binc,bexp,bcarry,bprofit,bcarryOut,base,owed:Math.max(base,0)*(+S.settings.maaserPct||0)/100,given}}
+// Maaser ledger: every income (any account) first offsets business expenses that were not offset yet (oldest first).
+// Household expenses never offset. What is left of the income is the base for maaser.
+let ledgerCache=null,ledgerKey=null;
+function maaserLedger(){const ix=monthIdx();if(ledgerCache&&ledgerKey===ix)return ledgerCache;
+  const months={},status={},pct=(+S.settings.maaserPct||0)/100,gross=S.settings.maaserBase==='gross';
+  const start=S.settings.maaserStart||firstMonth();let end=ym(today());for(const m in ix)if(m>end)end=m;
+  const queue=[];
+  if(start){let m=start,g=0;while(m<=end&&g++<240){const tx=(ix[m]||[]).slice().sort((x,y)=>x.date.localeCompare(y.date));
+    let inc=0,bexp=0,given=0;const mine=[];
+    for(const t of tx){if(t.type==='income'){if(!catOf('income',t.cat).nm)inc+=t.amount}
+      else if(t.type==='expense'&&!t.debt){if(t.cat==='maaser')given+=t.amount;else if(t.acc==='biz'){bexp+=t.amount;mine.push({id:t.id,left:t.amount,orig:t.amount})}}}
+    const bcarry=queue.reduce((s,q)=>s+q.left,0);queue.push(...mine);
+    let avail=inc,used=0;
+    if(!gross)while(avail>0.004&&queue.length){const q=queue[0],x=Math.min(avail,q.left);q.left=r2(q.left-x);avail=r2(avail-x);used+=x;if(q.left<=0.004){status[q.id]='done';queue.shift()}}
+    for(const q of queue)status[q.id]=q.left<q.orig-0.004?'partial':'pending';
+    const base=gross?inc:avail;
+    months[m]={inc,bexp,bcarry,used:r2(used),base:r2(base),owed:Math.max(base,0)*pct,given,pending:r2(queue.reduce((s,q)=>s+q.left,0))};
+    m=addM(m,1)}}
+  ledgerCache={months,status};ledgerKey=ix;return ledgerCache}
+function maaserMonth(m){return maaserLedger().months[m]||{inc:0,bexp:0,bcarry:0,used:0,base:0,owed:0,given:0,pending:0}}
 function firstMonth(){let f=null;for(const m in monthIdx())if(!f||m<f)f=m;return f}
-function maaserInfo(m){let carry=0,bc=0;const start=S.settings.maaserStart||firstMonth();
-  if(start&&start<m){let k=start,g=0;while(k<m&&g++<240){const y=maaserMonth(k,bc);carry+=y.owed-y.given;bc=y.bcarryOut;k=addM(k,1)}}
-  const x=maaserMonth(m,bc);
+function maaserInfo(m){let carry=0;const start=S.settings.maaserStart||firstMonth();
+  if(start&&start<m){let k=start,g=0;while(k<m&&g++<240){const y=maaserMonth(k);carry+=y.owed-y.given;k=addM(k,1)}}
+  const x=Object.assign({},maaserMonth(m));
   return Object.assign(x,{left:x.owed-x.given,carry,total:x.owed-x.given+carry})}
 
 // ---------- toast, tooltip, dialog ----------
@@ -928,6 +942,7 @@ function renderList(){
       amt=(view==='all'?'':(t.to===view?'+':'−'))+money(t.amount);cls='tr'}
     else{const c=catOf(t.type,t.cat),P=PAY[t.pay];ico=esc(c.icon);t1=t.desc||c.name;
       t2=`${view==='all'?accPill(t.acc):''}<span>${esc(c.name)}</span>${t.type==='expense'&&P?`<span>· ${P.i} ${P.n}${t.pay==='credit'&&t.card?' – '+esc(cardName(t.card)):''}</span>`:''}`;
+      if(t.type==='expense'&&t.acc==='biz'&&!t.debt&&t.cat!=='maaser'&&S.settings.maaserOn&&S.settings.maaserBase!=='gross'){const stt=maaserLedger().status[t.id];if(stt)t2+=stt==='done'?'<span class="pill" style="color:var(--good)">✓ קוזז במעשר</span>':stt==='partial'?'<span class="pill plan">◐ קוזז חלקית</span>':'<span class="pill plan">⏳ ממתין לקיזוז</span>'}
       if(t.type==='income'&&t.cash)t2+='<span class="pill plan">👛 בארנק</span>';if(t.type==='income'&&t.app)t2+='<span class="pill plan">📲 בביט/פייבוקס</span>';
       amt=(t.type==='income'?'+':'−')+money(t.amount);cls=t.type==='income'?'in':''}
     if(multi())t2=pPill(t.by)+t2;
@@ -1420,10 +1435,13 @@ function syncRec(){S.recurring=(S.recurring||[]).map(r=>{const row=$(`#recEdit [
   const n=Object.assign({},r,{desc:row.querySelector('.rd').value.trim()||r.desc,amount:r2(parseFloat(row.querySelector('.ra').value)||r.amount),day:Math.min(31,Math.max(1,parseInt(row.querySelector('.rday').value)||r.day))});
   if(n.amount!==r.amount||n.day!==r.day||n.desc!==r.desc){for(const t of S.tx)if(t.rec===r.id&&t.planned&&t.date>=today()){t.amount=n.amount;t.desc=n.desc;const m=ym(t.date);t.date=m+'-'+pad(Math.min(n.day,daysIn(m)))}}return n})}
 // ---------- maaser explanation helper ----------
-function maaserText(M){const st=S.settings;if(st.maaserBase==='gross')return`לפי כל ההכנסות: ${money(M.inc)}`;
-  const parts=[];if(M.hinc)parts.push(`הכנסות (משכורת, מענקים וכו'): ${money(M.hinc)} ← ${money(M.hinc*(+st.maaserPct||0)/100)}`);
-  if(M.binc||M.bexp||M.bcarry)parts.push(`רווח העסק: הכנסות ${money(M.binc)} פחות הוצאות העסק ${money(M.bexp)}${M.bcarry?` ופחות הוצאות מחודשים קודמים ${money(M.bcarry)}`:''} = ${M.binc-M.bexp-M.bcarry<0?'הפסד ':''}${money(M.binc-M.bexp-M.bcarry)} ← ${money(M.bprofit*(+st.maaserPct||0)/100)}`+(M.bcarryOut?`<br>הוצאות עסק של ${money(M.bcarryOut)} עוד לא קוזזו, ויקוזזו מול ההכנסות של החודש הבא`:''));
-  return parts.join('<br>')||'אין עדיין הכנסות החודש'}
+function maaserText(M){const st=S.settings,pc=(+st.maaserPct||0)/100;if(st.maaserBase==='gross')return`לפי כל ההכנסות: ${money(M.inc)}`;
+  const parts=[`הכנסות החודש (כל החשבונות): ${money(M.inc)}`];
+  if(M.used)parts.push(`פחות קיזוז הוצאות העסק: ${money(M.used)}${M.bcarry?` (כולל הוצאות מחודשים קודמים)`:''}`);
+  parts.push(`נשאר לחישוב: ${money(M.base)} ← מעשר ${money(M.base*pc)}`);
+  if(M.pending>0.004)parts.push(`⏳ הוצאות עסק שעוד מחכות לקיזוז: ${money(M.pending)} – יקוזזו מההכנסה הבאה`);
+  else if(M.used)parts.push('✓ כל הוצאות העסק קוזזו');
+  return parts.join('<br>')}
 $('#saveRec').onclick=()=>{try{document.activeElement.blur()}catch(x){}syncRec();save();render();renderRecSettings();toast('הקבועים נשמרו ✓')};
 $('#recEdit').addEventListener('click',async e=>{const b=e.target.closest('[data-rmrec]');if(!b)return;const r=(S.recurring||[]).find(x=>x.id===b.dataset.rmrec);if(!r)return;
   if(!await yes(`להפסיק את "${r.desc}" כל חודש? תשלומים שכבר שולמו יישארו.`,'כן, הפסק'))return;
@@ -1857,7 +1875,7 @@ async function firstLoad(canWrite,localS){
 }
 
 applyTheme();render();initCloud();
-const APP_V='2026-12-01d';
+const APP_V='2026-12-01e';
 if(/\.web\.app$|firebaseapp\.com$/.test(location.hostname)){setTimeout(()=>{
   fetch('https://raw.githubusercontent.com/Michaelhajaj/Michael/refs/heads/claude/professional-plaster-website-nqz53v/budget/index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(h=>{
     if(!h||h.indexOf('</html>')<0)return;const m=h.match(/const APP_V='([^']+)'/);if(!m||m[1]<=APP_V)return;
