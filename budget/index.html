@@ -221,6 +221,7 @@ ol.steps{padding-inline-start:20px;margin:8px 0;font-size:14.5px}
 .qdone button{margin-inline-start:auto;border:0;background:none;color:var(--brand);cursor:pointer;font-size:13.5px;font-weight:600}
 .thinking{color:var(--ink-2);font-size:14.5px;padding:10px 4px}
 .wallet-card{border-color:transparent;background:var(--warn-bg)}
+.wsep{border:0;border-top:1px dashed var(--line);margin:14px 0}
 .bank-set{background:var(--surface-2);border-radius:12px;padding:12px;margin:10px 0}
 .bank-set .chips button{padding:6px 10px;font-size:13.5px}
 .bankhead{margin:10px 0 4px;font-size:15px}
@@ -568,7 +569,7 @@ ol.steps li{margin-bottom:6px}
       <input type="text" id="iDesc" maxlength="120">
     </label>
     <div class="f" id="cashBlock" style="font-size:14px;font-weight:600;margin-bottom:12px">איפה הכסף עכשיו?
-      <div class="chips" id="cashChips"><button type="button" data-cash="0">🏦 בבנק</button><button type="button" data-cash="1">👛 בארנק (מזומן)</button></div>
+      <div class="chips" id="cashChips"><button type="button" data-cash="0">🏦 בבנק</button><button type="button" data-cash="1">👛 בארנק (מזומן)</button><button type="button" data-cash="2">📲 בביט / פייבוקס</button></div>
     </div>
     <div class="f" id="catBlock" style="font-size:14px;font-weight:600;margin-bottom:12px">קטגוריה
       <div class="chips" id="catChips"></div>
@@ -648,7 +649,7 @@ if(document.getElementById('msg')&&/\.web\.app$|firebaseapp\.com$/.test(location
 const KEY='budget-app-v1';
 const ACC={home:{n:'משותף',i:'🏠'},biz:{n:'עסקי',i:'🧰'}};
 const other=a=>a==='home'?'biz':'home';
-const PAY={credit:{n:'אשראי',i:'💳'},cash:{n:'מזומן',i:'💵'},bit:{n:'ביט / פייבוקס',i:'📱'},transfer:{n:'העברה בנקאית',i:'🏦'},standing:{n:'הוראת קבע',i:'🔁'},check:{n:"צ'ק",i:'🧾'},bank:{n:'חשבון בנק',i:'🏦',hidden:true}};
+const PAY={credit:{n:'אשראי',i:'💳'},cash:{n:'מזומן',i:'💵'},bit:{n:'ביט / פייבוקס',i:'📱'},transfer:{n:'העברה בנקאית',i:'🏦'},standing:{n:'הוראת קבע',i:'🔁'},check:{n:"צ'ק",i:'🧾'},bank:{n:'חשבון בנק',i:'🏦',hidden:true},appbal:{n:'מיתרת ביט/פייבוקס',i:'📲'}};
 const DEF_EXP=[
  ['food','קניות סופר ומזון','🛒'],['eatout','אוכל בחוץ ומשלוחים','🍔'],['rent','שכר דירה / משכנתא','🏠'],
  ['arnona','ארנונה','🏛️'],['elec','חשמל','💡'],['water','מים','🚿'],['gas','גז','🔥'],['vaad','ועד בית','🏢'],
@@ -920,12 +921,12 @@ function renderList(){
   for(const t of tx){
     if(t.date!==lastD){lastD=t.date;const d=new Date(t.date+'T12:00');html+=`<div class="day-h">${d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})}</div>`}
     let ico,t1,t2,amt,cls;
-    if(t.type==='deposit'||t.type==='withdraw'){const dep=t.type==='deposit';ico=dep?'🏦':'👛';t1=t.desc||(dep?'הפקדת מזומן לבנק':'משיכת מזומן');t2=`${accPill(t.acc)}<span>${dep?'מהארנק לבנק':'מהבנק לארנק'}</span>`;amt=money(t.amount);cls='tr'}
+    if(t.type==='deposit'||t.type==='withdraw'){const dep=t.type==='deposit';ico=dep?(t.from==='app'?'📲':'🏦'):'👛';t1=t.desc||(dep?(t.from==='app'?'העברה מביט/פייבוקס לבנק':'הפקדת מזומן לבנק'):'משיכת מזומן');t2=`${accPill(t.acc)}<span>${dep?(t.from==='app'?'מהביט לבנק':'מהארנק לבנק'):'מהבנק לארנק'}</span>`;amt=money(t.amount);cls='tr'}
     else if(t.type==='transfer'){ico='↔️';t1=t.desc||'העברה בין החשבונות';t2=`<span>${ACC[t.acc].i} ${ACC[t.acc].n} ← ${ACC[t.to].i} ${ACC[t.to].n}</span>`;
       amt=(view==='all'?'':(t.to===view?'+':'−'))+money(t.amount);cls='tr'}
     else{const c=catOf(t.type,t.cat),P=PAY[t.pay];ico=esc(c.icon);t1=t.desc||c.name;
       t2=`${view==='all'?accPill(t.acc):''}<span>${esc(c.name)}</span>${t.type==='expense'&&P?`<span>· ${P.i} ${P.n}${t.pay==='credit'&&t.card?' – '+esc(cardName(t.card)):''}</span>`:''}`;
-      if(t.type==='income'&&t.cash)t2+='<span class="pill plan">👛 בארנק</span>';
+      if(t.type==='income'&&t.cash)t2+='<span class="pill plan">👛 בארנק</span>';if(t.type==='income'&&t.app)t2+='<span class="pill plan">📲 בביט/פייבוקס</span>';
       amt=(t.type==='income'?'+':'−')+money(t.amount);cls=t.type==='income'?'in':''}
     if(multi())t2=pPill(t.by)+t2;
     t2+=`${t.inst?`<span class="pill">תשלום ${esc(t.inst)}</span>`:''}${t.fixed?'<span class="pill fix">קבוע</span>':''}${t.planned?'<span class="pill plan">צפוי</span>':''}`;
@@ -998,7 +999,7 @@ function applyTheme(){const t=S.settings.theme;if(t)document.documentElement.set
 function openForm(t,preset){
   const p=preset||{};
   form={editId:t?t.id:null,type:t?t.type:p.type||'expense',acc:t?t.acc:p.acc||(view==='all'?'home':view),cat:t?t.cat:p.cat||null,pay:t?t.pay||'credit':'credit'};
-  form.cash=t?!!t.cash:!!p.cash;form.debt=t?t.debt||null:p.debt||null;
+  form.cash=t?(t.cash?1:t.app?2:0):(p.cash===true||p.cash===1?1:p.cash==='app'||p.cash===2?2:0);form.debt=t?t.debt||null:p.debt||null;
   if(!t&&!p.acc&&form.type==='income'){const ia=incAccOf(me);form.acc=ia==='ask'?'biz':ia;form.cat=form.cat||incCatFor(form.acc)}
   $('#mTitle').textContent=t?'עריכת תנועה':form.cat==='maaser'?'💝 רישום מעשר / צדקה':'תנועה חדשה';
   $('#iAmount').value=t?t.amount:(p.amount??'');
@@ -1021,7 +1022,7 @@ function paintForm(){
   if(!tr){const cats=catsFor(T,form.acc);if(!cats.some(c=>c.id===form.cat))form.cat=null;
     $('#catChips').innerHTML=cats.map(c=>`<button type="button" data-cat="${esc(c.id)}" class="${c.id===form.cat?'on':''}">${esc(c.icon)} ${esc(c.name)}</button>`).join('')}
   $('#payBlock').style.display=T==='expense'?'':'none';
-  $('#cashBlock').style.display=T==='income'?'':'none';$$('#cashChips button').forEach(b=>b.classList.toggle('on',(b.dataset.cash==='1')===!!form.cash));
+  $('#cashBlock').style.display=T==='income'?'':'none';$$('#cashChips button').forEach(b=>b.classList.toggle('on',+b.dataset.cash===form.cash));
   $('#payChips').innerHTML=Object.entries(PAY).filter(([k,p])=>!p.hidden||k===form.pay).map(([k,p])=>`<button type="button" data-pay="${k}" class="${k===form.pay?'on':''}">${p.i} ${p.n}</button>`).join('');
   $('#cardWrap').style.display=form.pay==='credit'?'':'none';
   $('#instWrap').style.display=(form.pay==='credit'&&!form.editId)?'':'none';
@@ -1041,11 +1042,11 @@ function submitForm(keepOpen){
     base={type:'transfer',acc:f,to,desc:$('#iDesc').value.trim(),fixed:$('#iFixed').checked,planned:$('#iPlanned').checked}}
   else{if(!form.cat){toast('בחר קטגוריה');return}
     base={type:form.type,acc:form.acc,cat:form.cat,desc:$('#iDesc').value.trim(),fixed:$('#iFixed').checked,planned:$('#iPlanned').checked};
-    if(form.type==='income')base.cash=!!form.cash;
+    if(form.type==='income'){base.cash=form.cash===1;base.app=form.cash===2}
     if(form.type==='expense'&&form.debt)base.debt=form.debt;
     if(form.type==='expense'){base.pay=form.pay;base.card=form.pay==='credit'?$('#iCard').value:''}}
   let msg=form.editId?'עודכן ✓':'נשמר ✓';
-  if(form.editId){const t=S.tx.find(x=>x.id===form.editId);if(!t){toast('התנועה נמחקה בינתיים');closeForm();return}base.by=t.by||me;for(const k of ['cat','pay','card','to','cash'])delete t[k];Object.assign(t,base,{amount,date})}
+  if(form.editId){const t=S.tx.find(x=>x.id===form.editId);if(!t){toast('התנועה נמחקה בינתיים');closeForm();return}base.by=t.by||me;for(const k of ['cat','pay','card','to','cash','app'])delete t[k];Object.assign(t,base,{amount,date})}
   else{base.by=me;
     const n=form.type==='expense'&&form.pay==='credit'?Math.max(1,Math.min(60,parseInt($('#iInst').value)||1)):1;
     if(n>1){const k=Math.min(Math.max(parseInt($('#iInstCur').value)||1,1),n),mode=$('#iInstMode').value;
@@ -1219,8 +1220,8 @@ function nextDayDate(day){const t=today();const m=ym(t);const d=m+'-'+pad(Math.m
 function bankEffects(A){const out=[];
   for(const c of S.cards)if(c.acc===A&&c.debt&&c.debt.amount>0&&c.debt.date)out.push([c.debt.date,-c.debt.amount,c.id,1]);
   for(const t of S.tx){const a=t.amount;
-    if(t.type==='income'){if(t.acc===A&&!t.cash)out.push([t.date,a])}
-    else if(t.type==='expense'){if(t.pay==='cash')continue;
+    if(t.type==='income'){if(t.acc===A&&!t.cash&&!t.app)out.push([t.date,a])}
+    else if(t.type==='expense'){if(t.pay==='cash'||t.pay==='appbal')continue;
       if(t.pay==='credit'&&t.card){const c=cardById(t.card);if(((c&&c.acc)||t.acc)!==A)continue;const cd=chargeDate(c,t.date);
         if(c&&c.debt&&c.debt.asOf&&t.date<c.debt.asOf&&cd>c.debt.asOf)continue;out.push([cd,-a,t.card,c&&c.immediate?0:1])}
       else if(t.acc===A)out.push([t.date,-a])}
@@ -1239,7 +1240,7 @@ function avgMonthlyNet(accs){const t=today(),m0=ym(t);let s=0;
   for(let i=1;i<=3;i++){const m=addM(m0,-i);for(const A of accs)for(const [dt,x] of bankEffects(A))if(ym(dt)===m)s+=x}return s/3}
 function bankSnapshot(accs){const t=today();const now=balanceOn(accs,t);let ahead=0;
   for(const A of accs)for(const e of bankEffects(A))if(e[3]===1&&e[0]>t)ahead+=-e[1];
-  const debts=view==='biz'?0:debtsTotal();const w=walletOf(undefined);const cash=w.any&&view!=='biz'?w.b:0;return{now,real:r2(now-ahead),ahead,debts,cash:w.any?w.b:0,hasCash:w.any,full:r2(now-ahead-debts),net:r2(now+cash-ahead-debts)}}
+  const debts=view==='biz'?0:debtsTotal();const w=walletOf(undefined);const wa=walletOf(undefined,undefined,'app');const cash=w.any&&view!=='biz'?w.b:0,appb=wa.any&&view!=='biz'?wa.b:0;return{now,real:r2(now-ahead),ahead,debts,cash:w.any?w.b:0,hasCash:w.any,app:wa.any?wa.b:0,hasApp:wa.any,full:r2(now-ahead-debts),net:r2(now+cash+appb-ahead-debts)}}
 function paintNow(){const b=$('#nowBar');const accs=bankAccs();
   if(!accs.length){b.className='nowbar empty';b.innerHTML='🏦 <b>כמה יש בבנק עכשיו?</b> <span class="sub2">לחץ כדי להזין יתרה, והמצב יופיע כאן תמיד</span>';return}
   const x=bankSnapshot(accs);const lbl=view==='all'?'בשורה התחתונה':'בשורה התחתונה ('+ACC[view].n+')';
@@ -1248,11 +1249,12 @@ function paintNow(){const b=$('#nowBar');const accs=bankAccs();
   b.innerHTML=`<span>${x.net<0?'🔴':'🟢'} ${lbl}:</span><span class="main">${x.net<0?'מינוס ':''}${money(x.net)}</span>`+
     `<span class="brk"><span class="sub2">🏦 בנק <b>${sgn(x.now)}${money(x.now)}</b></span>`+
     (x.hasCash&&view!=='biz'?`<span class="sub2 cashpart">👛 מזומן <b>${sg(x.cash)}</b></span>`:'')+
+    (x.hasApp&&view!=='biz'?`<span class="sub2 cashpart" data-wk="app">📲 ביט <b>${sg(x.app)}</b></span>`:'')+
     (x.ahead>0?`<span class="sub2">💳 אשראי קרוב <b>−${money(x.ahead)}</b></span>`:'')+
     (x.debts>0?`<span class="sub2">🤝 חובות <b>−${money(x.debts)}</b></span>`:'')+
     (!x.hasCash&&view!=='biz'?`<span class="sub2 cashpart">👛 הוסף מזומן</span>`:'')+
     (view==='all'&&accs.length<2?`<span class="sub2">(רק ${ACC[accs[0]].n})</span>`:'')+`</span>`}
-$('#nowBar').onclick=e=>{if(e.target.closest('.cashpart')){showView('dash');setTimeout(()=>{walFormOpen=true;renderWallet();const w=$('#walletBox');w.scrollIntoView({behavior:'smooth',block:'center'});const i=$('#walAmt');if(i)i.focus()},60);return}showView('dash');setTimeout(()=>{const bx=$('#bankBox');bx.scrollIntoView({behavior:'smooth',block:'start'});if(!bankAccs().length){const f=$('#bankSet');if(f){f.hidden=false;const i=f.querySelector('.bamt');if(i)i.focus()}}},50)};
+$('#nowBar').onclick=e=>{const cp=e.target.closest('.cashpart');if(cp){const k=cp.dataset.wk||'cash';showView('dash');setTimeout(()=>{walOpen[k]=true;renderWallet();const f=$(`#walletBox [data-wform="${k}"]`);f.scrollIntoView({behavior:'smooth',block:'center'});const i=f.querySelector('.walAmt');if(i)i.focus()},60);return}showView('dash');setTimeout(()=>{const bx=$('#bankBox');bx.scrollIntoView({behavior:'smooth',block:'start'});if(!bankAccs().length){const f=$('#bankSet');if(f){f.hidden=false;const i=f.querySelector('.bamt');if(i)i.focus()}}},50)};
 const typingIn=sel=>{const a=document.activeElement;return !!(a&&a.closest&&a.closest(sel)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))};
 let bankFormOpen=false,debtFormOpen=false;
 function renderBank(){if(typingIn('#bankBox'))return;
@@ -1297,7 +1299,7 @@ function renderBank(){if(typingIn('#bankBox'))return;
     ${now<0?`<div class="mbar" style="background:var(--bad-bg)" role="img" aria-label="יצאת ${progress}% מהמינוס"><div style="width:${progress}%;background:var(--good)"></div></div><div class="muted" style="font-size:13px">יצאת כבר ${progress}% מהנקודה הכי נמוכה (${money(low)} מינוס)</div>`:''}
     <div class="mrows" style="margin-top:10px">
       ${cardsAhead>0?`<span><b>המצב האמיתי</b> (אחרי חיובי אשראי של ${money(cardsAhead)})</span><span class="v" style="color:${real<0?'var(--bad)':'var(--good)'}">${real<0?'מינוס ':''}${money(real)}</span>`:''}
-      ${(()=>{const x=bankSnapshot(accs);return x.hasCash&&view!=='biz'?`<span><b>בשורה התחתונה</b> (כולל מזומן ${money(x.cash)}${x.debts?' וחובות':''})</span><span class="v" style="color:${x.net<0?'var(--bad)':'var(--good)'}">${x.net<0?'מינוס ':''}${money(x.net)}</span>`:''})()}
+      ${(()=>{const x=bankSnapshot(accs);return (x.hasCash||x.hasApp)&&view!=='biz'?`<span><b>בשורה התחתונה</b> (כולל מזומן${x.hasApp?' וביט':''}${x.debts?' וחובות':''})</span><span class="v" style="color:${x.net<0?'var(--bad)':'var(--good)'}">${x.net<0?'מינוס ':''}${money(x.net)}</span>`:''})()}
       ${view!=='biz'&&debtsTotal()>0?`<span><b>כולל חובות לאנשים</b> (${money(debtsTotal())})</span><span class="v" style="color:var(--bad)">${real-debtsTotal()<0?'מינוס ':''}${money(real-debtsTotal())}</span>`:''}
       ${since!==null?`<span>מאז שהתחלנו (${start.slice(8)}/${start.slice(5,7)})</span><span class="v" style="color:${since>=0?'var(--good)':'var(--bad)'}">${since>=0?'+':'−'}${money(since)} ${since>=0?'📈':'📉'}</span>`:''}
       <span>מתחילת החודש</span><span class="v" style="color:${now-mStart>=0?'var(--good)':'var(--bad)'}">${now-mStart>=0?'+':'−'}${money(now-mStart)}</span>
@@ -1427,47 +1429,52 @@ $('#recEdit').addEventListener('click',async e=>{const b=e.target.closest('[data
   S.recurring=S.recurring.filter(x=>x!==r);S.tx=S.tx.filter(t=>!(t.rec===r.id&&t.planned&&t.date>=today()));save();render();renderRecSettings();toast('הופסק')});
 
 // ---------- wallet: cash that hasn't reached the bank ----------
-function walletOf(pid,upto){let b=0,any=false;const W=(S.settings&&S.settings.wallet)||{};
+// two "wallets": physical cash and money sitting in Bit/PayBox
+const WK={cash:{n:'מזומן',i:'👛',key:'wallet',title:'👛 מזומן בארנק',ask:'כמה מזומן יש לך בארנק עכשיו?'},
+          app:{n:'ביט / פייבוקס',i:'📲',key:'appWallet',title:'📲 ביט / פייבוקס',ask:'כמה כסף יושב עכשיו בביט ובפייבוקס?'}};
+function walletOf(pid,upto,kind='cash'){let b=0,any=false;const W=(S.settings&&S.settings[WK[kind].key])||{};
   for(const k in W){if(pid!==undefined&&k!==(pid||''))continue;if(upto&&ym(W[k].date)>upto)continue;b+=+W[k].amount||0;any=true}
   const td=today();for(const t of S.tx){if(upto&&ym(t.date)>upto)continue;if(t.date>td)continue;const who=t.by||'';if(pid!==undefined&&who!==(pid||''))continue;
-    const an=W[who];if(an&&t.date<=an.date)continue;
-    if(t.type==='income'&&t.cash){b+=t.amount;any=true}
-    else if(t.type==='expense'&&t.pay==='cash'){b-=t.amount;any=true}
-    else if(t.type==='deposit'){b-=t.amount;any=true}
-    else if(t.type==='withdraw'){b+=t.amount;any=true}}
+    const an=W[who];if(an&&t.date<=an.date)continue;const fromApp=t.from==='app';
+    if(kind==='cash'){
+      if(t.type==='income'&&t.cash){b+=t.amount;any=true}
+      else if(t.type==='expense'&&t.pay==='cash'){b-=t.amount;any=true}
+      else if(t.type==='deposit'&&!fromApp){b-=t.amount;any=true}
+      else if(t.type==='withdraw'){b+=t.amount;any=true}}
+    else{
+      if(t.type==='income'&&t.app){b+=t.amount;any=true}
+      else if(t.type==='expense'&&t.pay==='appbal'){b-=t.amount;any=true}
+      else if(t.type==='deposit'&&fromApp){b-=t.amount;any=true}}}
   return{b:r2(b),any}}
-function renderWallet(){if(typingIn('#walletBox'))return;
-  const box=$('#walletBox');if(view==='biz'&&false)return;
-  const all=walletOf(undefined);
-  const setForm=`<div class="bank-set" id="walSet" ${walFormOpen?'':'hidden'}><div class="flex"><span>כמה מזומן יש לך${multi()?' ('+esc(pName(me))+')':''} בארנק עכשיו?</span>
-    <input type="number" id="walAmt" inputmode="decimal" min="0" step="1" placeholder="סכום ₪" aria-label="כמה מזומן בארנק" style="max-width:130px;margin:0"></div>
-    <div class="btns" style="margin-top:8px"><button class="btn small" type="button" id="walSave">שמור</button><button class="btn small ghost" type="button" id="walCancel">ביטול</button></div></div>`;
-  if(!all.any){box.innerHTML=`<div class="card wallet-card"><div class="flex"><h2 style="margin:0">👛 מזומן בארנק</h2><button class="btn small ghost right" type="button" id="walEdit">✏️ כמה יש לי בארנק</button></div>${setForm}</div>`;bindWallet();return}
-  let cin=0,cout=0,dep=0,wd=0;
-  for(const t of monthTx(cur)){if(t.type==='income'&&t.cash)cin+=t.amount;else if(t.type==='expense'&&t.pay==='cash')cout+=t.amount;else if(t.type==='deposit')dep+=t.amount;else if(t.type==='withdraw')wd+=t.amount}
-  const per=multi()?Object.keys(people()).map(k=>[k,walletOf(k)]).filter(([,w])=>w.any):[];
-  const leak=cin>0&&cout>0?Math.min(100,Math.round(cout/cin*100)):0;
-  box.innerHTML=`<div class="card wallet-card"><div class="flex"><h2 style="margin:0">👛 מזומן בארנק</h2><button class="btn small ghost right" type="button" id="walEdit">✏️ כמה יש לי בארנק</button></div>${setForm}
-    <div class="mrows">
-      <span class="big">מזומן שעוד לא הופקד לבנק</span><span class="v big">${sgn(all.b)}${money(all.b)}</span>
+let walOpen={cash:false,app:false};
+function walletSection(kind){const all=walletOf(undefined,undefined,kind),K=WK[kind];
+  const per=multi()?Object.keys(people()).map(k=>[k,walletOf(k,undefined,kind)]).filter(([,w])=>w.any):[];
+  let cin=0,cout=0,dep=0;
+  for(const t of monthTx(cur)){if(kind==='cash'){if(t.type==='income'&&t.cash)cin+=t.amount;else if(t.type==='expense'&&t.pay==='cash')cout+=t.amount;else if(t.type==='deposit'&&t.from!=='app')dep+=t.amount}
+    else{if(t.type==='income'&&t.app)cin+=t.amount;else if(t.type==='expense'&&t.pay==='appbal')cout+=t.amount;else if(t.type==='deposit'&&t.from==='app')dep+=t.amount}}
+  const form=`<div class="bank-set" data-wform="${kind}" ${walOpen[kind]?'':'hidden'}><div class="flex"><span>${K.ask}${multi()?' ('+esc(pName(me))+')':''}</span>
+    <input type="number" class="walAmt" inputmode="decimal" min="0" step="1" placeholder="סכום ₪" aria-label="${K.ask}" style="max-width:130px;margin:0"></div>
+    <div class="btns" style="margin-top:8px"><button class="btn small" type="button" data-wsave="${kind}">שמור</button><button class="btn small ghost" type="button" data-wcancel="${kind}">ביטול</button></div></div>`;
+  const head=`<div class="flex"><h2 style="margin:0">${K.title}</h2><button class="btn small ghost right" type="button" data-wedit="${kind}">✏️ ${kind==='cash'?'כמה יש לי בארנק':'כמה יש לי בביט'}</button></div>`;
+  if(!all.any)return`<div class="wsec">${head}${form}<p class="muted" style="margin:6px 0 0;font-size:13.5px">${kind==='cash'?'עוד לא נרשם מזומן.':'כסף שקיבלת בביט או בפייבוקס ועוד לא העברת לבנק.'}</p></div>`;
+  return`<div class="wsec">${head}${form}
+    <div class="mrows"><span class="big">${kind==='cash'?'מזומן שעוד לא הופקד לבנק':'יושב באפליקציה, עוד לא בבנק'}</span><span class="v big">${sgn(all.b)}${money(all.b)}</span>
       ${per.map(([k,w])=>`<span><span class="dotc" style="--pc:${esc(people()[k].color)}"></span>אצל ${esc(pName(k))}</span><span class="v">${sgn(w.b)}${money(w.b)}</span>`).join('')}
-      <span>נכנס במזומן החודש</span><span class="v">${money(cin)}</span>
-      <span>יצא במזומן החודש</span><span class="v">${money(cout)}</span>
-      <span>הופקד לבנק החודש</span><span class="v">${money(dep)}</span>
-      ${wd?`<span>נמשך מהבנק החודש</span><span class="v">${money(wd)}</span>`:''}
-    </div>
-    ${leak>=30&&cin>dep?`<p style="margin:0 0 10px;font-size:14px">⚠️ ${leak}% מהמזומן שנכנס החודש כבר יצא לפני שהגיע לבנק.</p>`:''}
-    ${all.b<0?`<p class="muted" style="margin:0 0 10px;font-size:13.5px">יצא יותר מזומן ממה שנרשם שנכנס. אם משכת מכספומט, כתוב למעלה "משכתי 500".</p>`:''}
-    <div class="btns"><button class="btn small" data-qfill="הפקדתי ${all.b>0?Math.round(all.b)+' ':''}מזומן לבנק">🏦 הפקדתי לבנק</button><button class="btn small ghost" data-qfill="משכתי  מהכספומט">👛 משכתי מזומן</button></div></div>`;
-  bindWallet();
-}
-let walFormOpen=false;
-function bindWallet(){
-  const e=$('#walEdit');if(e)e.onclick=()=>{walFormOpen=!walFormOpen;$('#walSet').hidden=!walFormOpen;if(walFormOpen)$('#walAmt').focus()};
-  const c=$('#walCancel');if(c)c.onclick=()=>{walFormOpen=false;$('#walSet').hidden=true};
-  const s=$('#walSave');if(s)s.onclick=()=>{try{document.activeElement.blur()}catch(x){}const v=parseFloat($('#walAmt').value);
-    if(isNaN(v)||v<0){toast('כתוב כמה מזומן יש בארנק');return}if(readOnly){toast('🔒 אין הרשאת עריכה');return}
-    S.settings=Object.assign({},S.settings,{wallet:Object.assign({},S.settings.wallet||{},{[me||'']:{amount:r2(v),date:today()}})});walFormOpen=false;save();render();toast('המזומן בארנק עודכן ✓')}}
+      <span>נכנס החודש</span><span class="v">${money(cin)}</span><span>יצא החודש</span><span class="v">${money(cout)}</span><span>הועבר לבנק החודש</span><span class="v">${money(dep)}</span></div>
+    ${all.b<0?`<p class="muted" style="margin:0 0 10px;font-size:13.5px">יצא יותר ממה שנרשם שנכנס. לחץ "✏️" ועדכן כמה יש באמת.</p>`:''}
+    <div class="btns">${kind==='cash'?`<button class="btn small" data-qfill="הפקדתי ${all.b>0?Math.round(all.b)+' ':''}מזומן לבנק">🏦 הפקדתי לבנק</button><button class="btn small ghost" data-qfill="משכתי  מהכספומט">👛 משכתי מזומן</button>`
+      :`<button class="btn small" data-qfill="העברתי ${all.b>0?Math.round(all.b)+' ':''}מהביט לבנק">🏦 העברתי לבנק</button>`}</div></div>`}
+function renderWallet(){if(typingIn('#walletBox'))return;
+  $('#walletBox').innerHTML=`<div class="card wallet-card">${walletSection('cash')}<hr class="wsep">${walletSection('app')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('#walletBox button');if(!b)return;
+  const k=b.dataset.wedit||b.dataset.wcancel||b.dataset.wsave;if(!k)return;const f=$(`#walletBox [data-wform="${k}"]`);
+  if(b.dataset.wedit){walOpen[k]=!walOpen[k];f.hidden=!walOpen[k];if(walOpen[k])f.querySelector('.walAmt').focus();return}
+  if(b.dataset.wcancel){walOpen[k]=false;f.hidden=true;return}
+  try{document.activeElement.blur()}catch(x){}const v=parseFloat(f.querySelector('.walAmt').value);
+  if(isNaN(v)||v<0){toast('כתוב סכום');return}if(readOnly){toast('🔒 אין הרשאת עריכה');return}
+  const key=WK[k].key;S.settings=Object.assign({},S.settings,{[key]:Object.assign({},S.settings[key]||{},{[me||'']:{amount:r2(v),date:today()}})});
+  walOpen[k]=false;save();render();toast(k==='cash'?'המזומן בארנק עודכן ✓':'היתרה בביט/פייבוקס עודכנה ✓')});
+var walFormOpen=false;
 
 // ---------- quick entry: write in words, Claude fills the details ----------
 let sampleFn,sampleOff=false;
@@ -1493,9 +1500,11 @@ For each separate amount in the note, output one entry with:
 - desc: short Hebrew description, 1-4 words, without the amount or the verb
 - cat: the best category id for an expense or income, only from the lists above; null for other types
 - acc: "home" or "biz" only if the note makes it clear (work materials, a client, a job => "biz"; household things => "home"), else null. For a transfer, the account the money left.
-- pay (expenses only): "cash", "credit", "bit", "transfer", "standing" or "check" only if the note says so, else null
+- pay (expenses only): "cash", "credit", "bit", "appbal", "transfer", "standing" or "check" only if the note says so, else null
 - card: a card id only if the note names that card, else null
-- deposited (income only): true if the money went into the bank (bank transfer, cheque deposited, salary or payslip), false if it is cash in hand, else null
+- deposited (income only): true if the money went into the bank (bank transfer, cheque deposited, salary or payslip), false if it is cash in hand, "app" if it was received in Bit or PayBox and is still there, else null
+- from (deposit only): "app" if money moved from Bit/PayBox to the bank, else "cash"
+- pay "appbal" means paid from the balance held in Bit/PayBox
 - inst: number of installments if stated, else null
 - date: YYYY-MM-DD; understand אתמול, שלשום, weekday names and "ב-5 לחודש"; default today
 
@@ -1514,11 +1523,12 @@ function localParse(text){
   const clean=t.replace(/(\d+)\s*תשלומים/,' ');
   const nums=[...clean.matchAll(NUM_RE)].map(m=>parseFloat(m[0].replace(/,/g,'')));
   let type='expense';
-  if(/הפקד/.test(t))type='deposit';else if(/משכתי|כספומט|משיכ/.test(t))type='withdraw';
+  const viaApp=/ביט|פייבוקס|bit|paybox/i.test(t);
+  if(/הפקד/.test(t)||(/העברתי/.test(t)&&viaApp&&/לבנק|לחשבון/.test(t)))type='deposit';else if(/משכתי|כספומט|משיכ/.test(t))type='withdraw';
   else if(/העברתי|העברה/.test(t)&&/(לעסק|למשותף|מהעסק|מהמשותף|לחשבון ה)/.test(t))type='transfer';
   else if(/קיבלתי|הכנסה|משכורת|שילמו לי|שילם לי|נכנס|הרווחתי|תקבול/.test(t))type='income';
   let pay=null;if(/מזומן|קאש|ביד/.test(t))pay='cash';else if(/אשראי|כרטיס|ויזה|מאסטר|מקס|ישראכרט|כאל|אמריקן/.test(t))pay='credit';else if(/ביט|פייבוקס|bit/i.test(t))pay='bit';else if(/הוראת קבע/.test(t))pay='standing';else if(/העברה בנקאית|בהעברה/.test(t))pay='transfer';else if(/צ'?ק/.test(t))pay='check';
-  let deposited=null;if(type==='income'){if(/מזומן|קאש|ביד|בארנק/.test(t))deposited=false;else if(/לבנק|בהעברה|העברה בנקאית|צ'ק|תלוש|משכורת|לחשבון/.test(t))deposited=true}
+  let deposited=null;if(type==='income'){if(viaApp)deposited='app';else if(/מזומן|קאש|ביד|בארנק/.test(t))deposited=false;else if(/לבנק|בהעברה|העברה בנקאית|צ'ק|תלוש|משכורת|לחשבון/.test(t))deposited=true}
   let acc=null;if(/לעסק|לעבודה|עסקי|חומר|בניין|בנין|ברגים|צבע לעבודה|טמבור|הום סנטר|גבס|פרופיל|לקוח|פרויקט|תקר|שיפוץ|קבלן|פועל/.test(t))acc='biz';else if(/לבית|משותף|לילדים/.test(t))acc='home';
   if(type==='transfer'&&/מהמשותף|לעסק/.test(t))acc='home';else if(type==='transfer')acc='biz';
   let date=today();if(/שלשום/.test(t))date=shiftDay(-2);else if(/אתמול/.test(t))date=shiftDay(-1);
@@ -1526,7 +1536,7 @@ function localParse(text){
     .replace(/(^|\s)(קניתי|שילמתי|הוצאתי|קיבלתי|הרווחתי|הפקדתי|משכתי|העברתי|על|של|את|עבור|ב|ל|מ|לבנק|מהכספומט|כספומט|לי)(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();
   if(!desc)desc={deposit:'הפקדת מזומן',withdraw:'משיכת מזומן',transfer:'העברה',income:'הכנסה',expense:'הוצאה'}[type];
   let card=null;for(const c of S.cards)if(c.name&&t.includes(c.name))card=c.id;
-  return[{type,amount:nums.length?nums[0]:null,desc,cat:null,acc,pay,card,deposited,inst,date}];
+  return[{type,amount:nums.length?nums[0]:null,desc,cat:null,acc,pay,card,deposited,inst,date,from:type==='deposit'&&viaApp?'app':null}];
 }
 function fixCat(d){if(d.type!=='expense'&&d.type!=='income'){d.cat=null;return}if(!d.acc)return;
   d.cat=catsFor(d.type,d.acc).some(c=>c.id===d.catHint)?d.catHint:guessCat(d.desc+' '+(d.src||''),d.type,d.acc)}
@@ -1536,20 +1546,20 @@ function toDraft(e,src){
     date:/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')?e.date:today(),inst:Math.max(1,Math.min(60,parseInt(e.inst)||1)),catHint:e.cat,src};
   const acc=e.acc==='home'||e.acc==='biz'?e.acc:null,ia=incAccOf(me);
   if(d.type==='income'){d.accHint=acc;d.acc=ia==='ask'?null:ia;
-    d.cash=e.deposited===true?false:e.deposited===false?true:null;
+    d.cash=e.deposited==='app'?'app':e.deposited===true?false:e.deposited===false?true:null;
     if(d.cash===null&&e.pay==='cash')d.cash=true;if(d.cash===null&&(e.pay==='transfer'||e.pay==='check'))d.cash=false}
   else if(d.type==='expense'){d.acc=acc||(e.cat&&catOf('expense',e.cat).acc==='biz'?'biz':'home');
     d.card=S.cards.some(c=>c.id===e.card)?e.card:null;d.pay=d.card?'credit':(PAY[e.pay]&&!PAY[e.pay].hidden?e.pay:null)}
   else if(d.type==='transfer'){d.acc=acc||'biz';d.to=other(d.acc)}
-  else{d.accHint=acc;d.acc=acc||null}
+  else{d.accHint=acc;d.acc=acc||null;d.from=d.type==='deposit'&&e.from==='app'?'app':null}
   fixCat(d);return d}
 const cardsFor=acc=>S.cards.filter(c=>c.acc===acc).concat(S.cards.filter(c=>c.acc!==acc));
 function nextQ(d){
   if(!d.amount)return{k:'amount',q:'כמה כסף?'};
   if(['income','deposit','withdraw'].includes(d.type)&&!d.acc)return{k:'acc',q:d.type==='income'?'לאיזה חשבון נכנסת ההכנסה?':d.type==='deposit'?'לאיזה חשבון בנק הפקדת?':'מאיזה חשבון בנק משכת?',
     opts:[['biz','🧰 עסקי'+(d.accHint==='biz'?' (נראה לי)':'')],['home','🏠 משותף'+(d.accHint==='home'?' (נראה לי)':'')]]};
-  if(d.type==='income'&&d.cash===null)return{k:'cash',q:'הכסף כבר הופקד לבנק, או שהוא אצלך בארנק?',opts:[[false,'🏦 הופקד / בבנק'],[true,'👛 בארנק (מזומן)']]};
-  if(d.type==='expense'&&!d.pay)return{k:'pay',q:'איך שילמת?',opts:[['cash','💵 מזומן'],...cardsFor(d.acc).map(c=>['card:'+c.id,'💳 '+cardLbl(c)]),['bit','📱 ביט'],['transfer','🏦 העברה / הו"ק']]};
+  if(d.type==='income'&&d.cash===null)return{k:'cash',q:'איפה הכסף עכשיו?',opts:[[false,'🏦 הופקד / בבנק'],[true,'👛 בארנק (מזומן)'],['app','📲 בביט / פייבוקס']]};
+  if(d.type==='expense'&&!d.pay)return{k:'pay',q:'איך שילמת?',opts:[['cash','💵 מזומן'],...cardsFor(d.acc).map(c=>['card:'+c.id,'💳 '+cardLbl(c)]),['bit','📱 ביט מהבנק'],['appbal','📲 מיתרת ביט/פייבוקס'],['transfer','🏦 העברה / הו"ק']]};
   if(d.type==='expense'&&d.pay==='credit'&&!d.card&&S.cards.length){if(S.cards.length===1){d.card=S.cards[0].id;return null}return{k:'card',q:'באיזה כרטיס?',opts:cardsFor(d.acc).map(c=>[c.id,'💳 '+cardLbl(c)])}}
   return null}
 function answer(d,k,v){if(k==='amount')d.amount=r2(+v);else if(k==='acc'){d.acc=v;fixCat(d)}else if(k==='cash')d.cash=v;
@@ -1558,13 +1568,14 @@ function dLine(d){const c=d.cat?catOf(d.type,d.cat):null;
   return[{expense:'➖',income:'➕',transfer:'↔️',deposit:'🏦 הפקדה',withdraw:'👛 משיכה'}[d.type],d.desc,d.amount?money(d.amount):'?',c?c.icon+' '+c.name:'',
     d.type==='transfer'?ACC[d.acc].n+' ← '+ACC[d.to].n:d.acc?ACC[d.acc].i+' '+ACC[d.acc].n:'',
     d.type==='expense'&&d.pay?(d.pay==='credit'&&d.card?'💳 '+cardName(d.card):PAY[d.pay].i+' '+PAY[d.pay].n):'',
-    d.type==='income'&&d.cash!==null?(d.cash?'👛 בארנק':'🏦 בבנק'):'',d.inst>1&&d.type==='expense'?d.inst+' תשלומים':'',
+    d.type==='income'&&d.cash!==null?(d.cash==='app'?'📲 בביט/פייבוקס':d.cash?'👛 בארנק':'🏦 בבנק'):'',d.type==='deposit'&&d.from==='app'?'מהביט/פייבוקס':'',d.inst>1&&d.type==='expense'?d.inst+' תשלומים':'',
     d.date!==today()?d.date.slice(8)+'/'+d.date.slice(5,7):''].filter(Boolean).map(esc).join(' · ')}
 let qQueue=[],qDone=[],qBusy=false;
 function commitDraft(d){
   const base={type:d.type,acc:d.acc,desc:d.desc,by:me,fixed:false,planned:false},ids=[];
   if(d.type==='transfer')base.to=d.to;
-  if(d.type==='income'){base.cat=d.cat;base.cash=!!d.cash}
+  if(d.type==='income'){base.cat=d.cat;base.cash=d.cash===true;base.app=d.cash==='app'}
+  if(d.type==='deposit'&&d.from==='app')base.from='app';
   if(d.type==='expense'){base.cat=d.cat;base.pay=d.pay;base.card=d.pay==='credit'?d.card||'':''}
   if(d.type==='expense'&&d.pay==='credit'&&d.inst>1){const n=d.inst,per=r2(d.amount/n),first=r2(d.amount-per*(n-1)),g=uid();
     for(let i=1;i<=n;i++){const m=addM(ym(d.date),i-1),dd=Math.min(+d.date.slice(8),daysIn(m)),id=uid();ids.push(id);
@@ -1630,7 +1641,7 @@ $('#typeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if
   if(form.type==='income'&&!form.editId){const ia=incAccOf(me);form.acc=ia==='ask'?'biz':ia;form.cat=incCatFor(form.acc);if(form.acc==='home'&&!$('#iDesc').value)$('#iDesc').value='משכורת '+(pName(me)||'')}paintForm()});
 $('#accChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;form.acc=b.dataset.acc;pickCard();paintForm()});
 $('#catChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;form.cat=b.dataset.cat;paintForm()});
-$('#cashChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;form.cash=b.dataset.cash==='1';paintForm()});
+$('#cashChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;form.cash=+b.dataset.cash;paintForm()});
 $('#payChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;form.pay=b.dataset.pay;paintForm()});
 $('#iFrom').onchange=()=>{$('#iTo').value=other($('#iFrom').value)};
 $('#iTo').onchange=()=>{$('#iFrom').value=other($('#iTo').value)};
@@ -1706,7 +1717,7 @@ $('#savePeople').onclick=()=>{const np=Object.assign({},S.people);$$('#peopleEdi
 // ---------- shared household storage (claude.ai) ----------
 // meta doc: settings, cards, categories, people, members (account id -> person)
 // tx-YYYY-MM docs: {items:{<txId>: tx}} – each change merges only its own item, so two people never overwrite each other
-const TXK=['id','ts','type','acc','to','amount','date','cat','pay','card','desc','fixed','planned','group','inst','src','by','cash','debt','rec'];
+const TXK=['id','ts','type','acc','to','amount','date','cat','pay','card','desc','fixed','planned','group','inst','src','by','cash','debt','rec','app','from'];
 const normTx=t=>{const o={};for(const k of TXK)o[k]=t[k]===undefined?null:t[k];return o};
 const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
 const META_KEYS=['cards','cats','settings','rules','people','debts','recurring','v'];
@@ -1845,7 +1856,7 @@ async function firstLoad(canWrite,localS){
 }
 
 applyTheme();render();initCloud();
-const APP_V='2026-12-01b';
+const APP_V='2026-12-01c';
 if(/\.web\.app$|firebaseapp\.com$/.test(location.hostname)){setTimeout(()=>{
   fetch('https://raw.githubusercontent.com/Michaelhajaj/Michael/refs/heads/claude/professional-plaster-website-nqz53v/budget/index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(h=>{
     if(!h||h.indexOf('</html>')<0)return;const m=h.match(/const APP_V='([^']+)'/);if(!m||m[1]<=APP_V)return;
