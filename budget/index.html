@@ -511,6 +511,7 @@ ol.steps li{margin-bottom:6px}
     <ul>
       <li>על כל הכנסה רגילה (משכורת, מענק לידה) – 10% מהסכום המלא. הוצאות בית כמו סופר לא מורידות מהמעשר.</li>
       <li>על העסק – 10% מהרווח: הכנסות העסק פחות הוצאות העסק. למשל חומרים ב-700 והכנסה של 3,500 ← רווח 2,800 ← מעשר 280.</li>
+      <li>הוצאות עסק שעוד לא קוזזו (למשל חומרים שקנית בחודש שעבר לפני שהגיע התשלום מהלקוח) מקוזזות מול ההכנסות של החודשים הבאים.</li>
       <li>כשאתה נותן מעשר או צדקה, לוחצים <b>"💝 רשום מעשר"</b> ורושמים את הסכום. לדוגמה: צריך לתת 1,000 ₪ ונתת 100 ₪, אז נשאר לך לתת עוד 900 ₪.</li>
       <li>מה שלא נתת עובר לחודש הבא ("מחודשים קודמים"). אם נתת יותר, זה נזקף לזכותך בחודשים הבאים.</li>
       <li>אפשר לשנות את האחוז ואת שיטת החישוב בהגדרות.</li>
@@ -759,15 +760,16 @@ function totals(m,v=view){
   const M=maaserInfo(m);const maaserDue=(v!=='biz'&&st.maaserOn)?Math.max(M.total,0):0;
   return{inc,incP,exp,expP,tin,tout,profit,flow,saving,M,maaserDue,left:flow-saving-maaserDue,tx,debtPay};
 }
-function maaserMonth(m){let hinc=0,binc=0,bexp=0,given=0;
+function maaserMonth(m,bcarry=0){let hinc=0,binc=0,bexp=0,given=0;
   for(const t of monthTx(m)){if(t.type==='income'){if(catOf('income',t.cat).nm)continue;if(t.acc==='biz')binc+=t.amount;else hinc+=t.amount}
     else if(t.type==='expense'&&!t.debt){if(t.cat==='maaser')given+=t.amount;else if(t.acc==='biz')bexp+=t.amount}}
-  const bprofit=Math.max(0,binc-bexp),inc=hinc+binc;
+  const bnet=binc-bexp-bcarry,bprofit=Math.max(0,bnet),bcarryOut=Math.max(0,-bnet),inc=hinc+binc;
   const base=S.settings.maaserBase==='gross'?inc:hinc+bprofit;
-  return{inc,hinc,binc,bexp,bprofit,base,owed:Math.max(base,0)*(+S.settings.maaserPct||0)/100,given}}
+  return{inc,hinc,binc,bexp,bcarry,bprofit,bcarryOut,base,owed:Math.max(base,0)*(+S.settings.maaserPct||0)/100,given}}
 function firstMonth(){let f=null;for(const m in monthIdx())if(!f||m<f)f=m;return f}
-function maaserInfo(m){const x=maaserMonth(m);let carry=0;const start=S.settings.maaserStart||firstMonth();
-  if(start&&start<m){let k=start,g=0;while(k<m&&g++<240){const y=maaserMonth(k);carry+=y.owed-y.given;k=addM(k,1)}}
+function maaserInfo(m){let carry=0,bc=0;const start=S.settings.maaserStart||firstMonth();
+  if(start&&start<m){let k=start,g=0;while(k<m&&g++<240){const y=maaserMonth(k,bc);carry+=y.owed-y.given;bc=y.bcarryOut;k=addM(k,1)}}
+  const x=maaserMonth(m,bc);
   return Object.assign(x,{left:x.owed-x.given,carry,total:x.owed-x.given+carry})}
 
 // ---------- toast, tooltip, dialog ----------
@@ -1405,14 +1407,13 @@ function upcomingItems(days){const t0=today(),t1=dayAdd(t0,days),out=[];
   for(const k in byCard){const [cid,d]=k.split('|');const c=cardById(cid);out.push({date:d,amt:byCard[k],label:'חיוב '+cardLbl(c),icon:'💳',via:'מהבנק',acc:c&&c.acc})}
   return out.sort((a,b)=>a.date.localeCompare(b.date))}
 function renderUpcoming(){const box=$('#upBox');const items=upcomingItems(31);
-  if(!items.length&&!(S.recurring||[]).length){box.innerHTML='';return}
   const out=items.filter(i=>i.amt<0).reduce((s,i)=>s-i.amt,0),inn=items.filter(i=>i.amt>0).reduce((s,i)=>s+i.amt,0);
-  box.innerHTML=`<div class="card"><div class="flex"><h2 style="margin:0">📅 תשלומים קרובים</h2><span class="muted right" style="font-size:13px">30 הימים הבאים</span></div>
+  box.innerHTML=`<div class="card"><div class="flex"><h2 style="margin:0">📅 תשלומים קרובים</h2><button class="btn small ghost right" type="button" id="addRecBtn">+ תשלום קבוע</button></div><div class="muted" style="font-size:13px">30 הימים הבאים</div>
     ${items.length?`<div class="uplist">${items.map(i=>`<div class="up"><span class="ud">${i.date.slice(8)}/${i.date.slice(5,7)}</span><span class="ui">${i.icon}</span><span class="ul">${esc(i.label)}<span class="h">${esc(i.via)}${view==='all'&&ACC[i.acc]?' · '+ACC[i.acc].n:''}</span></span><span class="ua" style="color:${i.amt<0?'var(--ink)':'var(--good)'}">${i.amt<0?'−':'+'}${money(i.amt)}</span>${i.id?`<button type="button" data-done="${esc(i.id)}" title="סמן ששולם" aria-label="סמן ששולם">✓</button>`:'<span style="width:32px"></span>'}</div>`).join('')}</div>
       <div class="mrows" style="margin:10px 0 0"><span class="big">סה"כ יוצא</span><span class="v big">${money(out)}</span>${inn?`<span>צפוי להיכנס</span><span class="v" style="color:var(--good)">+${money(inn)}</span>`:''}</div>`
     :'<p class="muted" style="margin:6px 0 0">אין תשלומים קרובים.</p>'}
     <p class="muted" style="font-size:13px;margin:8px 0 0">תשלום קבוע מוסיפים ב"+ הוסף תנועה" עם סימון "קבוע כל חודש", ומנהלים בהגדרות ← "🔁 קבועים כל חודש". כשתשלום יורד בפועל, לוחצים ✓.</p></div>`;}
-document.addEventListener('click',e=>{const b=e.target.closest('#upBox [data-done]');if(!b)return;const t=S.tx.find(x=>x.id===b.dataset.done);if(!t)return;t.planned=false;save();render();toast('סומן ששולם ✓')});
+document.addEventListener('click',e=>{if(e.target.closest('#addRecBtn')){openForm(null,{type:'expense'});$('#iFixed').checked=true;const d=new Date();$('#iDate').value=today();toast('מלא סכום, תאריך התשלום הבא ואיך משלמים – זה יחזור כל חודש');return}const b=e.target.closest('#upBox [data-done]');if(!b)return;const t=S.tx.find(x=>x.id===b.dataset.done);if(!t)return;t.planned=false;save();render();toast('סומן ששולם ✓')});
 function renderRecSettings(){const L=S.recurring||[];
   $('#recEdit').innerHTML=L.length?L.map(r=>`<div class="it" data-rec="${esc(r.id)}"><span style="flex:none">${recLbl(r)}</span><input type="text" class="rd" value="${esc(r.desc)}" aria-label="תיאור"><input type="number" class="ra" value="${r.amount}" min="0" step="1" aria-label="סכום" style="width:90px;flex:none"><label style="font-size:12px;white-space:nowrap">ב-<input type="number" class="rday" value="${r.day}" min="1" max="31" aria-label="יום בחודש" style="width:52px;padding:11px 4px;text-align:center"></label>${accPill(r.acc)}<button type="button" data-rmrec="${esc(r.id)}" aria-label="מחק">🗑️</button></div>`).join(''):'<div class="muted">אין עדיין תשלומים קבועים.</div>'}
 function syncRec(){S.recurring=(S.recurring||[]).map(r=>{const row=$(`#recEdit [data-rec="${r.id}"]`);if(!row)return r;
@@ -1421,7 +1422,7 @@ function syncRec(){S.recurring=(S.recurring||[]).map(r=>{const row=$(`#recEdit [
 // ---------- maaser explanation helper ----------
 function maaserText(M){const st=S.settings;if(st.maaserBase==='gross')return`לפי כל ההכנסות: ${money(M.inc)}`;
   const parts=[];if(M.hinc)parts.push(`הכנסות (משכורת, מענקים וכו'): ${money(M.hinc)} ← ${money(M.hinc*(+st.maaserPct||0)/100)}`);
-  if(M.binc||M.bexp)parts.push(`רווח העסק: ${money(M.binc)} פחות הוצאות העסק ${money(M.bexp)} = ${M.binc-M.bexp<0?'הפסד ':''}${money(M.binc-M.bexp)} ← ${money(M.bprofit*(+st.maaserPct||0)/100)}`);
+  if(M.binc||M.bexp||M.bcarry)parts.push(`רווח העסק: הכנסות ${money(M.binc)} פחות הוצאות העסק ${money(M.bexp)}${M.bcarry?` ופחות הוצאות מחודשים קודמים ${money(M.bcarry)}`:''} = ${M.binc-M.bexp-M.bcarry<0?'הפסד ':''}${money(M.binc-M.bexp-M.bcarry)} ← ${money(M.bprofit*(+st.maaserPct||0)/100)}`+(M.bcarryOut?`<br>הוצאות עסק של ${money(M.bcarryOut)} עוד לא קוזזו, ויקוזזו מול ההכנסות של החודש הבא`:''));
   return parts.join('<br>')||'אין עדיין הכנסות החודש'}
 $('#saveRec').onclick=()=>{try{document.activeElement.blur()}catch(x){}syncRec();save();render();renderRecSettings();toast('הקבועים נשמרו ✓')};
 $('#recEdit').addEventListener('click',async e=>{const b=e.target.closest('[data-rmrec]');if(!b)return;const r=(S.recurring||[]).find(x=>x.id===b.dataset.rmrec);if(!r)return;
@@ -1856,7 +1857,7 @@ async function firstLoad(canWrite,localS){
 }
 
 applyTheme();render();initCloud();
-const APP_V='2026-12-01c';
+const APP_V='2026-12-01d';
 if(/\.web\.app$|firebaseapp\.com$/.test(location.hostname)){setTimeout(()=>{
   fetch('https://raw.githubusercontent.com/Michaelhajaj/Michael/refs/heads/claude/professional-plaster-website-nqz53v/budget/index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(h=>{
     if(!h||h.indexOf('</html>')<0)return;const m=h.match(/const APP_V='([^']+)'/);if(!m||m[1]<=APP_V)return;
