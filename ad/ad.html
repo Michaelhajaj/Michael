@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Michael Hajaj - מודעה</title>
+<style>
+@font-face{font-family:Heebo;src:url(fonts/Heebo.ttf);font-weight:100 900}
+:root{--gold:#d9b25f;--gold2:#f3d98b;--gold3:#a9812f;--bg:#1b1b1c;--ink:#111}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;height:1700px;font-family:Heebo,sans-serif;background:var(--bg);color:#fff;overflow:hidden;position:relative}
+.frame{position:absolute;inset:22px;border:3px solid var(--gold);border-radius:6px;pointer-events:none}
+.frame::after{content:"";position:absolute;inset:8px;border:1px solid rgba(217,178,95,.5)}
+.goldtext{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* logo */
+.top{display:flex;justify-content:center;padding-top:44px}
+.logo{width:500px;height:auto;display:block;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;
+          mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
+
+/* headline */
+.head{text-align:center;padding:0 60px}
+.q{font-size:92px;font-weight:900;line-height:1.05;margin-top:14px;white-space:nowrap}
+.q span{color:#fff}.q .goldtext{display:inline-block;color:transparent}
+.sub{margin-top:10px;font-size:36px;font-weight:600;color:#eee}
+.std{display:inline-block;margin-top:14px;padding:5px 30px;border:2px solid var(--gold);border-radius:40px;font-size:28px;font-weight:700;color:var(--gold2)}
+
+/* services */
+.services{margin:30px 80px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.s{display:flex;align-items:center;gap:16px;background:#262627;border-right:6px solid var(--gold);padding:8px 18px;font-size:31px;font-weight:700;border-radius:4px;min-height:64px;line-height:1.1}
+.s i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);position:relative}
+.s i::after{content:"";position:absolute;left:11px;top:6px;width:9px;height:17px;border:solid #111;border-width:0 4px 4px 0;transform:rotate(40deg)}
+.s small{display:block;font-size:21px;font-weight:500;color:#cfcfcf}
+
+/* offer */
+.offer{display:flex;justify-content:center;margin-top:28px}
+.badge{width:900px;text-align:center;padding:14px 30px 14px;border-radius:70px;color:var(--ink);
+  background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,var(--gold3));box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.badge .b{font-size:70px;font-weight:900;line-height:1.05}
+.badge .c{font-size:32px;font-weight:700}
+
+/* bottom CTA */
+.cta{position:absolute;left:44px;right:44px;bottom:44px;height:222px;text-align:center;border-top:3px solid var(--gold);padding-top:16px}
+.call{font-size:36px;font-weight:700;color:var(--gold2)}
+.num{direction:ltr;white-space:nowrap;font-size:116px;font-weight:900;line-height:1.05;letter-spacing:2px;color:#fff;text-shadow:0 0 28px rgba(217,178,95,.35)}
+.num b{color:var(--gold2)}
+.pay{margin-top:0;font-size:32px;font-weight:600;color:#ddd}
+.pay em{font-style:normal;color:var(--gold2);font-weight:800}
+</style>
+</head>
+<body>
+<div class="frame"></div>
+
+<div class="top"><img class="logo" src="logo.jpg" alt="Michael Hajaj"></div>
+
+<div class="head">
+  <div class="q"><span class="goldtext">צריכים איש גבס</span> <span>מקצועי?</span></div>
+  <div class="sub">ביצוע כל סוגי עבודות הגבס, בעבודה נקייה ומדויקת</div>
+  <div class="std">על פי תקן 1924 ותקן 5103</div>
+</div>
+
+<div class="services">
+  <div class="s"><i></i>תקרות גבס</div>
+  <div class="s"><i></i>תקרות אקוסטיות</div>
+  <div class="s"><i></i>תקרות פיין ליין</div>
+  <div class="s"><i></i>תקרות פריקות ומגשים</div>
+  <div class="s"><i></i>סינרי גבס</div>
+  <div class="s"><i></i>מחיצות גבס</div>
+  <div class="s"><i></i>מחיצות לחדרים רטובים</div>
+  <div class="s"><i></i><div>מחיצות מעכבות בעירה<small>על פי דרישה</small></div></div>
+  <div class="s"><i></i>חליקת דירות בגבס</div>
+  <div class="s"><i></i>חיפוי אקוסטי ותרמי</div>
+  <div class="s"><i></i>חיפוי מזגן מיני מרכזי</div>
+  <div class="s"><i></i>פתחי שירות</div>
+  <div class="s" style="grid-column:1/-1;justify-content:center"><i></i>פתרונות גבס דקורטיביים</div>
+</div>
+
+<div class="offer"><div class="badge">
+  <div class="b">ייעוץ והצעת מחיר חינם!</div>
+  <div class="c">ישירות בבית הלקוח, ללא התחייבות</div>
+</div></div>
+
+<div class="cta">
+  <div class="call">התקשרו עכשיו, מיכאל:</div>
+  <div class="num"><b>058</b>-576-6956</div>
+  <div class="pay">תשלומים נוחים, <em>גם באשראי</em></div>
+</div>
+</body>
+</html>
