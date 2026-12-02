@@ -91,11 +91,17 @@
   }
 
   // אריזת לוחות (גיליוטינה פשוטה, FFD). piece = {l: אורך לאורך הלוח, w: רוחב}
-  function packBoards(pieces, boardL, boardW = R.board.width) {
-    let offcuts = [], boards = 0;
+  function packBoards(pieces, boardL, boardW = R.board.width, seeds = []) {
     const parts = [];
     pieces.forEach(p => { let l = p.l; while (l > boardL) { parts.push({ l: boardL, w: p.w }); l -= boardL; } if (l > 5) parts.push({ l, w: p.w }); });
-    parts.sort((a, b) => (b.l * b.w) - (a.l * a.w)).forEach(p => {
+    const orders = [(a, b) => (b.l * b.w) - (a.l * a.w), (a, b) => b.w - a.w || b.l - a.l, (a, b) => b.l - a.l || b.w - a.w];
+    let best = null;
+    orders.forEach(ord => { const r = packOnce(parts.slice().sort(ord), boardL, boardW, seeds); if (!best || r.boards < best.boards) best = r; });
+    return best;
+  }
+  function packOnce(parts, boardL, boardW, seeds) {
+    let offcuts = seeds.map(x => ({ ...x })), boards = 0;
+    parts.forEach(p => {
       let i = offcuts.findIndex(o => o.l >= p.l && o.w >= p.w);
       let o;
       if (i < 0) { boards++; o = { l: boardL, w: boardW }; } else { o = offcuts.splice(i, 1)[0]; }
@@ -415,7 +421,8 @@
       kind: "ceiling", W, H, swap, sec: S, maxSpot, clearGap, stdSec, pri: P, hangerSpacing: hs, loadN,
       secondaries, primaries, hangers, boards, fixtures, trims, rows: ys, opts: o, area,
       warnings, notes, bill: bill.list(),
-      stats: { area, secondaries: secondaries.length, primaries: primaries.length, hangers: hangers.length, boards: pack.boards, waste: pack.used ? Math.max(0, 1 - pack.area / pack.used) : 0 }
+      stats: { area, secondaries: secondaries.length, primaries: primaries.length, hangers: hangers.length, boards: pack.boards, waste: pack.used ? Math.max(0, 1 - pack.area / pack.used) : 0 },
+      boardPieces: { key: boardKey(o.boardType, o.thickness, BL), BL, pieces }
     };
   }
 
@@ -582,12 +589,21 @@
 
     // חיפוש היסט לוחות שממזער התנגשויות
     const jambs = openings.flatMap(op => [op.x0, op.x1]);
+    const jambJoin = o.doorJoint === "jamb" && openings.length > 0;
+    if (jambJoin) warnings.push("בחרתם חיסכון בלוחות – חיבור לוחות בקו צדי הפתח. ת״י 1924 סעיף 3.5 דורש שתפרי הלוחות יהיו לפחות 15 ס״מ מפינות הפתח (לוח בצורת ר׳), אחרת יש סיכון לסדק בפינת הדלת. ההחלטה שלכם.");
     const boxBlock = boxes.map(b => ({ a: b.pos - b.w / 2 - R.boxClearance, b: b.pos + b.w / 2 + R.boxClearance, ref: b }));
-    const half = BW / 2;
+    // הסטת תפרים בין הצדדים / השכבות = משבצת ניצבים אחת ברשת שמתחלקת ברוחב הלוח (1200 → כל 400 / 600),
+    // כך שגם התפרים של הצד השני נופלים על ניצבים קיימים ולא מוסיפים ניצבים
+    const bay = BW / Math.ceil(BW / S), half = bay;
     function jointsFor(off, shift) { const j = []; for (let x = ((off + shift) % BW); x < L; x += BW) if (x > 0) j.push(x); return j; }
     function layoutJoints(off) {
       const sets = [];
-      for (let s = 0; s < o.sides; s++) for (let l = 0; l < o.layers; l++) sets.push({ side: s, layer: l + 1, j: jointsFor(off, ((s + l) % 2) * half) });
+      for (let s = 0; s < o.sides; s++) for (let l = 0; l < o.layers; l++) {
+        let j = jointsFor(off, ((s + l) % 2) * half);
+        // חיסכון: חיבור לוחות בקו צדי הדלת (לא לפי סעיף 3.5) – תפרים בצדי הפתח, בלי תפרים בתוך הפתח
+        if (jambJoin) j = uniq([...j.filter(x => !inOpening(x) && !jambs.some(jx => Math.abs(jx - x) < 150)), ...jambs.filter(x => x > 0 && x < L)]);
+        sets.push({ side: s, layer: l + 1, j });
+      }
       return sets;
     }
     function cost(off) {
@@ -595,7 +611,7 @@
       const all = layoutJoints(off).flatMap(s => s.j);
       all.forEach(x => {
         if (boxBlock.some(b => x > b.a && x < b.b)) c += 10;
-        jambs.forEach(jx => { const d = Math.abs(x - jx); if (d > 1 && d < P.jointFromOpening) c += 4; if (d <= 1) c += 4; });
+        if (!jambJoin) jambs.forEach(jx => { const d = Math.abs(x - jx); if (d > 1 && d < P.jointFromOpening) c += 4; if (d <= 1) c += 4; });
       });
       // רצועות לוח צרות (<30 ס״מ) בכל צד ושכבה – חלשות ובזבזניות
       if (L > 600) layoutJoints(off).forEach(set => {
@@ -664,8 +680,18 @@
         });
       }
     });
+    // חתיכות שנחתכות מהלוח במקום הפתח – שאריות שאפשר לנצל (מעל משקוף, רצועות קצרות)
+    const seeds = [];
+    jointSets.forEach(set => {
+      const xs = uniq([0, ...set.j, L]);
+      for (let i = 0; i < xs.length - 1; i++) {
+        const x0 = xs[i], x1 = xs[i + 1];
+        if (openings.some(op => op.x0 <= x0 + 1 && op.x1 >= x1 - 1)) continue;
+        openings.forEach(op => { const w = Math.min(x1, op.x1) - Math.max(x0, op.x0); if (w >= 100 && op.h >= 300) seeds.push({ l: Math.min(op.h, BL) - 20, w: w - 10 }); });
+      }
+    });
     if (Hh - P.boardGapFloor > BL) notes.push(`גובה הקיר גדול מאורך הלוח (${BL / 10} ס״מ) – תפרים אופקיים מדורגים בין עמודות.`);
-    const pack = packBoards(pieces, BL);
+    const pack = packBoards(pieces, BL, BW, seeds);
 
     // פרופילים
     // ניצבי צד דלת נספרים בנפרד כניצבים מחוזקים (1.25 מ״מ / מילוי עץ) – לא כפול
@@ -779,7 +805,8 @@
       ruleNotes: ruleNotes(o.ruleset, [o.lining ? "lining" : "partition", "board", "general"]), soft: softRes,
       kind: o.lining ? "lining" : "wall", L, H: Hh, S, stdS, studs, openings, boxes, boards, jointSets, offset: off,
       opts: o, area, studLen, stock, warnings, notes, bill: bill.list(),
-      stats: { area, studs: studs.length, boards: pack.boards, waste: pack.used ? Math.max(0, 1 - pack.area / pack.used) : 0 }
+      stats: { area, studs: studs.length, boards: pack.boards, waste: pack.used ? Math.max(0, 1 - pack.area / pack.used) : 0 },
+      boardPieces: { key: boardKey(o.boardType, o.thickness, BL), BL, pieces, seeds }
     };
   }
 

@@ -31,7 +31,7 @@
   }
   function defaultsWall(lining) {
     return { height: Math.round(plan().roomH * 1000), profile: lining ? "F47" : "C70", layers: 1, sides: lining ? 1 : 2, thickness: 12.5,
-      boardType: "regular", wet: false, tiles: false, insulation: !lining, boardLen: 3000, spacing: 0, finish: "basic", lining: !!lining, name: "", softOut: 0, softIn: 0, softTop: "none" };
+      boardType: "regular", wet: false, tiles: false, insulation: !lining, boardLen: 3000, spacing: 0, finish: "basic", lining: !!lining, name: "", doorJoint: "std", softOut: 0, softIn: 0, softTop: "none" };
   }
 
   /* ---------------- Persistence ---------------- */
@@ -633,6 +633,7 @@
       ["wet", "חדר רטוב", "chk"], ["tiles", "חיפוי אריחים", "chk"], ["insulation", "בידוד בחלל המחיצה", "chk"], ["exterior", "קיר חיצוני", "chk"],
       ["skirting", "פנל / ניתוק ברצפה", "sel", { none: "ללא", "PSG-U H50": "פנל שקוע עם ניתוק PSG-U H=50", "PSG-U H70": "פנל שקוע עם ניתוק PSG-U H=70", "PSG-U H100": "פנל שקוע עם ניתוק PSG-U H=100", "BFG H55": "פנל ניתוק BFG H=55", "STR": "STR כפס ניתוק קיר-רצפה" }],
       ["wallEnd", "קצה מחיצה חופשי", "sel", { none: "נגמרת בקיר בשני הצדדים", "edge3": "פרופיל קצה 3 מ״מ", "edge4": "פרופיל קצה 4 מ״מ (מקל סבא)", "corner": "פינת מגן בלבד" }],
+      ["doorJoint", "חיבור לוחות ליד דלת / פתח", "sel", { std: "לפי התקן – לוח ר׳, תפר ≥15 ס״מ מהפינה", jamb: "חיסכון – חיבור בקו צדי הפתח (לא לפי סעיף 3.5)" }],
       ["softOut", "פינות חיצוניות מעוגלות BD 100 – כמה פינות (לכל הגובה)", "num", 1],
       ["softIn", "פינות פנימיות מעוגלות BD 200 – כמה פינות", "num", 1],
       ["softTop", "ריכוך מפגש קיר-תקרה – בסט דקור", "sel", { none: "ללא", bd200: "BD 200 – מפגש קיר-תקרה מעוגל", bd200float: "BD 200 – תקרה צפה עם תאורה" }],
@@ -934,7 +935,7 @@
     const pts = quickPts(m).map(q => ({ x: 1 + q[0] / 100, y: 1 + q[1] / 100 })), names = ["א׳", "ב׳", "ג׳"];
     for (let i = 0; i < pts.length - 1; i++) {
       const opts = { ...defaultsWall(false), name: `קטע ${names[i]}`, height: H, profile: qv("q-prof").value, wet, tiles: qv("q-tiles").checked,
-        insulation: qv("q-ins").checked, boardLen: blen, boardType: wet ? "water" : "regular", cornerStuds: i > 0 ? 1 : 0, softOut: i > 0 && qv("q-soft").checked ? 1 : 0, softTop: qv("q-softtop").checked ? "bd200" : "none" };
+        insulation: qv("q-ins").checked, boardLen: blen, boardType: wet ? "water" : "regular", doorJoint: qv("q-djoint").value, cornerStuds: i > 0 ? 1 : 0, softOut: i > 0 && qv("q-soft").checked ? 1 : 0, softTop: qv("q-softtop").checked ? "bd200" : "none" };
       const elements = i === m.dseg ? [{ id: uid(), kind: "door", pos: quickDoorCenter(m) / 100, w: Math.round(m.dw * 10), h: Math.round(m.dh * 10), y: 0 }] : [];
       p.items.push({ id: uid(), type: "wall", a: pts[i], b: pts[i + 1], opts, elements });
     }
@@ -1081,8 +1082,24 @@
   function totalBill() {
     const items = allItems();
     const rows = E.mergeBills(items.map(x => x.res.bill));
+    // לוחות: חיתוך משותף לכל הפרויקט – שאריות מקיר אחד משמשות בקיר הבא
+    const byKey = {};
+    items.forEach(x => { const bp = x.res.boardPieces; if (bp) { const g = (byKey[bp.key] = byKey[bp.key] || { BL: bp.BL, pieces: [], seeds: [] }); g.pieces.push(...bp.pieces); g.seeds.push(...(bp.seeds || [])); } });
+    rows.forEach(r => { const g = byKey[r.key]; if (g) { const n = E.packBoards(g.pieces, g.BL, undefined, g.seeds).boards; if (n < r.qty) r.note = `חיתוך משותף לכל הפרויקט (שאריות מקיר לקיר) – ${r.qty - n} לוחות פחות`; r.qty = n; } });
+    // כמה לוחות היו נחסכים בחיבור בקו צדי הדלת (מוצג כמידע – ההחלטה של המבצע)
+    const alt = {};
+    items.forEach(x => {
+      let bp = x.res.boardPieces; if (!bp) return;
+      if (x.it.type !== "ceiling" && x.it.opts.doorJoint !== "jamb" && x.res.openings?.length) {
+        try { const g = wallGeom(x.it); bp = E.wall({ L: Math.round(g.len * 1000), elements: x.it.elements.map(e => ({ ...e, pos: e.pos * 1000 })), opts: { ...x.it.opts, ruleset: S.ruleset, doorJoint: "jamb" } }).boardPieces; } catch (_) {}
+      }
+      const g = (alt[bp.key] = alt[bp.key] || { BL: bp.BL, pieces: [], seeds: [] }); g.pieces.push(...bp.pieces); g.seeds.push(...(bp.seeds || []));
+    });
+    rows.forEach(r => { const g = alt[r.key]; if (!g) return; const n = E.packBoards(g.pieces, g.BL, undefined, g.seeds).boards; if (n < r.qty) r.note = (r.note ? r.note + " · " : "") + `אפשר ${n} לוחות אם מחברים לוחות בקו צדי הדלת (לא לפי סעיף 3.5 – בהגדרות המחיצה)`; });
     const reserve = (parseFloat($("#reserve").value) || 0) / 100;
-    return rows.map(r => /^bd100-R/.test(r.key) ? r : ({ ...r, qty: (r.unit === "יח׳" || r.unit === "שפופרת" || r.unit === "שק") ? Math.ceil(r.qty * (1 + reserve)) : Math.round(r.qty * (1 + reserve) * 10) / 10 }));
+    // פריטים שנספרו במדויק (לוחות לפי תוכנית חיתוך, ניצבים, מסילות, פינות מוכנות) – בלי רזרבה באחוזים
+    const exact = /^(board-|stud-|track-|doorstud|doorangle|bd100-R|wcframe)/;
+    return rows.map(r => exact.test(r.key) ? r : ({ ...r, qty: (r.unit === "יח׳" || r.unit === "שפופרת" || r.unit === "שק") ? Math.ceil(r.qty * (1 + reserve)) : Math.round(r.qty * (1 + reserve) * 10) / 10 }));
   }
   const ORDER = ["board", "stud", "track", "prof", "doorstud", "cross", "ext", "hanger", "ceilAnchor", "anchor", "bracket", "doorangle", "board1", "board2", "board3", "metal", "seal", "wool", "tape", "compound", "corner", "sealant"];
   const ordKey = k => { const i = ORDER.findIndex(o => k.startsWith(o)); return i < 0 ? 99 : i; };

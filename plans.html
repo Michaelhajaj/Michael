@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Assistant:wght@200;300;400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=202611280200">
   <link rel="stylesheet" href="css/planner.css?v=202611280200">
-  <link rel="stylesheet" href="css/plans.css?v=202612021200">
+  <link rel="stylesheet" href="css/plans.css?v=202612021400">
   <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="images/icons/apple-180.png">
@@ -129,7 +129,7 @@
         <div class="gp-panel__head">
           <h3>כתב כמויות לפרויקט</h3>
           <div class="pl-actions">
-            <label class="gp-mini">פחת / רזרבה <input type="number" id="reserve" value="5" min="0" max="30" step="1">%</label>
+            <label class="gp-mini">רזרבה לחומרים מתכלים <input type="number" id="reserve" value="5" min="0" max="30" step="1">%</label>
             <button type="button" class="pl-btn" id="copyBill">העתקה לספק</button>
             <button type="button" class="pl-btn" id="printBtn">דוח מלא / PDF</button>
           </div>
@@ -208,6 +208,7 @@
           <label class="gp-f"><span>גובה הפתח (ס״מ)</span><input id="q-dh" type="number" inputmode="decimal" min="100" step="1" value="210"></label>
           <label class="gp-f"><span id="q-doff-lab">מרחק הפתח מהפינה (ס״מ)</span><input id="q-doff" type="number" inputmode="decimal" min="0" step="1" value="10"></label>
         </div>
+        <label class="gp-f"><span>חיבור לוחות ליד הדלת</span><select id="q-djoint"><option value="std" selected>לפי התקן – לוח ר׳ סביב הדלת (תפר ≥15 ס״מ מהפינה)</option><option value="jamb">חיסכון בלוחות – חיבור בקו צדי הדלת (לא לפי סעיף 3.5)</option></select></label>
         <small class="gp-hint">רוחב הפתח בשלד = הכנף + המשקוף. בדרך כלל כ־10 ס״מ יותר מהכנף, אבל תמיד לבדוק מול ספק הדלת לפני שסוגרים.</small>
       </fieldset>
       <div class="gp-q-checks">
@@ -233,12 +234,12 @@
   </a>
 
   <script src="vendor/pdfjs/pdf.min.js"></script>
-  <script src="js/config.js?v=202612021200"></script>
-  <script src="js/ai-chat.js?v=202612021200" defer></script>
-  <script src="js/gypsum-rules.js?v=202612021200"></script>
-  <script src="js/gypsum-engine.js?v=202612021200"></script>
-  <script src="js/plans.js?v=202612021200"></script>
-  <script type="module" src="js/plans3d.js?v=202612021200"></script>
-  <script src="js/pwa.js?v=202612021200" defer></script>
+  <script src="js/config.js?v=202612021400"></script>
+  <script src="js/ai-chat.js?v=202612021400" defer></script>
+  <script src="js/gypsum-rules.js?v=202612021400"></script>
+  <script src="js/gypsum-engine.js?v=202612021400"></script>
+  <script src="js/plans.js?v=202612021400"></script>
+  <script type="module" src="js/plans3d.js?v=202612021400"></script>
+  <script src="js/pwa.js?v=202612021400" defer></script>
 </body>
 </html>
