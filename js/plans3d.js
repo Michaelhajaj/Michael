@@ -118,6 +118,34 @@ function render(p, results, o) {
       const edgeMat = new THREE.MeshStandardMaterial({ color: o.ceil, roughness: .85 });
       [[it.w, 0.02, it.x + it.w / 2, it.y], [it.w, 0.02, it.x + it.w / 2, it.y + it.h]].forEach(([w, d, x, z]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, drop, d), edgeMat); m.position.set(x, H - drop / 2, z); root.add(m); });
       [[it.x], [it.x + it.w]].forEach(([x]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.02, drop, it.h), edgeMat); m.position.set(x, H - drop / 2, it.y + it.h / 2); root.add(m); });
+
+      // פרופילי ריכוך (בסט דקור): קצה סינר מעוגל / תעלת לד / מפגש קיר-תקרה מעוגל / תקרה צפה
+      const sf = res?.soft;
+      if (sf && (sf.edge || sf.wall)) {
+        const softMat = new THREE.MeshStandardMaterial({ color: o.ceil, roughness: .7 });
+        const glowMat = new THREE.MeshStandardMaterial({ color: lightCol, emissive: lightCol, emissiveIntensity: 2.6 });
+        const sides = [[it.x, it.y, it.x + it.w, it.y], [it.x + it.w, it.y, it.x + it.w, it.y + it.h], [it.x + it.w, it.y + it.h, it.x, it.y + it.h], [it.x, it.y + it.h, it.x, it.y]];
+        const strip = (x1, z1, x2, z2, yy, mat, r, inset, convex) => {
+          const L = Math.hypot(x2 - x1, z2 - z1), ux = (x2 - x1) / L, uz = (z2 - z1) / L, nx = -uz, nz = ux;   // n פונה לתוך החדר
+          const g = new THREE.CylinderGeometry(r, r, L, 10, 1, !convex, 0, Math.PI / 2);
+          const m = new THREE.Mesh(g, mat);
+          m.position.set((x1 + x2) / 2 + nx * inset, yy, (z1 + z2) / 2 + nz * inset);
+          m.rotation.set(0, -Math.atan2(uz, ux), Math.PI / 2);
+          root.add(m); return m;
+        };
+        if (sf.edge) sides.forEach(([x1, z1, x2, z2]) => {
+          strip(x1, z1, x2, z2, y - .03, softMat, .04, .04, true);               // קשת R4 בתחתית הסינר
+          if (sf.edge.kind === "bd100led") strip(x1, z1, x2, z2, y + .01, glowMat, .012, .07, true);
+        });
+        if (sf.wall) sides.forEach(([x1, z1, x2, z2]) => {
+          strip(x1, z1, x2, z2, y - .035, softMat, .045, .035, false);           // פינה קעורה R4 בין הקיר לתקרה
+          if (sf.wall.kind === "bd200float") strip(x1, z1, x2, z2, y + .015, glowMat, .01, .015, true);
+        });
+        if ((sf.edge?.kind === "bd100led" || sf.wall?.kind === "bd200float") && pointCount < 10) {
+          const L = new THREE.PointLight(lightCol, 3.5, Math.max(it.w, it.h) * 1.4, 1.6);
+          L.position.set(it.x + it.w / 2, y + .02, it.y + it.h / 2); root.add(L); pointCount++;
+        }
+      }
       it.fixtures.forEach(f => {
         const X = it.x + f.x, Z = it.y + f.y;
         const isLight = !!(window.GYPSUM_RULES?.fixtures[f.kind]?.light);
@@ -186,6 +214,11 @@ function render(p, results, o) {
         const m = new THREE.Mesh(new THREE.BoxGeometry(.08, e.kind === "data" ? .12 : .08, .01), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .4 }));
         m.position.set(e.pos, (e.y || 300) / 1000, t / 2 + .005); grp.add(m);
       });
+      // פינה חיצונית מעוגלת (BD 100) בתחילת הקטע – עמוד מעוגל ברוחב הקיר
+      if (res?.soft?.out && !it.opts.lining) {
+        const c = new THREE.Mesh(new THREE.CylinderGeometry(t / 2, t / 2, h, 24), wallMat);
+        c.position.set(0, h / 2, 0); c.castShadow = c.receiveShadow = true; grp.add(c);
+      }
       if (o.xray && res) {
         res.studs.forEach(s => { const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(s.x / 1000, 0, t / 2 + .006), new THREE.Vector3(s.x / 1000, h, t / 2 + .006)]); grp.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color: s.type === "jamb" ? 0xff5a45 : 0x4aa3ff }))); });
       }

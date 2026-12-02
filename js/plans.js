@@ -26,11 +26,12 @@
 
   function defaultsCeiling() {
     return { thickness: 12.5, layers: 1, boardType: "regular", wet: false, boardLen: 2600, dir: "auto", profile: "F47",
-      dropCm: 15, insulation: false, finish: "basic", secondarySpacing: 0, primarySpacing: 0, avoidPrimaries: true, name: "" };
+      dropCm: 15, insulation: false, finish: "basic", secondarySpacing: 0, primarySpacing: 0, avoidPrimaries: true, name: "",
+      softEdge: "none", softLen: 0, softCornersOut: 4, softCornersIn: 0, softWall: "none", softWallLen: 0 };
   }
   function defaultsWall(lining) {
     return { height: Math.round(plan().roomH * 1000), profile: lining ? "F47" : "C70", layers: 1, sides: lining ? 1 : 2, thickness: 12.5,
-      boardType: "regular", wet: false, tiles: false, insulation: !lining, boardLen: 3000, spacing: 0, finish: "basic", lining: !!lining, name: "" };
+      boardType: "regular", wet: false, tiles: false, insulation: !lining, boardLen: 3000, spacing: 0, finish: "basic", lining: !!lining, name: "", softOut: 0, softIn: 0, softTop: "none" };
   }
 
   /* ---------------- Persistence ---------------- */
@@ -594,7 +595,13 @@
       ["profile", "מערכת התקרה", "sel", { F47: "F47 שתי וערב (תלויה)", C60: "C60 שתי וערב (תלויה)", C60d: "C60 חד-מפלסי צמוד (עד 20 ס״מ)", C50: "זקפים C50 בין קירות – עד 1.70 מ׳", C70: "זקפים C70 בין קירות – עד 2.00 מ׳", C100: "זקפים C100 בין קירות – עד 2.40 מ׳" }],
       ["vault", "צורת התקרה", "sel", { none: "שטוחה", barrel: "קמרון (מעוגלת לרוחב)" }],
       ["vaultRise", "גובה הקמרון / חץ (ס״מ)", "num", 1],
-      ["cornerR", "רדיוס פינות מעוגלות בהנמכה (ס״מ, 0 = ישרות)", "num", 1],
+      ["cornerR", "רדיוס פינות הסינר בתוכנית (ס״מ, 0 = ישרות) – BD 100: 30/50/70/90/110/130, מ-150 גמיש", "num", 1],
+      ["softEdge", "ריכוך קצה הסינר – בסט דקור", "sel", { none: "ללא – פינה חדה רגילה", bd100: "BD 100 – סינר מרוכך (קצה מעוגל)", bd100led: "BD 100 – סינר מרוכך עם תאורה נסתרת" }],
+      ["softLen", "אורך הסינר (מ׳, 0 = כל היקף התקרה)", "num", 0.01],
+      ["softCornersOut", "פינות קמורות בסינר – OUT (למשל אי תלוי: 4)", "num", 1],
+      ["softCornersIn", "פינות קעורות בסינר – IN (למשל פתח במרכז)", "num", 1],
+      ["softWall", "ריכוך מפגש קיר-תקרה – בסט דקור", "sel", { none: "ללא", bd200: "BD 200 – מפגש קיר-תקרה מעוגל", bd200float: "BD 200 – תקרה צפה עם תאורה נסתרת" }],
+      ["softWallLen", "אורך מפגש קיר-תקרה (מ׳, 0 = כל ההיקף)", "num", 0.01],
       ["hangerType", "סוג המתלה", "sel", { nonius: "מתלה נוניוס", spring: "מתלה קפיצי + מוט (CD-60)", rod6: "מוט הברגה 6 מ״מ", wire: "מוט פלדה 3.5 מ״מ", stud50: "זקף 50 כמתלה", strap: "לוחית תלייה מחוררת" }],
       ["perimeter", "פרט היקפי", "sel", { none: "מסילה רגילה", str: "STR – תקרה מרחפת (אלומיניום)", knife: "ויה ביזונה (סכין) – קו לד נסתר", shadow: "פרופיל ניתוק (צל)", cove: "קרניז לד נסתר" }],
       ["strGap", "גודל / רוחב הניתוק (מ״מ) – לפי התוכנית", "num", 1],
@@ -626,6 +633,9 @@
       ["wet", "חדר רטוב", "chk"], ["tiles", "חיפוי אריחים", "chk"], ["insulation", "בידוד בחלל המחיצה", "chk"], ["exterior", "קיר חיצוני", "chk"],
       ["skirting", "פנל / ניתוק ברצפה", "sel", { none: "ללא", "PSG-U H50": "פנל שקוע עם ניתוק PSG-U H=50", "PSG-U H70": "פנל שקוע עם ניתוק PSG-U H=70", "PSG-U H100": "פנל שקוע עם ניתוק PSG-U H=100", "BFG H55": "פנל ניתוק BFG H=55", "STR": "STR כפס ניתוק קיר-רצפה" }],
       ["wallEnd", "קצה מחיצה חופשי", "sel", { none: "נגמרת בקיר בשני הצדדים", "edge3": "פרופיל קצה 3 מ״מ", "edge4": "פרופיל קצה 4 מ״מ (מקל סבא)", "corner": "פינת מגן בלבד" }],
+      ["softOut", "פינות חיצוניות מעוגלות BD 100 – כמה פינות (לכל הגובה)", "num", 1],
+      ["softIn", "פינות פנימיות מעוגלות BD 200 – כמה פינות", "num", 1],
+      ["softTop", "ריכוך מפגש קיר-תקרה – בסט דקור", "sel", { none: "ללא", bd200: "BD 200 – מפגש קיר-תקרה מעוגל", bd200float: "BD 200 – תקרה צפה עם תאורה" }],
       ["plasterJoint", "ניתוק מול טיח בקצוות", "sel", { none: "ללא", "U H10": "פרופיל U ניתוק גבס-טיח H=10", "U H15": "פרופיל U H=15", "U H20": "פרופיל U H=20" }]
     ]
   };
@@ -691,7 +701,7 @@
     const kind = it.type === "ceiling" ? "ceiling" : it.opts.lining ? "lining" : "wall";
     const res = S.results[it.id];
     let html = `<h4>${kind === "ceiling" ? "תקרת גבס" : kind === "lining" ? "חיפוי קיר" : "מחיצת גבס"}</h4><p class="gp-sub">כל הערכים פתוחים לשינוי. ערך שחורג מהתקן יוחזר לערך התקני עם הערה.</p>`;
-    html += fieldDefs[kind].filter(d => (!d[0].startsWith("str") || it.opts.perimeter === "str" || (it.opts.perimeter === "shadow" && d[0] !== "strThk")) && (d[0] !== "shadowModel" || it.opts.perimeter === "shadow") && (d[0] !== "vaultRise" || it.opts.vault === "barrel")).map(d => fieldHtml(d, d[0] === "w" || d[0] === "h" ? it[d[0]] : it.opts[d[0]])).join("");
+    html += fieldDefs[kind].filter(d => (!d[0].startsWith("str") || it.opts.perimeter === "str" || (it.opts.perimeter === "shadow" && d[0] !== "strThk")) && (d[0] !== "shadowModel" || it.opts.perimeter === "shadow") && (d[0] !== "vaultRise" || it.opts.vault === "barrel") && (!/^softLen|^softCorners/.test(d[0]) || (it.opts.softEdge && it.opts.softEdge !== "none")) && (d[0] !== "softWallLen" || (it.opts.softWall && it.opts.softWall !== "none"))).map(d => fieldHtml(d, d[0] === "w" || d[0] === "h" ? it[d[0]] : it.opts[d[0]])).join("");
     if (res) html += `<p class="gp-hint">${kind === "ceiling" ? `משניים כל ${res.sec} מ״מ (תקן: ${res.stdSec}), ראשיים כל ≤${res.pri}, מתלים כל ${res.hangerSpacing} מ״מ` : `ניצבים כל ≤${res.S} מ״מ (תקן: ${res.stdS}), אורך ניצב ${res.studLen} מ״מ`}</p>`;
     // alternatives
     html += `<hr><p class="gp-sub">השוואת אפשרויות (לחצו לבחירה)</p>` + altTable(it);
@@ -924,7 +934,7 @@
     const pts = quickPts(m).map(q => ({ x: 1 + q[0] / 100, y: 1 + q[1] / 100 })), names = ["א׳", "ב׳", "ג׳"];
     for (let i = 0; i < pts.length - 1; i++) {
       const opts = { ...defaultsWall(false), name: `קטע ${names[i]}`, height: H, profile: qv("q-prof").value, wet, tiles: qv("q-tiles").checked,
-        insulation: qv("q-ins").checked, boardLen: blen, boardType: wet ? "water" : "regular", cornerStuds: i > 0 ? 1 : 0 };
+        insulation: qv("q-ins").checked, boardLen: blen, boardType: wet ? "water" : "regular", cornerStuds: i > 0 ? 1 : 0, softOut: i > 0 && qv("q-soft").checked ? 1 : 0, softTop: qv("q-softtop").checked ? "bd200" : "none" };
       const elements = i === m.dseg ? [{ id: uid(), kind: "door", pos: quickDoorCenter(m) / 100, w: Math.round(m.dw * 10), h: Math.round(m.dh * 10), y: 0 }] : [];
       p.items.push({ id: uid(), type: "wall", a: pts[i], b: pts[i + 1], opts, elements });
     }
@@ -966,7 +976,7 @@
         : `${fmt(x.res.L / 1000, 2)} מ׳ × ${fmt(x.res.H / 1000, 2)} מ׳ · ${R.profiles[x.res.opts.profile].name} · ${x.res.studs.length} ניצבים כל ≤${x.res.S} · ${x.res.stats.boards} לוחות`;
       const lock = !S.unlocked && i > 0;
       return `<div class="gp-panel"><div class="gp-panel__head"><div><h3>${esc(x.p.name)} · ${esc(itemName(x.it))}</h3><p class="gp-sub">${sub}</p></div></div>
-        <div class="gp-svg ${lock ? "gp-lockable" : ""}">${svg}</div>${legend(x.it)}
+        <div class="gp-svg ${lock ? "gp-lockable" : ""}">${svg}</div>${legend(x.it)}${softDetail(x.res)}
         ${lock ? `<p class="gp-hint">שרטוט מפורט זה נפתח אחרי התשלום. השרטוט הראשון מוצג בחינם.</p>` : ""}</div>`;
     }).join("");
     renderBill();
@@ -979,6 +989,37 @@
     return it.type === "ceiling"
       ? `<div class="gp-legend"><span><i style="background:${COLORS.sec}"></i>פרופיל משני</span><span><i style="background:${COLORS.pri};height:2px;border-top:2px dashed ${COLORS.pri}"></i>פרופיל ראשי</span><span>✕ מתלה</span><span style="color:${COLORS.clash}">✕ מתלה נוסף</span><span><i style="background:${COLORS.board}"></i>לוחות</span><span>● תקין  <b style="color:${COLORS.trim}">●</b> חילוף/תפר  <b style="color:${COLORS.clash}">●</b> התנגשות</span></div>`
       : `<div class="gp-legend"><span><i style="background:${COLORS.stud}"></i>ניצב</span><span><i style="background:${COLORS.clash}"></i>ניצב מחוזק לפתח</span><span><i style="background:#7aa7d6"></i>ניצב קצר מעל/מתחת לפתח</span><span><i style="background:${COLORS.board}"></i>תפרי לוחות צד א׳</span><span><i style="background:#b07ad6"></i>תפרי לוחות צד ב׳</span></div>`;
+  }
+
+
+  /* ---------- פרט חתך – פרופילי ריכוך בסט דקור ---------- */
+  // חתך סכמטי לפי מידות הקטלוג (ס״מ): BD 100 – 7×7, R4/R3.2; BD 200 – רוחב 8.2, R4.8/R4
+  function bdShape(kind) {
+    const arc = (cx, cy, r, a0, a1, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+    if (kind === "BD100") {   // פינה קמורה: כנף אנכית מימין, כנף אופקית למטה
+      return [[7, 0], [7, 3], ...arc(3, 3, 4, 0, Math.PI / 2), [0, 7], [0, 6], [1.46, 6], [2, 6.2], ...arc(3, 3, 3.2, Math.PI / 2, 0), [6.2, 2], [6, 1.46], [6, 0]];
+    }
+    // BD 200 – פינה קעורה: כנף אופקית למעלה, כנף אנכית מימין, הקשת פונה אל החדר
+    return [[0, 0], [2, 0], [2.6, 0.45], [3.4, 0.45], ...arc(3.4, 4.8, 4.35, -Math.PI / 2, 0), [7.75, 5.4], [8.2, 6], [8.2, 8.2], [7.2, 8.2], [7.2, 6.2], [7.4, 5.6], [7.4, 4.8], ...arc(3.4, 4.8, 4, 0, -Math.PI / 2), [2.6, 1.25], [0, 1.25]];
+  }
+  function bdSvg(kind, title, sub) {
+    const pts = bdShape(kind), k = 22, ox = 34, oy = 26, P = pts.map(([x, y]) => `${(ox + x * k).toFixed(1)},${(oy + y * k).toFixed(1)}`).join(" ");
+    const board = kind === "BD100"
+      ? `<rect x="${ox + 6 * k}" y="${oy - 70}" width="${1.25 * k}" height="${70 + 1.46 * k}" fill="#e9f2ea" stroke="#6d9a74"/><rect x="${ox - 70}" y="${oy + 6 * k}" width="${70 + 1.46 * k}" height="${1.25 * k}" fill="#e9f2ea" stroke="#6d9a74"/>`
+      : `<rect x="${ox - 70}" y="${oy}" width="${70 + 2 * k}" height="${1.25 * k}" fill="#e9f2ea" stroke="#6d9a74"/><rect x="${ox + 7.2 * k - 2}" y="${oy + 6.3 * k}" width="${1.25 * k}" height="70" fill="#e9f2ea" stroke="#6d9a74"/>`;
+    const dims = kind === "BD100"
+      ? `<text x="${ox + 3.5 * k}" y="${oy + 7 * k + 18}" text-anchor="middle">7 ס״מ</text><text x="${ox + 7 * k + 34}" y="${oy + 4.5 * k}" text-anchor="middle">7 ס״מ</text><text x="${ox + 1.2 * k}" y="${oy + 2.4 * k}" fill="#a07f3a">R4 / R3.2</text>`
+      : `<text x="${ox + 4.1 * k}" y="${oy - 8}" text-anchor="middle">8.2 ס״מ</text><text x="${ox + 2.2 * k}" y="${oy + 5.6 * k}" fill="#a07f3a">R4 / R4.8</text>`;
+    return `<figure class="gp-bd"><svg viewBox="-50 -60 300 290" role="img" aria-label="${esc(title)}" font-size="12" font-family="system-ui,sans-serif">${board}<polygon points="${P}" fill="#2f6b3a" stroke="#183d20" stroke-width="1"/>${dims}<text x="100" y="-44" text-anchor="middle" fill="#6d9a74">לוח גבס 12.5 בשקע הפרופיל</text></svg><figcaption><b>${esc(title)}</b><br>${esc(sub)}</figcaption></figure>`;
+  }
+  function softDetail(r) {
+    const sf = r && r.soft; if (!sf) return "";
+    const figs = [];
+    if (sf.edge) figs.push(bdSvg("BD100", sf.edge.kind === "bd100led" ? "BD 100 – סינר עם תאורה נסתרת" : "BD 100 – קצה סינר מעוגל",
+      `${sf.edge.plan === "ready" ? `פינות מוכנות R${sf.edge.R}: ${sf.edge.nOut} OUT, ${sf.edge.nIn} IN` : sf.edge.plan === "flex" ? `גמיש BD 100 F ברדיוס ${sf.edge.R} ס״מ` : "פינות חדות – לבדוק מול היצרן"} · ${fmt(sf.edge.len / 1000, 1)} מ׳`));
+    if (sf.out) figs.push(bdSvg("BD100", "BD 100 – פינת מחיצה מעוגלת", `${sf.out} פינות לכל הגובה, עם חיזוק עץ ST בפינה`));
+    if (sf.wall || sf.top || sf.in) figs.push(bdSvg("BD200", sf.wall?.kind === "bd200float" || sf.top === "bd200float" ? "BD 200 – תקרה צפה עם תאורה" : "BD 200 – פינה קעורה מעוגלת", sf.in ? `${sf.in} פינות קיר-קיר` : "מפגש קיר-תקרה"));
+    return figs.length ? `<div class="gp-bdwrap"><p class="gp-sub">פרט חתך – פרופילי ריכוך בסט דקור (סכמטי, לפי מידות הקטלוג)</p><div class="gp-bdrow">${figs.join("")}</div></div>` : "";
   }
 
   function svgCeiling(it, r) {
@@ -1041,7 +1082,7 @@
     const items = allItems();
     const rows = E.mergeBills(items.map(x => x.res.bill));
     const reserve = (parseFloat($("#reserve").value) || 0) / 100;
-    return rows.map(r => ({ ...r, qty: (r.unit === "יח׳" || r.unit === "שפופרת" || r.unit === "שק") ? Math.ceil(r.qty * (1 + reserve)) : Math.round(r.qty * (1 + reserve) * 10) / 10 }));
+    return rows.map(r => /^bd100-R/.test(r.key) ? r : ({ ...r, qty: (r.unit === "יח׳" || r.unit === "שפופרת" || r.unit === "שק") ? Math.ceil(r.qty * (1 + reserve)) : Math.round(r.qty * (1 + reserve) * 10) / 10 }));
   }
   const ORDER = ["board", "stud", "track", "prof", "doorstud", "cross", "ext", "hanger", "ceilAnchor", "anchor", "bracket", "doorangle", "board1", "board2", "board3", "metal", "seal", "wool", "tape", "compound", "corner", "sealant"];
   const ordKey = k => { const i = ORDER.findIndex(o => k.startsWith(o)); return i < 0 ? 99 : i; };

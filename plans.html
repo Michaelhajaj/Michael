@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Assistant:wght@200;300;400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=202611280200">
   <link rel="stylesheet" href="css/planner.css?v=202611280200">
-  <link rel="stylesheet" href="css/plans.css?v=202611290900">
+  <link rel="stylesheet" href="css/plans.css?v=202612021200">
   <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="images/icons/apple-180.png">
@@ -214,6 +214,8 @@
         <label><input type="checkbox" id="q-wet" checked> חדר רטוב (אמבטיה / מקלחת / שירותים) – לוח ירוק, ניצבים צפופים, שורת בלוקים</label>
         <label><input type="checkbox" id="q-tiles" checked> חיפוי אריחים בצד החדר</label>
         <label><input type="checkbox" id="q-ins" checked> בידוד צמר סלעים בחלל המחיצה</label>
+        <label data-q="LU"><input type="checkbox" id="q-soft"> פינה חיצונית מעוגלת – פרופיל ריכוך BD 100 (בסט דקור) במקום פינה של 90°</label>
+        <label><input type="checkbox" id="q-softtop"> מפגש קיר-תקרה מעוגל – BD 200 (בסט דקור)</label>
         <label class="gp-f gp-f--row"><span>אורך לוחות</span><select id="q-blen"><option value="auto" selected>אוטומטי לפי הגובה</option><option value="2600">120×260 (קצר – נוח לסחיבה במדרגות)</option><option value="3000">120×300</option></select></label>
       </div>
       <svg class="gp-q-prev" id="q-prev" viewBox="0 0 300 200" role="img" aria-label="תצוגה מקדימה של המחיצה"></svg>
@@ -231,12 +233,12 @@
   </a>
 
   <script src="vendor/pdfjs/pdf.min.js"></script>
-  <script src="js/config.js?v=202611290900"></script>
-  <script src="js/ai-chat.js?v=202611290900" defer></script>
-  <script src="js/gypsum-rules.js?v=202611290900"></script>
-  <script src="js/gypsum-engine.js?v=202611290900"></script>
-  <script src="js/plans.js?v=202611290900"></script>
-  <script type="module" src="js/plans3d.js?v=202611290900"></script>
-  <script src="js/pwa.js?v=202611290900" defer></script>
+  <script src="js/config.js?v=202612021200"></script>
+  <script src="js/ai-chat.js?v=202612021200" defer></script>
+  <script src="js/gypsum-rules.js?v=202612021200"></script>
+  <script src="js/gypsum-engine.js?v=202612021200"></script>
+  <script src="js/plans.js?v=202612021200"></script>
+  <script type="module" src="js/plans3d.js?v=202612021200"></script>
+  <script src="js/pwa.js?v=202612021200" defer></script>
 </body>
 </html>

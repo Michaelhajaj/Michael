@@ -216,3 +216,11 @@
 .gp-q-err { color: #a3321f; min-height: 1.2em; margin: 6px 0; font-size: 14px; }
 .gp-q-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .gp-quick [hidden] { display: none !important; }
+
+/* ===== פרט פרופילי ריכוך ===== */
+.gp-bdwrap { margin-top: 14px; border-top: 1px solid var(--hair); padding-top: 10px; }
+.gp-bdrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.gp-bd { margin: 0; background: #fcfbf8; border: 1px solid var(--hair); padding: 8px; }
+.gp-bd svg { width: 100%; height: auto; max-height: 230px; display: block; }
+.gp-bd figcaption { font-size: 13px; color: var(--stone); margin-top: 4px; }
+.gp-bd figcaption b { color: var(--ink); }

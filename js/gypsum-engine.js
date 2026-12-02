@@ -148,7 +148,7 @@
      ========================================================= */
   function ceiling(input) {
     const o = Object.assign({ thickness: 12.5, layers: 1, boardType: "regular", wet: false, boardLen: 2600, dir: "auto",
-      profile: "F47", hangerType: "nonius", vault: "none", vaultRise: 40, cornerR: 0, dropCm: 15, insulation: false, finish: "basic", avoidPrimaries: true, perimeter: "none", strGap: 6, strThk: "H13", strColor: "לבן", shadowModel: "TAF H13" }, input.opts || {});
+      profile: "F47", hangerType: "nonius", vault: "none", vaultRise: 40, cornerR: 0, dropCm: 15, insulation: false, finish: "basic", avoidPrimaries: true, perimeter: "none", strGap: 6, strThk: "H13", strColor: "לבן", shadowModel: "TAF H13", softEdge: "none", softLen: 0, softCornersOut: 4, softCornersIn: 0, softWall: "none", softWallLen: 0 }, input.opts || {});
     if (o.boardType === "flex" && o.thickness > 9.5) o.thickness = 6.4;   // לוח לקימורים: 6.4 / 9.5 מ״מ
     if (o.wet && o.boardType === "regular") o.boardType = "water";
     if (o.wet && o.boardType === "fire") o.boardType = "firewater";
@@ -374,7 +374,7 @@
       const arc4 = 4 * Math.PI / 2 * o.cornerR * 10;
       bill.add("cornerR", `מסילה גמישה לפינות מעוגלות (R=${o.cornerR} ס״מ)`, "מ׳", arc4 / 1000 * 1.1, "4 פינות");
       bill.add("cornerRboard", "לוח לקימורים 6.4 מ״מ לחזית הסינר בפינות", "מ״ר", arc4 / 1000 * (o.dropCm / 100 + 0.05) * 1.2);
-      bill.add("archbead", "פינת מגן גמישה בגליל (לקשת)", "מ׳", arc4 / 1000 * 1.1);
+      if (!o.softEdge || o.softEdge === "none") bill.add("archbead", "פינת מגן גמישה בגליל (לקשת)", "מ׳", arc4 / 1000 * 1.1);
       notes.push(`פינות מעוגלות ברדיוס ${o.cornerR} ס״מ: מסילה גמישה בהיקף ההנמכה, חזית הסינר בלוח 6.4 מ״מ מכופף (מורטב ברדיוס קטן), פינת מגן גמישה.`);
     }
     const per = C.perimeter[o.perimeter] || C.perimeter.none;
@@ -386,6 +386,7 @@
       else bill.add("perim-" + o.perimeter + det, per.item + det, "מ׳", perim / 1000 * 1.05);
       notes.push(per.note);
     }
+    const softRes = softCeiling(R, o, perim, bill, notes, warnings);
     // אביזרים שדורשים הכנה מוקדמת בקונסטרוקציה (רונה, פס צבירה, פרופיל מגנטי שקוע)
     fx.filter(f => (R.fixtures[f.kind] || {}).prep).forEach(f => {
       const sp = R.fixtures[f.kind], len = Math.max(f.fw, f.fh);
@@ -410,7 +411,7 @@
 
     return {
       ruleNotes: ruleNotes(o.ruleset, ["ceiling", "board", "general"]),
-      vault, curveK,
+      vault, curveK, soft: softRes,
       kind: "ceiling", W, H, swap, sec: S, maxSpot, clearGap, stdSec, pri: P, hangerSpacing: hs, loadN,
       secondaries, primaries, hangers, boards, fixtures, trims, rows: ys, opts: o, area,
       warnings, notes, bill: bill.list(),
@@ -425,6 +426,103 @@
     faceBoards.forEach(b => { joint += (b.x > 0 ? b.h : 0) + (b.y > 0 ? b.w : 0); });
     bill.add("tape", "סרט רשת / נייר לתפרים", "מ׳", joint / 1000 * 1.1);
     bill.add(wet ? "compound-gyp" : "compound", wet ? "מרק על בסיס גבס (לחדר רטוב)" : "מרק / שפכטל מוכן", "ק״ג", area * f.kg + joint / 1000 * 0.25);
+  }
+
+  /* =========================================================
+     פרופילי ריכוך – בסט דקור (BD 100 / BD 100 F / BD 200 / BD 200 F)
+     ========================================================= */
+  // בחירת פינה מוכנה לפי רדיוס הפינה בתוכנית (ס״מ)
+  function softCornerPlan(R, rCm) {
+    const SF = R.soft;
+    if (!rCm) return { type: "sharp" };
+    const exact = SF.corners.find(c => c.R === rCm);
+    if (exact) return { type: "ready", c: exact, per90: Math.round(90 / exact.deg) };
+    if (rCm >= SF.profiles.BD100F.minR) return { type: "flex" };
+    const near = SF.corners.slice().sort((a, b) => Math.abs(a.R - rCm) - Math.abs(b.R - rCm))[0];
+    return { type: "ready", c: near, per90: Math.round(90 / near.deg), off: rCm };
+  }
+  function softInstallNotes(R, notes, flex) {
+    R.soft.install.forEach((t, i) => { if ((i !== 3 || flex) && !notes.includes("בסט דקור: " + t)) notes.push("בסט דקור: " + t); });
+  }
+  // קצה סינר בתקרה (BD 100) + מפגש קיר-תקרה (BD 200)
+  function softCeiling(R, o, perim, bill, notes, warnings) {
+    const out = {};
+    if (o.softEdge && o.softEdge !== "none") {
+      const len = o.softLen > 0 ? o.softLen * 1000 : perim;
+      const nOut = Math.max(0, Math.round(o.softCornersOut ?? 4)), nIn = Math.max(0, Math.round(o.softCornersIn ?? 0)), n = nOut + nIn;
+      const plan = softCornerPlan(R, o.cornerR || 0), led = o.softEdge === "bd100led";
+      const rMM = plan.type === "ready" ? plan.c.R * 10 : (o.cornerR || 0) * 10;
+      const straight = Math.max(0, len - (plan.type === "sharp" ? 0 : n * 2 * rMM));
+      const arc = plan.type === "flex" ? n * Math.PI / 2 * rMM : plan.type === "ready" ? n * Math.PI / 2 * rMM : 0;
+      bill.add("bd100-edge", "פרופיל ריכוך BD 100 קשיח (בסט דקור) – קצה סינר", "מ׳", straight / 1000, "קטעים ישרים · אורך מוט לפי הספק");
+      if (plan.type === "ready") {
+        const c = plan.c;
+        if (nOut) bill.add(`bd100-R${c.R}-OUT`, `פינה מוכנה BD 100 R${c.R} OUT (חלק ${c.deg}°)`, "יח׳", nOut * plan.per90, `${nOut} פינות חיצוניות × ${plan.per90} חלקים לפינה`);
+        if (nIn) bill.add(`bd100-R${c.R}-IN`, `פינה מוכנה BD 100 R${c.R} IN (חלק ${c.deg}°)`, "יח׳", nIn * plan.per90, `${nIn} פינות פנימיות × ${plan.per90} חלקים לפינה`);
+        if (plan.off) warnings.push(`בסט דקור: אין פינה מוכנה ברדיוס ${plan.off} ס״מ. הפינות המוכנות: R30 / R50 / R70 / R90 / R110 / R130, ומ-R150 והלאה – פרופיל גמיש BD 100 F. החישוב נעשה לפי R${c.R} – כדאי לעדכן את רדיוס הפינות בתוכנית.`);
+        notes.push(`פינות BD 100 R${c.R}: כל פינה של 90° בנויה מ-${plan.per90} ${plan.per90 > 1 ? `חלקים של ${c.deg}°` : "חלק אחד"}. OUT – רדיוס ${c.OUT[0]}–${c.OUT[1]} ס״מ (פינה קמורה, למשל אי תלוי); IN – רדיוס ${c.IN[0]}–${c.IN[1]} ס״מ (פינה קעורה, למשל פתח במרכז ההנמכה). R הוא רדיוס פני הסינר בתוכנית.`);
+      } else if (plan.type === "flex") {
+        bill.add("bd100f", "פרופיל ריכוך גמיש BD 100 F (בסט דקור)", "מ׳", arc / 1000 * 1.05, `${n} פינות ברדיוס ${o.cornerR} ס״מ`);
+        bill.add("st-f", "חיזוק עץ ST-F לפרופיל הגמיש (בהזמנה לפי תוכנית)", "מ׳", arc / 1000 * 1.05);
+        bill.add("primer-soft", "פריימר (נירלט או ש״ע) לפני סרט השריון בפרופיל הגמיש", "מ׳", arc / 1000);
+        if (led) notes.push("BD 100 F עם תאורה נסתרת: פלח מתכת לחיבור החיזוק הפנימי (לפי פרט היצרן).");
+      } else if (n) {
+        warnings.push(`בסט דקור: הגדרתם ${n} פינות חדות (רדיוס 0) בסינר עם BD 100. ליצרן יש פינות מוכנות מ-R30 ס״מ; פינה חדה מחייבת חיתוך והלחמה באתר – לבדוק מול בסט דקור. אפשר לקבוע "רדיוס פינות" בהגדרות התקרה.`);
+      }
+      const total = straight + arc;
+      bill.add("softtape", "סרט שריון למפגש פרופיל הריכוך עם הלוח (+ שפכטל)", "מ׳", 2 * total / 1000 * 1.05, "שני צדי הפרופיל");
+      if (led) bill.add("led-cove", "פס לד לתאורה נסתרת + ספק (לפי המתכנן / החשמלאי)", "מ׳", total / 1000 * 1.05);
+      notes.push(led
+        ? "סינר עם תאורה נסתרת (BD 100): הפרופיל מותקן בקצה הסינר כשהקשת פונה למעלה ויוצרת תעלה; פס הלד בתוך התעלה ומאיר את התקרה. להכין נקודת חשמל לספק עם גישה."
+        : "סינר מרוכך (BD 100): הפרופיל מחליף את הפינה החדה בתחתית הסינר – קשת ברדיוס 4 ס״מ במקום 90°. מותקן אחרי המסילה והשלד, לפני סגירת הלוחות.");
+      if (o.thickness !== 12.5) warnings.push(`בסט דקור: השקע בכנף הפרופיל (1.25 ס״מ) מיועד ללוח 12.5 מ״מ – עם לוח ${o.thickness} מ״מ לבדוק התאמה מול היצרן.`);
+      softInstallNotes(R, notes, plan.type === "flex");
+      out.edge = { kind: o.softEdge, len: total, straight, arc, plan: plan.type, R: plan.type === "ready" ? plan.c.R : o.cornerR || 0, nOut, nIn };
+    }
+    if (o.softWall && o.softWall !== "none") {
+      const len = o.softWallLen > 0 ? o.softWallLen * 1000 : perim, flt = o.softWall === "bd200float";
+      bill.add("bd200", "פרופיל ריכוך BD 200 (בסט דקור) – מפגש קיר-תקרה", "מ׳", len / 1000, "אורך מוט לפי הספק");
+      bill.add("softtape", "סרט שריון למפגש פרופיל הריכוך עם הלוח (+ שפכטל)", "מ׳", 2 * len / 1000 * 1.05, "שני צדי הפרופיל");
+      if (flt) bill.add("led-float", "פס לד לתקרה צפה + ספק (לפי המתכנן / החשמלאי)", "מ׳", len / 1000 * 1.05);
+      notes.push(flt
+        ? "תקרה צפה (BD 200): התקרה נעצרת לפני הקיר, והפרופיל מעגל את קצה הלוח כלפי מעלה ויוצר מרווח לתאורה נסתרת שמאירה את הקיר. השלד של התקרה מחובר לתקרה הבנויה ולא לקיר."
+        : "מפגש קיר-תקרה מעוגל (BD 200): הפרופיל ממלא את הפינה הפנימית בין הקיר לתקרה בקשת R4 ס״מ; הלוחות של הקיר והתקרה נכנסים לשקעים בשתי הכנפיים.");
+      notes.push("BD 200 בפינות החדר: ליצרן אין פינה מוכנה ל-BD 200 בחומר שקיבלנו – חיבור בפינות בחיתוך והלחמה ב-R21; לברר מול בסט דקור לפני ההזמנה.");
+      softInstallNotes(R, notes, false);
+      out.wall = { kind: o.softWall, len };
+    }
+    return out;
+  }
+  // מחיצה: פינות חיצוניות BD 100, פינות פנימיות BD 200, מפגש קיר-תקרה BD 200
+  function softWall(R, o, L, Hh, prof, bill, notes, warnings) {
+    const out = {}, nOut = Math.max(0, Math.round(o.softOut || 0)), nIn = Math.max(0, Math.round(o.softIn || 0));
+    if (nOut) {
+      bill.add("bd100-wall", "פרופיל ריכוך BD 100 קשיח (בסט דקור) – פינת מחיצה", "מ׳", nOut * Hh / 1000, "פינות חיצוניות במחיצה, לכל הגובה");
+      const w = R.soft.wood[o.profile === "C50" ? "C50" : o.profile === "C70" ? "C70" : ""];
+      const st = w ? (o.layers >= 2 ? w.double : w.single) : "";
+      if (st) bill.add("st-" + st, `חיזוק עץ ${st} לפינת המחיצה (בסט דקור)`, "מ׳", nOut * Hh / 1000 * 1.05);
+      else warnings.push(`בסט דקור: פרטי היצרן מראים פינה מעוגלת BD 100 במחיצה עם ניצב 50 או 70 בלבד. עם ${prof.name} – לבקש פרט מבסט דקור לפני הביצוע.`);
+      bill.add("softtape", "סרט שריון למפגש פרופיל הריכוך עם הלוח (+ שפכטל)", "מ׳", 2 * nOut * Hh / 1000 * 1.05, "שני צדי הפרופיל");
+      notes.push(`פינה מעוגלת במחיצה (BD 100${st ? ", חיזוק " + st : ""}): הפרופיל מחליף את פינת המגן בפינה החיצונית – קשת R4 ס״מ לכל הגובה. הלוחות נעצרים בשקעים של הפרופיל.`);
+      out.out = nOut;
+    }
+    if (nIn) {
+      bill.add("bd200", "פרופיל ריכוך BD 200 (בסט דקור)", "מ׳", nIn * Hh / 1000, "פינות פנימיות (קיר-קיר), לכל הגובה");
+      bill.add("softtape", "סרט שריון למפגש פרופיל הריכוך עם הלוח (+ שפכטל)", "מ׳", 2 * nIn * Hh / 1000 * 1.05, "שני צדי הפרופיל");
+      notes.push("פינה פנימית מעוגלת (BD 200, מפגש קיר-קיר): הפרופיל ממלא את הפינה הקעורה בקשת R4 ס״מ לכל הגובה.");
+      out.in = nIn;
+    }
+    if (o.softTop && o.softTop !== "none") {
+      const flt = o.softTop === "bd200float";
+      bill.add("bd200-top", "פרופיל ריכוך BD 200 (בסט דקור) – מפגש קיר-תקרה", "מ׳", L / 1000, "לאורך המחיצה");
+      bill.add("softtape", "סרט שריון למפגש פרופיל הריכוך עם הלוח (+ שפכטל)", "מ׳", 2 * L / 1000 * 1.05, "שני צדי הפרופיל");
+      if (flt) bill.add("led-float", "פס לד לתקרה צפה + ספק (לפי המתכנן / החשמלאי)", "מ׳", L / 1000 * 1.05);
+      notes.push(flt ? "תקרה צפה מעל המחיצה (BD 200): מרווח לתאורה נסתרת שמאירה את הקיר." : "מפגש קיר-תקרה מעוגל (BD 200) לאורך המחיצה.");
+      out.top = o.softTop;
+    }
+    if ((nOut || nIn || out.top) && o.thickness !== 12.5) warnings.push(`בסט דקור: השקע בכנף הפרופיל (1.25 ס״מ) מיועד ללוח 12.5 מ״מ – עם לוח ${o.thickness} מ״מ לבדוק התאמה מול היצרן.`);
+    if (nOut || nIn || out.top) softInstallNotes(R, notes, false);
+    return out;
   }
 
   /* =========================================================
@@ -591,7 +689,7 @@
     bill.add("stud-" + o.profile + "-" + (stock || "x"), `${prof.name} – ${(stock || Math.max(...prof.lengths)) / 1000} מ׳`, "יח׳", studPack.count);
     if (o.cornerStuds && !o.lining) {   // פינת L / ח בין שני קטעי מחיצה
       bill.add("stud-" + o.profile + "-" + (stock || "x"), `${prof.name} – ${(stock || Math.max(...prof.lengths)) / 1000} מ׳`, "יח׳", o.cornerStuds);
-      bill.add("corner", "פינת מגן קשיחה (לפינות חוץ ופתחים)", "מ׳", Hh / 1000 * o.cornerStuds);
+      bill.add("corner", "פינת מגן קשיחה (לפינות חוץ ופתחים)", "מ׳", Hh / 1000 * Math.max(0, o.cornerStuds - (o.softOut || 0)));
       notes.push("פינת המחיצה (L): בפינה 3 ניצבים – ניצב הקצה של כל קטע ועוד ניצב נוסף, כך שלכל לוח בפנים ובחוץ יש פרופיל להברגה. מחברים את הניצבים בברגי פח-פח כל ≤60 ס״מ. בפינה החיצונית פינת מגן לכל הגובה.");
     }
     bill.add("track-" + trackW, (R.profiles[trackW]?.name || "מסילה") + " – 3 מ׳", "יח׳", trackPack.count);
@@ -674,10 +772,11 @@
     if (o.tiles) notes.push(`חיפוי אריחים: משקל ≤30 ק״ג/מ״ר, ועד ${P.tileMaxKgPerM[o.layers >= 2 ? 2 : 1]} ק״ג למטר אורך מחיצה (3.9.3).`);
     if (L > P.expansionJoint) warnings.push("מחיצה ארוכה מ-12 מ׳ – נדרש מישק התפשטות (3.8.1).");
     if (o.lining) notes.push(`חיפוי: פרופילים כל ≤${stdS} מ״מ, זוויתנים לקיר כל ≤100 ס״מ, עיגון כל ≤${strict ? 300 : 600} מ״מ.`);
+    const softRes = softWall(R, o, L, Hh, prof, bill, notes, warnings);
     if (o.lining) bill.add("bracket", "זוויתן / מתלה ישיר לקיר", "יח׳", studs.length * (ceil(Hh / R.lining.bracketSpacing) + 1));
 
     return {
-      ruleNotes: ruleNotes(o.ruleset, [o.lining ? "lining" : "partition", "board", "general"]),
+      ruleNotes: ruleNotes(o.ruleset, [o.lining ? "lining" : "partition", "board", "general"]), soft: softRes,
       kind: o.lining ? "lining" : "wall", L, H: Hh, S, stdS, studs, openings, boxes, boards, jointSets, offset: off,
       opts: o, area, studLen, stock, warnings, notes, bill: bill.list(),
       stats: { area, studs: studs.length, boards: pack.boards, waste: pack.used ? Math.max(0, 1 - pack.area / pack.used) : 0 }
