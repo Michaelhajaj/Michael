@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סטודיו מודעות - Michael Hajaj</title>
+<style>
+@font-face{font-family:Heebo;src:url(data:font/ttf;base64,{{FONT}});font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#e0b858;--gold2:#fbe39a;--gold3:#a77c26;--navy:#0a1d4a;--navy2:#06112f;--cream:#fff6dd}
+body{font-family:Heebo,sans-serif;background:#0b1633;color:#eef2ff;min-height:100vh}
+button,input,select,textarea{font-family:inherit;font-size:15px}
+
+/* ---------- studio UI ---------- */
+header{padding:18px 24px;background:linear-gradient(90deg,#0a1d4a,#142c6b);border-bottom:3px solid var(--gold);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:24px;font-weight:900;color:var(--gold2)}
+header p{color:#b9c6ee;font-size:14px}
+.layout{display:flex;gap:22px;padding:22px;align-items:flex-start;flex-wrap:wrap}
+.controls{flex:1 1 430px;max-width:560px;display:flex;flex-direction:column;gap:14px}
+.preview{flex:1 1 420px;min-width:300px;position:sticky;top:12px}
+details{background:#13224b;border:1px solid #2a3e7a;border-radius:14px;overflow:hidden}
+summary{cursor:pointer;padding:13px 16px;font-weight:800;font-size:17px;color:var(--gold2);list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"▾";color:#8fa3e0}
+details[open] summary::after{content:"▴"}
+.body{padding:4px 16px 16px;display:flex;flex-direction:column;gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#b9c6ee}
+input[type=text],input[type=password],select,textarea{background:#0b1633;color:#fff;border:1px solid #34498c;border-radius:8px;padding:9px 10px;width:100%}
+textarea{resize:vertical;min-height:70px;line-height:1.4}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer;color:#06112f;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 3px 0 var(--gold3)}
+.btn.alt{background:linear-gradient(180deg,#ff8a3a,#e0301a);color:#fff;box-shadow:0 3px 0 #8f1405}
+.btn.ghost{background:#22377a;color:#fff;box-shadow:none}
+.btn:disabled{opacity:.5;cursor:wait}
+.note{font-size:12.5px;color:#9fb0e6;line-height:1.5}
+.status{font-size:14px;min-height:20px;color:#ffe27a}
+.status.err{color:#ff9a8a}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.gallery .g{position:relative;border:2px solid #34498c;border-radius:10px;overflow:hidden;cursor:pointer;aspect-ratio:3/2;background:#000}
+.gallery .g.sel{border-color:var(--gold)}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery .dl{position:absolute;left:4px;bottom:4px;background:#000a;color:#fff;border-radius:6px;padding:2px 7px;font-size:12px;text-decoration:none}
+input[type=range]{width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stage{width:100%;position:relative;border-radius:10px;overflow:hidden;box-shadow:0 12px 40px #000a;border:2px solid #2a3e7a}
+.hint{margin-top:10px}
+
+/* ---------- the ad (1200 x 1700) ---------- */
+#ad{--shade:7,20,56;--b0:#2455c9;--b1:#0f2f76;--b2:#081a48;--b3:#050f2c;--ac1:#ff9a2e;--ac2:#e0301a;--seal1:#1e46a0;--seal2:#07163d;--ic1:#1c46a0;--ic2:#081a45;
+ position:absolute;left:0;top:0;width:1200px;height:1700px;transform-origin:0 0;overflow:hidden;font-family:Heebo,sans-serif;color:#fff;
+ background:radial-gradient(ellipse 85% 42% at 50% 26%,var(--b0) 0%,transparent 72%),linear-gradient(180deg,var(--b1),var(--b2) 62%,var(--b3))}
+#ad.t-black{--shade:12,12,13;--b0:#4a4030;--b1:#202022;--b2:#121213;--b3:#070707;--seal1:#3a3a3d;--seal2:#101011;--ic1:#3b3b3f;--ic2:#111}
+#ad.t-wine{--shade:46,8,20;--b0:#b0294a;--b1:#5e1024;--b2:#3b0815;--b3:#200309;--ac1:#ffc042;--ac2:#e07a10;--seal1:#8a1c38;--seal2:#33060f;--ic1:#8a1c38;--ic2:#33060f}
+#ad *{box-sizing:border-box}
+#ad .goldtext{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+#ad svg.sw{position:absolute;left:0;top:0;width:1200px;height:1700px;pointer-events:none}
+#ad .rays{position:absolute;left:50%;top:230px;width:1300px;height:1300px;margin:-650px 0 0 -650px;pointer-events:none;opacity:.5;
+ background:repeating-conic-gradient(from 0deg,rgba(251,227,154,.55) 0 5deg,transparent 5deg 15deg);
+ -webkit-mask-image:radial-gradient(circle,#000 8%,transparent 46%);mask-image:radial-gradient(circle,#000 8%,transparent 46%)}
+#ad .shade{position:absolute;left:50%;top:210px;width:900px;height:420px;margin:-210px 0 0 -450px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(var(--shade),.96) 35%,rgba(var(--shade),.7) 60%,transparent 100%);pointer-events:none}
+#ad .logo{position:absolute;left:50%;top:26px;transform:translateX(-50%);width:470px;filter:brightness(1.18) contrast(1.08) drop-shadow(0 0 20px rgba(251,227,154,.5)) drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+#ad .logo img{display:block;width:100%}
+#ad .h1{position:absolute;top:412px;left:0;right:0;text-align:center;font-size:94px;font-weight:900;line-height:1;white-space:nowrap;text-shadow:0 6px 24px rgba(0,0,0,.55)}
+#ad .h1 .goldtext{text-shadow:none;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))}
+#ad .ribbon{position:absolute;top:526px;left:90px;right:90px;height:70px;text-align:center;line-height:70px;font-size:38px;font-weight:800;color:#0a1d4a;overflow:hidden;white-space:nowrap;
+ background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,var(--gold3));clip-path:polygon(0 0,100% 0,calc(100% - 26px) 50%,100% 100%,0 100%,26px 50%)}
+#ad .ribbon::after{content:"";position:absolute;top:0;bottom:0;left:30%;width:90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg)}
+#ad .sp{position:absolute;pointer-events:none;fill:#fff3c4;filter:drop-shadow(0 0 8px #ffd978)}
+#ad .dust{position:absolute;left:0;top:0;width:1200px;height:1700px;pointer-events:none}
+#ad .glow{position:absolute;left:-60px;top:560px;width:820px;height:520px;pointer-events:none;
+ background:radial-gradient(ellipse 50% 50% at 46% 48%,#fffbe6 0%,#ffe9a8 28%,#ffc65a 52%,rgba(255,170,60,0) 100%)}
+#ad .wk{position:absolute;left:0;top:636px;width:660px;height:406px;mix-blend-mode:multiply;overflow:hidden;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 82%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 68%,transparent);
+ -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 82%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 68%,transparent);mask-composite:intersect}
+#ad .wk img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+#ad.framed .glow{display:none}
+#ad.framed .wk{mix-blend-mode:normal;left:70px;top:636px;width:520px;height:320px;border-radius:24px;border:4px solid var(--gold);-webkit-mask-image:none;mask-image:none;box-shadow:0 14px 34px rgba(0,0,0,.6)}
+#ad .tagline{position:absolute;left:640px;width:520px;top:906px;text-align:center;font-size:34px;font-weight:800;color:#ffe27a;text-shadow:0 3px 10px rgba(0,0,0,.6)}
+#ad .burst{position:absolute;top:636px;left:650px;width:270px;height:270px;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-8deg);filter:drop-shadow(0 0 22px rgba(255,120,30,.8))}
+#ad .burst svg{position:absolute;left:0;top:0;width:100%;height:100%}
+#ad .burst>div{position:relative;font-weight:900;line-height:1}
+#ad .burst .a,#ad .burst .d{color:#fff;text-shadow:0 2px 6px rgba(120,20,0,.8)}
+#ad .burst .a{font-size:25px;line-height:1.05}#ad .burst .d{font-size:24px;font-weight:800}
+#ad .burst .b{color:#fff35c;font-size:76px;margin:4px 0;text-shadow:0 3px 0 #b3200a,0 0 18px rgba(255,235,90,.7)}
+#ad .seal{position:absolute;top:660px;left:930px;width:190px;height:190px;border-radius:50%;text-align:center;display:flex;flex-direction:column;justify-content:center;
+ background:radial-gradient(circle at 35% 30%,var(--seal1),var(--seal2));border:6px solid var(--gold);box-shadow:0 0 0 6px rgba(224,184,88,.35),0 10px 24px rgba(0,0,0,.6)}
+#ad .seal .a{font-size:26px;font-weight:700}#ad .seal .b{font-size:46px;font-weight:900;line-height:1.05;color:var(--gold2)}
+#ad .grid{position:absolute;top:966px;left:60px;right:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#ad .c{border-right:8px solid #ff7a2a;background:linear-gradient(180deg,#fff,var(--cream));border-radius:18px;height:76px;display:flex;align-items:center;gap:12px;padding:0 14px;color:var(--navy2);
+ font-size:25px;font-weight:800;line-height:1.1;box-shadow:0 5px 0 var(--gold3),0 10px 18px rgba(0,0,0,.4)}
+#ad .c svg{flex:none;width:50px;height:50px;padding:9px;border-radius:50%;background:linear-gradient(145deg,var(--ic1),var(--ic2));stroke:#ffe27a;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#ad .c small{display:block;font-size:19px;font-weight:600;color:#7a5a12;margin-top:3px}
+#ad .c.w{grid-column:1/-1;height:54px;justify-content:center;background:linear-gradient(180deg,var(--gold2),var(--gold));font-size:32px}
+#ad .cta{position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));color:var(--navy2);text-align:center;clip-path:polygon(0 38px,50% 0,100% 38px,100% 100%,0 100%)}
+#ad .cta .t{margin-top:0}
+#ad .pill{display:inline-block;background:linear-gradient(180deg,var(--ac1),var(--ac2));color:#fff;border-radius:50px;padding:6px 36px 6px 30px;font-size:38px;font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.35),0 12px 22px rgba(0,0,0,.4);margin-top:56px}
+#ad .pill svg{vertical-align:-12px;margin:0 0 0 10px}
+#ad .num{direction:ltr;font-size:122px;margin-top:6px;font-weight:900;line-height:1.02;white-space:nowrap;letter-spacing:1px}
+#ad .p{font-size:32px;font-weight:700}
+
+@media print{
+ @page{size:1200px 1700px;margin:0}
+ body{background:#fff}
+ header,.controls,.actions,.hint{display:none!important}
+ .layout{padding:0;display:block}.preview{position:static;width:1200px}
+ .stage{width:1200px!important;height:1700px!important;border:0;box-shadow:none;border-radius:0}
+ #ad{transform:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>סטודיו מודעות · MICHAEL HAJAJ</h1>
+ <p>צור תמונה לעסק, ערוך טקסטים והורד מודעה מוכנה להדפסה</p>
+</header>
+
+<div class="layout">
+<div class="controls">
+
+ <details open>
+  <summary>1. תמונה לעסק (יצירה עם AI)</summary>
+  <div class="body">
+   <label>רעיון מוכן
+    <select id="preset"></select>
+   </label>
+   <label>תיאור התמונה (מומלץ באנגלית)
+    <textarea id="prompt" rows="6"></textarea>
+   </label>
+   <div class="row">
+    <label>מפתח API של OpenAI
+     <input type="password" id="apikey" placeholder="sk-..." autocomplete="off">
+    </label>
+    <label>גודל
+     <select id="size"><option value="1536x1024">רחב (1536×1024)</option><option value="1024x1024">ריבוע</option><option value="1024x1536">לאורך</option></select>
+    </label>
+   </div>
+   <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="useref"> השתמש בתמונה הנוכחית כהפניה (לשמירה על אותו עובד)</label>
+   <button class="btn alt" id="gen">✨ צור תמונה</button>
+   <div class="status" id="status"></div>
+   <div class="gallery" id="gallery"></div>
+   <p class="note">המפתח נשמר רק בדפדפן שלך ונשלח ישירות ל-OpenAI, לא לשום שרת אחר. אין לך מפתח? צור תמונה בכל כלי AI והעלה אותה כאן.</p>
+   <div class="row">
+    <label class="btn ghost" style="text-align:center;cursor:pointer">📁 העלאת תמונה<input type="file" id="upload" accept="image/*" hidden></label>
+    <button class="btn ghost" id="resetPhoto">תמונת ברירת מחדל</button>
+   </div>
+   <label>זום <input type="range" dir="ltr" id="zoom" min="100" max="220" value="100"></label>
+   <div class="row">
+    <label>הזזה אופקית <input type="range" dir="ltr" id="px" min="-50" max="50" value="0"></label>
+    <label>הזזה אנכית <input type="range" dir="ltr" id="py" min="-50" max="50" value="0"></label>
+   </div>
+   <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="blend" checked> מיזוג בזרקור (לתמונות עם רקע בהיר)</label>
+  </div>
+ </details>
+
+ <details open>
+  <summary>2. טקסטים</summary>
+  <div class="body">
+   <div class="row">
+    <label>כותרת - תחילה<input type="text" id="h1a"></label>
+    <label>מילה בזהב<input type="text" id="h1b"></label>
+    <label>סוף<input type="text" id="h1c"></label>
+   </div>
+   <label>סרט זהב<input type="text" id="ribbon"></label>
+   <label>משפט מתחת לתמונה<input type="text" id="tagline"></label>
+   <div class="row">
+    <label>כוכב - שורה עליונה<textarea id="ba" rows="2" style="min-height:44px"></textarea></label>
+    <label>גדול<input type="text" id="bb"></label>
+    <label>שורה תחתונה<input type="text" id="bd"></label>
+   </div>
+   <div class="row">
+    <label>חותם - כותרת<input type="text" id="sa"></label>
+    <label>חותם - מספרים (שורה לכל מספר)<textarea id="sb" rows="2" style="min-height:44px"></textarea></label>
+   </div>
+   <div class="row">
+    <label>כפתור<input type="text" id="pill"></label>
+    <label>טלפון<input type="text" id="phone" dir="ltr"></label>
+   </div>
+   <label>שורת תשלום<input type="text" id="pay"></label>
+  </div>
+ </details>
+
+ <details>
+  <summary>3. שירותים</summary>
+  <div class="body">
+   <label>שורה לכל שירות. אפשר להוסיף שורת משנה אחרי הסימן |
+    <textarea id="services" rows="12"></textarea>
+   </label>
+   <p class="note">מומלץ עד 13 שירותים. אם המספר אינו מתחלק ב-3, השורה האחרונה תהיה רחבה וזהובה.</p>
+  </div>
+ </details>
+
+ <details>
+  <summary>4. עיצוב</summary>
+  <div class="body">
+   <label>ערכת צבעים
+    <select id="theme"><option value="">כחול מלכותי + זהב</option><option value="t-black">שחור + זהב</option><option value="t-wine">בורדו + זהב</option></select>
+   </label>
+  </div>
+ </details>
+</div>
+
+<div class="preview">
+ <div class="actions">
+  <button class="btn" id="dlpng">⬇ הורד PNG</button>
+  <button class="btn ghost" id="dlpdf">🖨 הדפס / שמור PDF</button>
+  <button class="btn ghost" id="reset">איפוס הכל</button>
+ </div>
+ <div class="stage" id="stage"><div id="ad"></div></div>
+ <p class="note hint">התצוגה מוקטנת. ההורדה היא ברזולוציה מלאה (2400×3400).</p>
+</div>
+</div>
+
+<script>{{H2I}}</script>
+<script>
+const ASSETS={logo:"data:image/png;base64,{{LOGO}}",worker:"data:image/jpeg;base64,{{WORKER}}"};
+const DEF={
+ h1a:"צריכים איש",h1b:"גבס",h1c:"מקצועי?",
+ ribbon:"ביצוע כל סוגי עבודות הגבס, בעבודה נקייה ומדויקת",
+ tagline:"עבודה מדויקת. גימור מושלם.",
+ ba:"ייעוץ והצעת\nמחיר",bb:"חינם!",bd:"בבית הלקוח",
+ sa:"על פי תקן",sb:"1924\n5103",
+ pill:"התקשרו עכשיו!",phone:"058-576-6956",pay:"תשלומים נוחים, גם באשראי",
+ services:["תקרות גבס","תקרות אקוסטיות","תקרות פיין ליין","תקרות פריקות ומגשים","סינרי גבס","מחיצות גבס","מחיצות לחדרים רטובים","מחיצות מעכבות בעירה | על פי דרישה","חליקת דירות בגבס","חיפוי אקוסטי ותרמי","חיפוי מזגן מיני מרכזי","פתחי שירות","פתרונות גבס דקורטיביים"].join("\n"),
+ theme:""
+};
+const PRESETS=[
+ ["עובד מבריג גבס בתקרה (מברגה אדומה עם שרשרת)","Photorealistic photo of a professional drywall installer, seen from behind at a slight three-quarter angle, wearing a navy blue baseball cap with a small gold \"MH\" monogram and a plain navy t-shirt with no logo. He holds a red Milwaukee collated drywall screw gun with the plastic screw-strip magazine attached (auto-feed chain of screws) and drives a drywall screw into a white plasterboard ceiling. Gloves on. Bright clean modern apartment under renovation, white ceiling and walls, soft natural light from the side. Sharp focus, realistic skin and fabric, wide composition with empty space on the right, high resolution."],
+ ["עובד מורח טיח על תקרה","Photorealistic photo of a professional plasterer wearing a navy cap with a small gold \"MH\" monogram and a plain navy t-shirt, seen from behind, smoothing white plaster on a ceiling with a steel trowel, gloves on, bright modern apartment under renovation, soft daylight, sharp focus, white clean background, wide composition."],
+ ["תקרת גבס מוגמרת עם תאורה נסתרת","Photorealistic interior photo of a luxury living room with an elegant white drywall ceiling, recessed cove LED lighting with warm glow, clean modern design, wide angle, bright, high end real-estate photography, no people, no text."],
+ ["מחיצת גבס וחיפוי דקורטיבי","Photorealistic interior photo of a modern living room with a decorative drywall partition wall and a stylish gypsum accent wall with built-in shelves and hidden lighting, neutral warm colors, bright, high end interior photography, no people, no text."],
+ ["תקרה אקוסטית במשרד","Photorealistic photo of a modern office interior with a clean suspended acoustic ceiling grid, linear lights, bright and tidy, wide angle, professional real-estate photography, no people, no text."]
+];
+const ICONS=[
+ '<path d="M16 5l12 6-12 6-12-6z"/><path d="M4 16l12 6 12-6M4 21l12 6 12-6"/>',
+ '<path d="M4 16h3M9 11v10M14 6v20M19 10v12M24 13v6M29 16h-1"/>',
+ '<rect x="5" y="5" width="22" height="22"/><path d="M5 12h22M5 20h22M12 5v22M20 5v22"/>',
+ '<path d="M3 12l13-6 13 6-13 6z"/><path d="M3 18l13 6 13-6"/>',
+ '<path d="M4 10h24v6H20v10h-8V16H4z"/>',
+ '<rect x="5" y="5" width="9" height="22"/><rect x="18" y="5" width="9" height="22"/>',
+ '<path d="M16 4C16 4 8 14 8 20a8 8 0 0016 0c0-6-8-16-8-16z"/>',
+ '<path d="M16 3c1 6 8 8 8 16a8 8 0 01-16 0c0-4 3-6 4-9 1 2 2 3 4 3-1-3 0-7 0-10z"/>',
+ '<path d="M4 15L16 5l12 10M7 13v14h18V13"/><path d="M13 27v-8h6v8"/>',
+ '<path d="M6 8h20M6 14h20M6 20h20M6 26h20"/>',
+ '<rect x="3" y="8" width="26" height="11" rx="2"/><path d="M8 24v3M16 24v4M24 24v3M8 14h16"/>',
+ '<rect x="6" y="6" width="20" height="20"/><path d="M16 6v20M6 16h20"/>'
+];
+const CHECK='<path d="M7 17l6 6 12-14"/>';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const SPARK='<path d="M20 0 24 16 40 20 24 24 20 40 16 24 0 20 16 16z"/>';
+const state={photo:ASSETS.worker};
+const ids=Object.keys(DEF);
+
+/* ---------- build ad ---------- */
+function adHTML(v){
+ const items=v.services.split("\n").map(s=>s.trim()).filter(Boolean);
+ const wide=items.length%3===1;
+ const cards=items.map((t,i)=>{
+  const [a,b]=t.split("|").map(x=>x.trim());
+  if(wide&&i===items.length-1)return `<div class="c w">✦&nbsp; ${esc(a)} &nbsp;✦</div>`;
+  const ic=i<ICONS.length?ICONS[i]:CHECK;
+  return `<div class="c"><svg viewBox="0 0 32 32">${ic}</svg>${b?`<div>${esc(a)}<small>${esc(b)}</small></div>`:esc(a)}</div>`;
+ }).join("");
+ const nl=s=>esc(s).replace(/\n/g,"<br>");
+ const sparks=[[120,490,36],[1040,470,46],[60,300,28],[1110,150,32],[230,40,26],[960,60,22]].map(([l,t,w])=>`<svg class="sp" style="left:${l}px;top:${t}px;width:${w}px" viewBox="0 0 40 40">${SPARK}</svg>`).join("");
+ return `
+<svg class="sw" viewBox="0 0 1200 1700"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe39a"/><stop offset=".5" stop-color="#e0b858"/><stop offset="1" stop-color="#a77c26"/></linearGradient></defs>
+<path d="M0 40 C 260 140 420 330 1200 250 L1200 270 C 450 360 260 170 0 70Z" fill="url(#g)" opacity=".9"/>
+<path d="M1200 90 C 1000 150 900 330 0 360 L0 345 C 880 310 990 130 1200 70Z" fill="url(#g)" opacity=".6"/>
+<g fill="#fbe39a" opacity=".8"><circle cx="150" cy="300" r="3"/><circle cx="1060" cy="190" r="4"/><circle cx="980" cy="400" r="2.5"/><circle cx="220" cy="430" r="2.5"/><circle cx="1120" cy="330" r="3"/></g></svg>
+<div class="rays"></div><div class="shade"></div>
+<div class="logo"><img src="${ASSETS.logo}" alt=""></div>
+<div class="h1">${esc(v.h1a)} <span class="goldtext">${esc(v.h1b)}</span> ${esc(v.h1c)}</div>
+<div class="ribbon">${esc(v.ribbon)}</div>
+${sparks}
+<svg class="dust" viewBox="0 0 1200 1700"><g fill="#fff" opacity=".55"><circle cx="520" cy="880" r="3"/><circle cx="640" cy="870" r="2.5"/><circle cx="700" cy="640" r="2"/><circle cx="560" cy="650" r="2.5"/><circle cx="760" cy="860" r="3"/><circle cx="440" cy="860" r="2"/><circle cx="880" cy="615" r="2.5"/><circle cx="340" cy="600" r="2"/></g></svg>
+<div class="glow"></div>
+<div class="wk"><img id="wkimg" src="${state.photo}" alt=""></div>
+<div class="tagline">${esc(v.tagline)}</div>
+<div class="burst"><svg viewBox="0 0 200 200"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac1)"/><stop offset="1" stop-color="var(--ac2)"/></linearGradient></defs>
+<polygon fill="url(#bg)" stroke="#fff6dd" stroke-width="3" points="100,3 117,22 141,12 148,37 174,37 171,63 195,73 183,96 200,115 179,129 187,154 162,160 158,186 133,181 120,200 100,184 80,200 67,181 42,186 38,160 13,154 21,129 0,115 17,96 5,73 29,63 26,37 52,37 59,12 83,22"/></svg>
+<div><div class="a">${nl(v.ba)}</div><div class="b">${esc(v.bb)}</div><div class="d">${esc(v.bd)}</div></div></div>
+${v.sa||v.sb?`<div class="seal"><div class="a">${esc(v.sa)}</div><div class="b">${nl(v.sb)}</div></div>`:""}
+<div class="grid">${cards}</div>
+<div class="cta"><div class="t"><span class="pill"><svg width="56" height="56" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M10 6c-3 2-4 6-1 12s8 11 14 14c4 2 7 0 8-3l-5-4-3 2c-3-1-8-6-9-9l2-3-4-5z" fill="#fff" stroke="none"/><path d="M24 8c4 1 7 4 8 8M26 3c6 1 11 6 12 12"/></svg>${esc(v.pill)}</span></div>
+<div class="num">${esc(v.phone)}</div><div class="p">${esc(v.pay)}</div></div>`;
+}
+function vals(){const v={};ids.forEach(k=>v[k]=$(k).value);return v}
+function fit(el,max,min,w){if(!el)return;el.style.fontSize=max+"px";let s=max;while(el.scrollWidth>w&&s>min){s-=2;el.style.fontSize=s+"px"}}
+function applyPhoto(){
+ const img=$("wkimg");if(!img)return;
+ const z=$("zoom").value/100,x=$("px").value,y=$("py").value;
+ img.style.transform=`translate(${x}%,${y}%) scale(${z})`;
+}
+function render(){
+ const ad=$("ad");
+ ad.className=($("theme").value||"")+($("blend").checked?"":" framed");
+ ad.innerHTML=adHTML(vals());
+ applyPhoto();
+ const w=ad.querySelector(".h1");
+ if(w){const probe=w;probe.style.left="auto";probe.style.right="auto";probe.style.width="max-content";let s=94;probe.style.fontSize=s+"px";
+  while(probe.scrollWidth>1130&&s>40){s-=2;probe.style.fontSize=s+"px"}probe.style.width="";probe.style.left="0";probe.style.right="0"}
+ const r=ad.querySelector(".ribbon");let s=38;r.style.fontSize=s+"px";while(r.scrollWidth>r.clientWidth&&s>18){s-=1;r.style.fontSize=s+"px"}
+ const n=ad.querySelector(".num");s=122;n.style.fontSize=s+"px";while(n.scrollWidth>1100&&s>50){s-=2;n.style.fontSize=s+"px"}
+ try{localStorage.setItem("adstudio",JSON.stringify(vals()))}catch(e){}
+}
+function scale(){const st=$("stage"),s=st.clientWidth/1200;$("ad").style.transform=`scale(${s})`;st.style.height=1700*s+"px"}
+
+/* ---------- init ---------- */
+PRESETS.forEach((p,i)=>{const o=document.createElement("option");o.value=i;o.textContent=p[0];$("preset").appendChild(o)});
+$("preset").onchange=()=>{$("prompt").value=PRESETS[$("preset").value][1]};
+$("prompt").value=PRESETS[0][1];
+let saved={};try{saved=JSON.parse(localStorage.getItem("adstudio")||"{}")}catch(e){}
+ids.forEach(k=>{const el=$(k);el.value=saved[k]!=null?saved[k]:DEF[k];el.addEventListener("input",render)});
+try{$("apikey").value=localStorage.getItem("adstudio_key")||""}catch(e){}
+$("apikey").addEventListener("input",()=>{try{localStorage.setItem("adstudio_key",$("apikey").value)}catch(e){}});
+["zoom","px","py"].forEach(k=>$(k).addEventListener("input",applyPhoto));
+$("blend").onchange=render;$("theme").onchange=render;
+$("reset").onclick=()=>{if(!confirm("לאפס את כל הטקסטים?"))return;ids.forEach(k=>$(k).value=DEF[k]);render()};
+function setPhoto(src){state.photo=src;$("zoom").value=100;$("px").value=0;$("py").value=0;render()}
+$("resetPhoto").onclick=()=>setPhoto(ASSETS.worker);
+$("upload").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>setPhoto(r.result);r.readAsDataURL(f)};
+
+/* ---------- AI image generation ---------- */
+function status(msg,err){const s=$("status");s.textContent=msg;s.className="status"+(err?" err":"")}
+function addToGallery(src){
+ const g=document.createElement("div");g.className="g";
+ g.innerHTML=`<img src="${src}" alt=""><a class="dl" download="business-image.png" href="${src}">הורד</a>`;
+ g.onclick=ev=>{if(ev.target.closest(".dl"))return;document.querySelectorAll(".gallery .g").forEach(x=>x.classList.remove("sel"));g.classList.add("sel");setPhoto(src)};
+ $("gallery").prepend(g);g.click();
+}
+async function dataToBlob(src){return await (await fetch(src)).blob()}
+$("gen").onclick=async()=>{
+ const key=$("apikey").value.trim(),prompt=$("prompt").value.trim();
+ if(!key){status("חסר מפתח API. אפשר גם ליצור תמונה בכלי אחר ולהעלות אותה.",true);return}
+ if(!prompt){status("חסר תיאור לתמונה.",true);return}
+ const btn=$("gen");btn.disabled=true;status("יוצר תמונה... זה לוקח כחצי דקה");
+ try{
+  let res;
+  if($("useref").checked){
+   const fd=new FormData();fd.append("model","gpt-image-1");fd.append("prompt",prompt);fd.append("size",$("size").value);
+   const blob=await dataToBlob(state.photo);fd.append("image",new File([blob],"ref."+(blob.type.includes("png")?"png":"jpg"),{type:blob.type}));
+   res=await fetch("https://api.openai.com/v1/images/edits",{method:"POST",headers:{Authorization:"Bearer "+key},body:fd});
+  }else{
+   res=await fetch("https://api.openai.com/v1/images/generations",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:"gpt-image-1",prompt,size:$("size").value,n:1})});
+  }
+  const j=await res.json();
+  if(!res.ok)throw new Error(j.error&&j.error.message||("שגיאה "+res.status));
+  const d=j.data&&j.data[0];if(!d)throw new Error("לא התקבלה תמונה");
+  const src=d.b64_json?"data:image/png;base64,"+d.b64_json:d.url;
+  addToGallery(src);status("התמונה נוצרה והוכנסה למודעה ✔");
+ }catch(e){status("שגיאה: "+e.message,true)}
+ btn.disabled=false;
+};
+
+/* ---------- export ---------- */
+$("dlpng").onclick=async()=>{
+ const btn=$("dlpng");btn.disabled=true;const ad=$("ad"),old=ad.style.transform;
+ try{
+  ad.style.transform="none";
+  await document.fonts.ready;
+  const url=await htmlToImage.toPng(ad,{pixelRatio:2,width:1200,height:1700,cacheBust:false,style:{transform:"none"}});
+  const a=document.createElement("a");a.href=url;a.download="michael-hajaj-ad.png";a.click();
+ }catch(e){alert("ההורדה נכשלה: "+e.message+"\nנסה את 'הדפס / שמור PDF'.")}
+ ad.style.transform=old;btn.disabled=false;
+};
+$("dlpdf").onclick=()=>window.print();
+
+render();scale();
+new ResizeObserver(scale).observe($("stage"));
+window.addEventListener("resize",scale);
+</script>
+</body>
+</html>
