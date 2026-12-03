@@ -7,64 +7,62 @@
 body{width:1080px;height:1920px;background:var(--bg);color:var(--ivory);font-family:Assistant,sans-serif;overflow:hidden;position:relative}
 .glow{position:absolute;inset:0;background:radial-gradient(900px 700px at 80% 12%,rgba(201,165,92,.16),transparent 70%),radial-gradient(800px 600px at 10% 95%,rgba(201,165,92,.08),transparent 70%)}
 .frame{position:absolute;inset:48px;border:1px solid rgba(201,165,92,.35)}
-.photo{position:absolute;top:0;left:0;right:0;height:760px;background-size:cover;background-position:center}
-.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,17,.8) 0%,rgba(18,18,17,.6) 38%,var(--bg) 98%)}
 .wrap{position:absolute;inset:0;padding:150px 110px 0;display:flex;flex-direction:column}
-.logo{display:block;margin:0 auto;width:210px}
-.meta{margin-top:34px;text-align:center;font-size:30px;letter-spacing:.12em;color:var(--brass2);font-weight:600}
+.logo{display:block;margin:0 auto;width:170px}
+.meta{margin-top:30px;text-align:center;font-size:32px;letter-spacing:.1em;color:var(--brass2);font-weight:600}
 .meta span{color:var(--stone);font-weight:300;margin:0 14px}
-.xweek{text-align:center;margin-top:10px;font-size:26px;color:#cfc9bc;font-weight:300;letter-spacing:.06em}
-.body{margin:auto 0;padding-top:20px}
-.q{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:210px;line-height:1;color:var(--brass);letter-spacing:.02em}
-.q em{font-style:normal;color:var(--ivory)}
-.big{display:none;font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:170px;line-height:1.05;color:var(--ivory);margin-top:30px;direction:ltr;text-align:right}
-h1{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:78px;line-height:1.25;color:var(--ivory);margin-top:34px}
-.rule{width:150px;height:3px;background:var(--brass);margin:44px 0 40px}
-.sub{font-size:44px;line-height:1.45;color:#d9d3c6;font-weight:300}
-.foot{margin-top:50px;height:230px;text-align:center}
-.foot .cta{font-size:34px;color:var(--stone);font-weight:300}
-.foot .cta b{display:block;font-size:62px;color:var(--brass2);font-family:"Frank Ruhl Libre",serif;letter-spacing:.08em;margin:6px 0;direction:ltr}
-.foot .tag{font-size:28px;color:var(--stone);letter-spacing:.2em;font-weight:300}
+.mod{text-align:center;margin-top:10px;font-size:27px;color:#cfc9bc;font-weight:300;letter-spacing:.05em}
+.body{margin:auto 0;padding-top:10px}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:96px;line-height:1.15;color:var(--ivory)}
+.intro{margin-top:30px;font-size:44px;line-height:1.4;color:var(--brass2);font-weight:300}
+.rule{width:150px;height:3px;background:var(--brass);margin:38px 0 40px}
+ul.pts{list-style:none;display:flex;flex-direction:column;gap:26px}
+ul.pts li{font-size:44px;line-height:1.35;padding-right:58px;position:relative;color:#ece7dc}
+ul.pts li::before{content:"";position:absolute;right:6px;top:19px;width:17px;height:17px;background:var(--brass);transform:rotate(45deg)}
+.key{margin-top:54px;border:2px solid var(--brass);padding:30px 40px;background:rgba(201,165,92,.08)}
+.key small{display:block;font-size:26px;letter-spacing:.18em;color:var(--brass);font-weight:700;margin-bottom:8px}
+.key p{font-family:"Frank Ruhl Libre",serif;font-size:48px;line-height:1.3;font-weight:500;color:var(--brass2)}
+.ph{margin-top:34px;height:360px;border:2px solid var(--brass);background-size:cover;background-position:center}
+.foot{margin-top:40px;height:150px;text-align:center}
+.foot .tag{font-size:28px;color:var(--stone);letter-spacing:.18em;font-weight:300}
 .dots{display:flex;justify-content:center;gap:7px;margin-top:22px;direction:ltr}
-.dots i{width:22px;height:4px;background:rgba(244,240,232,.2)}
+.dots i{width:24px;height:4px;background:rgba(244,240,232,.2)}
 .dots i.on{background:var(--brass)}
-.lt{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:96px;line-height:1.15;color:var(--brass)}
-.li{font-size:40px;line-height:1.4;color:#d9d3c6;font-weight:300;margin-top:30px}
-.ck{list-style:none;margin-top:36px;display:flex;flex-direction:column;gap:22px}
-.ck li{font-size:44px;padding-right:62px;position:relative;color:var(--ivory);line-height:1.3}
-.ck li::before{content:"✓";position:absolute;right:0;top:-2px;color:var(--brass);font-weight:700;font-size:46px}
-.ck li::after{display:none}
-.lc{font-family:"Frank Ruhl Libre",serif;font-size:42px;line-height:1.35;color:var(--brass2);margin-top:44px}
-.tg{margin-top:30px;font-size:34px;letter-spacing:.06em;color:var(--stone)}
+/* boards lesson */
 .bi{margin:26px 0 0;height:340px;border:2px solid var(--brass);background:url(boards.jpg) center 40%/cover}
 .bl{list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:20px}
 .bl li{font-size:36px;line-height:1.3;padding-right:58px;position:relative;color:#d9d3c6;font-weight:300}
 .bl li b{color:var(--ivory);font-weight:600}
-.bl li::before{content:"";position:absolute;right:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--c);transform:none}
+.bl li::before{content:"";position:absolute;right:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--c)}
 .nt{margin-top:24px;border:1px solid var(--brass);padding:20px 28px;font-size:32px;line-height:1.4;color:var(--brass2);background:rgba(201,165,92,.08)}
 .bc{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:52px;color:var(--ivory);margin-top:30px}
-.lt.sm{font-size:80px}
+.sm{font-size:80px}
 </style></head><body>
-<div class="glow"></div><div id="ph"></div><div class="frame"></div>
-<div class="wrap" id="wrap">
+<div class="glow"></div><div class="frame"></div>
+<div class="wrap">
  <img class="logo" src="../images/logo.png">
- <div class="meta" id="meta"></div>
- <div class="body" id="bd"><div class="q">הידעת<em>?</em></div><div class="big" id="big"></div><h1 id="f"></h1><div class="rule"></div><p class="sub" id="s"></p></div>
+ <div class="meta" id="meta"></div><div class="mod" id="mod"></div>
+ <div class="body" id="bd"></div>
  <div class="foot" id="foot"></div>
 </div>
 <script src="posts.js"></script>
 <script>
-const i=+new URLSearchParams(location.search).get("i"), p=POSTS[i];
+const i=+new URLSearchParams(location.search).get("i"), p=POSTS[i], N=POSTS.length;
 const days=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
 const d=new Date(START+"T12:00:00");d.setDate(d.getDate()+i);
 const n=String(i+1).padStart(2,"0");
-document.getElementById("meta").innerHTML="גבס מבפנים<span>|</span><bdi dir=\"ltr\">"+n+" / "+POSTS.length+"</bdi><span>|</span>יום "+days[d.getDay()];
-if(p.boards){document.getElementById("bd").innerHTML='<div class="lt sm">'+p.title+'</div><div class="li" style="margin-top:14px">'+p.intro+'</div><div class="bi"></div><ul class="bl">'+p.items.map(x=>'<li style="--c:'+x[0]+'"><b>'+x[1]+'</b> – '+x[2]+'</li>').join('')+'</ul><div class="nt">'+p.note+'</div><div class="bc">'+p.close+'</div>'}else if(p.list){const L=p.list;document.getElementById("bd").innerHTML='<div class="lt">'+L.title+'</div><div class="li">'+L.intro+'</div><ul class="ck">'+L.items.map(x=>"<li>"+x+"</li>").join("")+'</ul><div class="lc">'+L.close+'</div><div class="tg">'+L.tag+'</div>'}else{document.getElementById("f").textContent=p.f;document.getElementById("s").textContent=p.s;}
-
-if(p.big&&!p.list){const e=document.getElementById("big");e.textContent=p.big;e.style.display="block"}
-if(p.img){document.getElementById("ph").innerHTML='<div class="photo" style="background-image:url(../images/works/'+p.img+')"></div>'}
-let dots="<div class='dots'>"+Array.from({length:POSTS.length},(_,j)=>"<i class='"+(j<=i?"on":"")+"'></i>").join("")+"</div>";
-document.getElementById("foot").innerHTML=(p.cta?
- "<div class='cta'>ייעוץ והצעת מחיר בחינם<b>"+PHONE+"</b></div>":"<div class='tag'>MICHAEL HAJAJ · עבודות גבס</div>")+dots;
+const m=MODULES.find(x=>i+1>=x[0]&&i+1<=x[1]);
+document.getElementById("meta").innerHTML=COURSE+"<span>|</span>שיעור <bdi dir='ltr'>"+n+" / "+N+"</bdi>";
+document.getElementById("mod").textContent="יום "+days[d.getDay()]+" · "+m[2];
+let h;
+if(p.boards){
+ h='<h1 class="sm">'+p.t+'</h1><div class="intro" style="margin-top:14px;font-size:40px">'+p.i+'</div><div class="bi"></div><ul class="bl">'+p.items.map(x=>'<li style="--c:'+x[0]+'"><b>'+x[1]+'</b> – '+x[2]+'</li>').join('')+'</ul><div class="nt">'+p.note+'</div><div class="bc">'+p.r+'</div>';
+}else{
+ h='<h1>'+p.t+'</h1><div class="intro">'+p.i+'</div><div class="rule"></div>'+
+   (p.img?'<div class="ph" style="background-image:url(../images/works/'+p.img+');margin:0 0 36px"></div>':'')+
+   '<ul class="pts">'+p.p.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="key"><small>לזכור</small><p>'+p.r+'</p></div>';
+}
+document.getElementById("bd").innerHTML=h;
+document.getElementById("foot").innerHTML="<div class='tag'>"+COURSE+" · מיכאל חגאג</div><div class='dots'>"+Array.from({length:N},(_,j)=>"<i class='"+(j<=i?"on":"")+"'></i>").join("")+"</div>";
 document.fonts.ready.then(()=>document.body.dataset.ready=1);
 </script></body></html>
