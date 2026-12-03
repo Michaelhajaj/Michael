@@ -50,12 +50,12 @@ const i=+new URLSearchParams(location.search).get("i"), p=POSTS[i];
 const days=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
 const d=new Date(START+"T12:00:00");d.setDate(d.getDate()+i);
 const n=String(i+1).padStart(2,"0");
-if(!p.bonus)document.getElementById("meta").innerHTML="גבס מבפנים<span>|</span><bdi dir=\"ltr\">"+n+" / 30</bdi><span>|</span>יום "+days[d.getDay()];
+document.getElementById("meta").innerHTML="גבס מבפנים<span>|</span><bdi dir=\"ltr\">"+n+" / "+POSTS.length+"</bdi><span>|</span>יום "+days[d.getDay()];
 if(p.list){const L=p.list;document.getElementById("bd").innerHTML='<div class="lt">'+L.title+'</div><div class="li">'+L.intro+'</div><ul class="ck">'+L.items.map(x=>"<li>"+x+"</li>").join("")+'</ul><div class="lc">'+L.close+'</div><div class="tg">'+L.tag+'</div>'}else{document.getElementById("f").textContent=p.f;document.getElementById("s").textContent=p.s;}
-if(p.bonus)document.getElementById("meta").innerHTML="גבס מבפנים<span>|</span>בונוס";
+
 if(p.big&&!p.list){const e=document.getElementById("big");e.textContent=p.big;e.style.display="block"}
 if(p.img){document.getElementById("ph").innerHTML='<div class="photo" style="background-image:url(../images/works/'+p.img+')"></div>'}
-let dots="<div class='dots'>"+Array.from({length:30},(_,j)=>"<i class='"+(j<=i?"on":"")+"'></i>").join("")+"</div>";
+let dots="<div class='dots'>"+Array.from({length:POSTS.length},(_,j)=>"<i class='"+(j<=i?"on":"")+"'></i>").join("")+"</div>";
 document.getElementById("foot").innerHTML=(p.cta?
  "<div class='cta'>ייעוץ והצעת מחיר בחינם<b>"+PHONE+"</b></div>":"<div class='tag'>MICHAEL HAJAJ · עבודות גבס</div>")+dots;
 document.fonts.ready.then(()=>document.body.dataset.ready=1);

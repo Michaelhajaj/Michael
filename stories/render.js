@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 (async () => {
   const only = process.argv.slice(2).map(Number);
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  const list = only.length ? only : [...Array(30).keys()];
+  const list = only.length ? only : [...Array(31).keys()];
   for (const i of list) {
     await pg.goto(`file:///home/user/Michael/stories/story.html?i=${i}`);
     await pg.waitForSelector('body[data-ready]'); await pg.waitForTimeout(300);
