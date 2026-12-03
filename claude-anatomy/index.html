@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>האנטומיה של Claude</title>
+<style>
+:root{--bg:#faf7f2;--ink:#2b2622;--mut:#7a6f66;--card:#fff;--line:#e6ddd1;--acc:#c96442}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
+header{padding:40px 20px 16px;text-align:center}
+h1{margin:0 0 6px;font-size:2rem}
+header p{margin:0;color:var(--mut)}
+main{max-width:980px;margin:0 auto;padding:12px 16px 60px;display:grid;grid-template-columns:1fr 1.1fr;gap:20px}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+.stack{display:flex;flex-direction:column;gap:8px}
+.layer{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:right;font:inherit;color:inherit;display:flex;align-items:center;gap:10px;transition:.15s}
+.layer:hover{border-color:var(--acc)}
+.layer.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.layer .ic{font-size:1.4rem}
+.layer small{display:block;opacity:.75;font-size:.8rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;position:sticky;top:12px;align-self:start}
+.panel h2{margin:0 0 4px}
+.tag{color:var(--acc);font-weight:600;font-size:.9rem}
+.panel ul{padding-inline-start:20px}
+.analogy{background:#f6efe6;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:.95rem}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding-bottom:30px}
+</style>
+</head>
+<body>
+<header>
+<h1>🫀 האנטומיה של Claude</h1>
+<p>מה יש "בפנים" – מהמוח ועד הידיים. לחצו על שכבה כדי להבין אותה.</p>
+</header>
+<main>
+<div class="stack" id="stack"></div>
+<div class="panel" id="panel"></div>
+</main>
+<footer>הדף מסביר באופן כללי ומפושט; פרטים טכניים מדויקים משתנים בין גרסאות ומוצרים.</footer>
+<script>
+const L=[
+{ic:"🧠",n:"המודל",s:"המוח – משקולות הרשת",tag:"הליבה",
+ d:"מודל שפה גדול מבוסס ארכיטקטורת Transformer. הוא אומן על כמויות עצומות של טקסט וקוד, ואז כוונן (כולל למידה מבוססת משוב אנושי ועקרונות כתובים) כדי להיות מועיל, כן ובטוח.",
+ l:["המודל מנבא את הטוקן הבא שוב ושוב – ומזה נבנות תשובות שלמות","הידע שלו 'קפוא' ליום חיתוך הידע (knowledge cutoff)","אין לו גישה לעולם החיצוני בלי כלים"],
+ a:"כמו מוח של אדם שלמד המון – אבל בלי עיניים וידיים עד שמחברים לו אותם."},
+{ic:"🔤",n:"טוקנייזר",s:"איך טקסט הופך למספרים",tag:"קלט/פלט",
+ d:"הטקסט מפורק ליחידות קטנות (טוקנים – חלקי מילים) שכל אחת מומרת למספר. המודל רואה ומייצר רק רצפי טוקנים.",
+ l:["בעברית נדרשים בדרך כלל יותר טוקנים למילה מאשר באנגלית","עלות ומגבלות נמדדות בטוקנים"],
+ a:"כמו אלפבית של אבני לגו – כל משפט הוא בנייה מהן."},
+{ic:"🪟",n:"חלון הקשר",s:"הזיכרון לטווח קצר",tag:"זיכרון עבודה",
+ d:"כל מה שהמודל 'רואה' כרגע: הנחיית מערכת, ההיסטוריה של השיחה, קבצים וכלים. מה שלא בחלון – המודל לא יודע.",
+ l:["מוגבל בגודלו; שיחות ארוכות מסוכמות או נחתכות","הגדלת הקשר לא אומרת שהכול נזכר באותה איכות"],
+ a:"כמו שולחן עבודה: רק מה שמונח עליו זמין, והוא לא אינסופי."},
+{ic:"📜",n:"הנחיית מערכת והוראות",s:"האישיות והכללים",tag:"כיוון",
+ d:"טקסט שמגדיר תפקיד, סגנון ומגבלות. בנוסף יכולים להיות קבצי הוראות של פרויקט (כמו CLAUDE.md) והעדפות משתמש.",
+ l:["מי שבונה את המוצר קובע אותה","משפיעה מאוד על טון והתנהגות"],
+ a:"כמו תיאור תפקיד ונהלי עבודה שמקבל עובד חדש."},
+{ic:"🛠️",n:"כלים",s:"הידיים",tag:"פעולה",
+ d:"המודל מבקש להפעיל כלי (קריאת קובץ, הרצת פקודה, חיפוש באינטרנט) והמערכת מריצה ומחזירה תוצאה. כך הוא יוצא מעולם הטקסט אל פעולות אמיתיות.",
+ l:["MCP הוא תקן לחיבור כלים ושירותים חיצוניים","הרשאות קובעות מה מותר להריץ ללא אישור"],
+ a:"כמו שמוסיפים לאדם חכם מקלדת, דפדפן וטרמינל."},
+{ic:"🧩",n:"סקילים וסוכני־משנה",s:"מומחיות והאצלה",tag:"הרחבה",
+ d:"סקיל הוא חבילת הוראות לסוג משימה שנטענת לפי צורך. סוכן־משנה הוא מופע נפרד עם הקשר משלו שמקבל משימה ומחזיר סיכום.",
+ l:["חוסכים מקום בחלון ההקשר","מאפשרים עבודה במקביל"],
+ a:"כמו ספר מקצועי שמוציאים מהמדף, ועובד זוטר שמעבירים לו משימה."},
+{ic:"🗂️",n:"זיכרון ארוך טווח",s:"מה נשמר בין שיחות",tag:"המשכיות",
+ d:"המודל עצמו לא זוכר שיחות קודמות. מוצרים יכולים לשמור קבצי זיכרון או העדפות ולטעון אותם לחלון ההקשר בהמשך.",
+ l:["הזיכרון הוא של המוצר, לא של המשקולות","אפשר לראות ולערוך אותו"],
+ a:"כמו מחברת שמצמידים לעובד – הוא קורא אותה בתחילת כל יום."},
+{ic:"🛡️",n:"בטיחות והרשאות",s:"השלד המגן",tag:"גבולות",
+ d:"אימון לערכים ולסירוב לבקשות מזיקות, ועליו שכבת הרשאות של המוצר: אילו כלים רצים לבד ומה דורש אישור.",
+ l:["אישור משתמש לפעולות מסוכנות או בלתי הפיכות","תוכן חיצוני נחשב מידע ולא פקודה"],
+ a:"כמו חגורת בטיחות ובלמים – לא מונעים נסיעה, מונעים תאונה."}
+];
+const st=document.getElementById('stack'),pn=document.getElementById('panel');
+function show(i){
+ [...st.children].forEach((b,j)=>b.classList.toggle('on',i===j));
+ const x=L[i];
+ pn.innerHTML=`<div class="tag">${x.tag}</div><h2>${x.ic} ${x.n}</h2><p>${x.d}</p><ul>${x.l.map(t=>`<li>${t}</li>`).join('')}</ul><div class="analogy">💡 ${x.a}</div>`;
+}
+L.forEach((x,i)=>{const b=document.createElement('button');b.className='layer';b.innerHTML=`<span class="ic">${x.ic}</span><span><b>${x.n}</b><small>${x.s}</small></span>`;b.onclick=()=>show(i);st.appendChild(b)});
+show(0);
+</script>
+</body>
+</html>
