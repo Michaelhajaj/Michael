@@ -36,6 +36,14 @@ h1{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:78px;line-heig
 .ck li::after{display:none}
 .lc{font-family:"Frank Ruhl Libre",serif;font-size:42px;line-height:1.35;color:var(--brass2);margin-top:44px}
 .tg{margin-top:30px;font-size:34px;letter-spacing:.06em;color:var(--stone)}
+.bi{margin:26px 0 0;height:340px;border:2px solid var(--brass);background:url(boards.jpg) center 40%/cover}
+.bl{list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:20px}
+.bl li{font-size:36px;line-height:1.3;padding-right:58px;position:relative;color:#d9d3c6;font-weight:300}
+.bl li b{color:var(--ivory);font-weight:600}
+.bl li::before{content:"";position:absolute;right:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--c);transform:none}
+.nt{margin-top:24px;border:1px solid var(--brass);padding:20px 28px;font-size:32px;line-height:1.4;color:var(--brass2);background:rgba(201,165,92,.08)}
+.bc{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:52px;color:var(--ivory);margin-top:30px}
+.lt.sm{font-size:80px}
 </style></head><body>
 <div class="glow"></div><div id="ph"></div><div class="frame"></div>
 <div class="wrap" id="wrap">
@@ -51,7 +59,7 @@ const days=["ראשון","שני","שלישי","רביעי","חמישי","שיש
 const d=new Date(START+"T12:00:00");d.setDate(d.getDate()+i);
 const n=String(i+1).padStart(2,"0");
 document.getElementById("meta").innerHTML="גבס מבפנים<span>|</span><bdi dir=\"ltr\">"+n+" / "+POSTS.length+"</bdi><span>|</span>יום "+days[d.getDay()];
-if(p.list){const L=p.list;document.getElementById("bd").innerHTML='<div class="lt">'+L.title+'</div><div class="li">'+L.intro+'</div><ul class="ck">'+L.items.map(x=>"<li>"+x+"</li>").join("")+'</ul><div class="lc">'+L.close+'</div><div class="tg">'+L.tag+'</div>'}else{document.getElementById("f").textContent=p.f;document.getElementById("s").textContent=p.s;}
+if(p.boards){document.getElementById("bd").innerHTML='<div class="lt sm">'+p.title+'</div><div class="li" style="margin-top:14px">'+p.intro+'</div><div class="bi"></div><ul class="bl">'+p.items.map(x=>'<li style="--c:'+x[0]+'"><b>'+x[1]+'</b> – '+x[2]+'</li>').join('')+'</ul><div class="nt">'+p.note+'</div><div class="bc">'+p.close+'</div>'}else if(p.list){const L=p.list;document.getElementById("bd").innerHTML='<div class="lt">'+L.title+'</div><div class="li">'+L.intro+'</div><ul class="ck">'+L.items.map(x=>"<li>"+x+"</li>").join("")+'</ul><div class="lc">'+L.close+'</div><div class="tg">'+L.tag+'</div>'}else{document.getElementById("f").textContent=p.f;document.getElementById("s").textContent=p.s;}
 
 if(p.big&&!p.list){const e=document.getElementById("big");e.textContent=p.big;e.style.display="block"}
 if(p.img){document.getElementById("ph").innerHTML='<div class="photo" style="background-image:url(../images/works/'+p.img+')"></div>'}
