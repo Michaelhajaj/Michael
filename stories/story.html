@@ -8,7 +8,7 @@ body{width:1080px;height:1920px;background:var(--bg);color:var(--ivory);font-fam
 .glow{position:absolute;inset:0;background:radial-gradient(900px 700px at 80% 12%,rgba(201,165,92,.16),transparent 70%),radial-gradient(800px 600px at 10% 95%,rgba(201,165,92,.08),transparent 70%)}
 .frame{position:absolute;inset:48px;border:1px solid rgba(201,165,92,.35)}
 .wrap{position:absolute;inset:0;padding:150px 110px 0;display:flex;flex-direction:column}
-.logo{display:block;margin:0 auto;width:170px}
+.logo{display:block;margin:0 auto;width:200px}
 .meta{margin-top:30px;text-align:center;font-size:32px;letter-spacing:.1em;color:var(--brass2);font-weight:600}
 .meta span{color:var(--stone);font-weight:300;margin:0 14px}
 .mod{text-align:center;margin-top:10px;font-size:27px;color:#cfc9bc;font-weight:300;letter-spacing:.05em}
@@ -36,12 +36,19 @@ ul.pts li::before{content:"";position:absolute;right:6px;top:19px;width:17px;hei
 .bl li::before{content:"";position:absolute;right:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--c)}
 .nt{margin-top:24px;border:1px solid var(--brass);padding:20px 28px;font-size:32px;line-height:1.4;color:var(--brass2);background:rgba(201,165,92,.08)}
 .bc{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:52px;color:var(--ivory);margin-top:30px}
-.sm{font-size:80px}
+h1.sm{font-size:80px;font-weight:700;margin-top:0;color:var(--brass)}.intro{font-size:40px;color:#d9d3c6;font-weight:300;margin-top:14px}
+.q{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:200px;line-height:1;color:var(--brass)}
+.q em{font-style:normal;color:var(--ivory)}
+.big{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:160px;line-height:1.05;color:var(--ivory);margin-top:26px;direction:ltr;text-align:right}
+.ph{margin-top:34px;height:330px}
+h1{font-weight:500;font-size:76px;line-height:1.25;margin-top:34px}
+.sub{font-size:44px;line-height:1.45;color:#d9d3c6;font-weight:300}
+.rule{margin:42px 0 38px}
 </style></head><body>
 <div class="glow"></div><div class="frame"></div>
 <div class="wrap">
  <img class="logo" src="../images/logo.png">
- <div class="meta" id="meta"></div><div class="mod" id="mod"></div>
+ <div class="meta" id="meta"></div>
  <div class="body" id="bd"></div>
  <div class="foot" id="foot"></div>
 </div>
@@ -51,18 +58,17 @@ const i=+new URLSearchParams(location.search).get("i"), p=POSTS[i], N=POSTS.leng
 const days=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
 const d=new Date(START+"T12:00:00");d.setDate(d.getDate()+i);
 const n=String(i+1).padStart(2,"0");
-const m=MODULES.find(x=>i+1>=x[0]&&i+1<=x[1]);
-document.getElementById("meta").innerHTML=COURSE+"<span>|</span>שיעור <bdi dir='ltr'>"+n+" / "+N+"</bdi>";
-document.getElementById("mod").textContent="יום "+days[d.getDay()]+" · "+m[2];
+document.getElementById("meta").innerHTML=SERIES+"<span>|</span><bdi dir='ltr'>"+n+" / "+N+"</bdi><span>|</span>יום "+days[d.getDay()];
 let h;
 if(p.boards){
- h='<h1 class="sm">'+p.t+'</h1><div class="intro" style="margin-top:14px;font-size:40px">'+p.i+'</div><div class="bi"></div><ul class="bl">'+p.items.map(x=>'<li style="--c:'+x[0]+'"><b>'+x[1]+'</b> – '+x[2]+'</li>').join('')+'</ul><div class="nt">'+p.note+'</div><div class="bc">'+p.r+'</div>';
+ h='<h1 class="sm">'+p.f+'</h1><div class="intro">'+p.s+'</div><div class="bi"></div><ul class="bl">'+p.items.map(x=>'<li style="--c:'+x[0]+'"><b>'+x[1]+'</b> – '+x[2]+'</li>').join('')+'</ul><div class="nt">'+p.note+'</div><div class="bc">'+p.close+'</div>';
 }else{
- h='<h1>'+p.t+'</h1><div class="intro">'+p.i+'</div><div class="rule"></div>'+
-   (p.img?'<div class="ph" style="background-image:url(../images/works/'+p.img+');margin:0 0 36px"></div>':'')+
-   '<ul class="pts">'+p.p.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="key"><small>לזכור</small><p>'+p.r+'</p></div>';
+ h='<div class="q">הידעת<em>?</em></div>'+(p.big?'<div class="big">'+p.big+'</div>':'')+
+   (p.img?'<div class="ph" style="background-image:url(../images/works/'+p.img+')"></div>':'')+
+   '<h1>'+p.f+'</h1><div class="rule"></div><p class="sub">'+p.s+'</p>';
 }
 document.getElementById("bd").innerHTML=h;
-document.getElementById("foot").innerHTML="<div class='tag'>"+COURSE+" · מיכאל חגאג</div><div class='dots'>"+Array.from({length:N},(_,j)=>"<i class='"+(j<=i?"on":"")+"'></i>").join("")+"</div>";
+document.getElementById("foot").innerHTML="<div class='tag'>"+SERIES+" · מיכאל חגאג</div><div class='dots'>"+Array.from({length:N},(_,j)=>"<i class='"+(j<=i?"on":"")+"'></i>").join("")+"</div>";
 document.fonts.ready.then(()=>document.body.dataset.ready=1);
-</script></body></html>
+</script>
+</body></html>
