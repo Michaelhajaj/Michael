@@ -38,6 +38,7 @@ h2 { font-size: clamp(36px, 5.2vw, 72px); letter-spacing: -.01em; }
 h3 { font-size: 24px; font-weight: 400; }
 em { font-style: normal; color: var(--brass); }
 p { margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 ::selection { background: var(--brass); color: var(--ivory); }
 
 .kicker {
@@ -329,6 +330,23 @@ body:not(.is-loading) .hero .kicker, body:not(.is-loading) .hero .link-arrow { o
 }
 .timeline h3 { font-size: 22px; margin-bottom: 8px; }
 .timeline p { color: var(--stone); font-size: 16px; }
+
+/* ---------- FAQ & areas ---------- */
+.faq { padding: 0 0 clamp(110px, 14vw, 180px); }
+.faq__grid { padding: 0 var(--pad); display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: start; }
+.faq__list { border-top: 1px solid var(--hair); }
+.faq__item { border-bottom: 1px solid var(--hair); }
+.faq__item summary { list-style: none; cursor: pointer; padding: 26px 0; font: 400 clamp(20px, 2vw, 24px) var(--serif); display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: "+"; font: 300 28px var(--latin); color: var(--brass); transition: transform .4s var(--ease); flex-shrink: 0; }
+.faq__item[open] summary::after { transform: rotate(45deg); }
+.faq__item p { color: var(--stone); padding: 0 0 26px; max-width: 680px; }
+.areas { background: var(--ivory-2); padding: 36px 34px; }
+.areas h3 { font-size: 26px; margin-bottom: 10px; }
+.areas p { color: var(--stone); font-size: 16px; margin-bottom: 18px; }
+.areas ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.areas li { border: 1px solid var(--hair); padding: 6px 14px; font-size: 15px; background: var(--ivory); }
+@media (max-width: 900px) { .faq__grid { grid-template-columns: 1fr; } }
 
 /* ---------- Contact ---------- */
 .contact { display: grid; grid-template-columns: 1fr 1.1fr; min-height: 100vh; background: var(--forest); color: var(--ivory); }
