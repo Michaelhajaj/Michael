@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#121211;--ivory:#f4f0e8;--brass:#c9a55c;--brass2:#e2c88f;--stone:#a9a397}
+body{width:1080px;height:1920px;background:var(--bg);color:var(--ivory);font-family:Assistant,sans-serif;overflow:hidden;position:relative}
+.glow{position:absolute;inset:0;background:radial-gradient(900px 700px at 80% 12%,rgba(201,165,92,.16),transparent 70%),radial-gradient(800px 600px at 10% 95%,rgba(201,165,92,.08),transparent 70%)}
+.frame{position:absolute;inset:48px;border:1px solid rgba(201,165,92,.35)}
+.photo{position:absolute;top:0;left:0;right:0;height:900px;background-size:cover;background-position:center}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,17,.8) 0%,rgba(18,18,17,.6) 38%,var(--bg) 98%)}
+.wrap{position:absolute;inset:0;padding:150px 110px 0;display:flex;flex-direction:column}
+.logo{display:block;margin:0 auto;width:210px}
+.meta{margin-top:34px;text-align:center;font-size:30px;letter-spacing:.12em;color:var(--brass2);font-weight:600}
+.meta span{color:var(--stone);font-weight:300;margin:0 14px}
+.week{text-align:center;margin-top:10px;font-size:26px;color:#cfc9bc;font-weight:300;letter-spacing:.06em}
+.body{margin-top:auto;margin-bottom:auto;padding-top:20px}
+.photo-on .body{margin-top:300px;margin-bottom:0}
+h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:104px;line-height:1.12;color:var(--ivory)}
+.rule{width:150px;height:3px;background:var(--brass);margin:40px 0 46px}
+ul{list-style:none;display:flex;flex-direction:column;gap:30px}
+li{font-size:46px;line-height:1.35;font-weight:400;padding-right:58px;position:relative;color:#ece7dc}
+li::before{content:"";position:absolute;right:6px;top:21px;width:18px;height:18px;background:var(--brass);transform:rotate(45deg)}
+.key{margin-top:60px;border:2px solid var(--brass);padding:34px 40px;background:rgba(201,165,92,.08)}
+.key small{display:block;font-size:26px;letter-spacing:.18em;color:var(--brass);font-weight:700;margin-bottom:10px}
+.key p{font-family:"Frank Ruhl Libre",serif;font-size:50px;line-height:1.3;font-weight:500;color:var(--brass2)}
+.foot{margin-top:50px;height:230px;text-align:center}
+.foot .cta{font-size:34px;color:var(--stone);font-weight:300}
+.foot .cta b{display:block;font-size:62px;color:var(--brass2);font-family:"Frank Ruhl Libre",serif;letter-spacing:.08em;margin:6px 0;direction:ltr}
+.foot .tag{font-size:28px;color:var(--stone);letter-spacing:.2em;font-weight:300}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:22px;direction:ltr}
+.dots i{width:22px;height:4px;background:rgba(244,240,232,.2)}
+.dots i.on{background:var(--brass)}
+</style></head><body>
+<div class="glow"></div><div id="ph"></div><div class="frame"></div>
+<div class="wrap" id="wrap">
+ <img class="logo" src="../images/logo.png">
+ <div class="meta" id="meta"></div><div class="week" id="week"></div>
+ <div class="body"><h1 id="t"></h1><div class="rule"></div><ul id="b"></ul>
+  <div class="key"><small>הקו התחתון</small><p id="k"></p></div></div>
+ <div class="foot" id="foot"></div>
+</div>
+<script src="posts.js"></script>
+<script>
+const i=+new URLSearchParams(location.search).get("i"), p=POSTS[i];
+const days=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+const d=new Date(START+"T12:00:00");d.setDate(d.getDate()+i);
+const n=String(i+1).padStart(2,"0");
+document.getElementById("meta").innerHTML="גבס מבפנים<span>|</span><bdi dir=\"ltr\">"+n+" / 30</bdi>";
+document.getElementById("week").textContent="יום "+days[d.getDay()]+" · "+WEEKS[Math.floor(i/7>4?4:i/7)];
+document.getElementById("t").textContent=p.t;
+document.getElementById("b").innerHTML=p.b.map(x=>"<li>"+x+"</li>").join("");
+document.getElementById("k").textContent=p.k;
+if(p.img){document.getElementById("ph").innerHTML='<div class="photo" style="background-image:url(../images/works/'+p.img+')"></div>';document.getElementById("wrap").classList.add("photo-on");document.body.classList.add("photo-on")}
+let dots="<div class='dots'>"+Array.from({length:30},(_,j)=>"<i class='"+(j<=i?"on":"")+"'></i>").join("")+"</div>";
+document.getElementById("foot").innerHTML=(p.cta?
+ "<div class='cta'>ייעוץ והצעת מחיר בחינם<b>"+PHONE+"</b></div>":"<div class='tag'>MICHAEL HAJAJ · עבודות גבס</div>")+dots;
+document.fonts.ready.then(()=>document.body.dataset.ready=1);
+</script></body></html>
