@@ -13,3 +13,15 @@
 - `core/` – מודל אחיד, SQLite, מפענח חיפוש בעברית, חיפוש + איחוד כפילויות
 - `scrapers/` – סקרייפר לכל אתר (`Scraper.fetch()` מחזיר `Listing`). כרגע: `demo`, `yad2` (לא נבדק!)
 - `web/index.html` – ממשק RTL
+
+## סקרייפרים עם Playwright (להרצה על המחשב שלך)
+    pip install playwright && playwright install chromium
+    python tools/record.py "https://www.yad2.co.il/realestate/forsale"
+חלון דפדפן נפתח – חפש דירות וגלול, ואז Enter בטרמינל. כל תשובות ה-JSON נשמרות ל-`captures/`
+(`_index.txt` מציג כתובת וגודל). שלח לי את `_index.txt` ואת הקובץ הגדול ביותר – אכוון את
+`api_pattern` והמיפוי בדיוק. הממפה (`scrapers/mapping.py`) כבר מנסה לזהות מחיר/חדרים/עיר וכו' אוטומטית.
+
+    HEADED=1 python crawl.py yad2     # עם חלון (כדי לפתור captcha ידנית)
+    python crawl.py yad2 madlan       # headless
+
+אם יש חסימת בוטים: `HEADED=1`, שימוש ב-`user_data_dir` לשמירת cookies, פרוקסי ישראלי, והשהיות ארוכות.

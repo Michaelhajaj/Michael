@@ -2,8 +2,9 @@ import sys
 from core.db import DB
 from scrapers.demo import DemoScraper
 from scrapers.yad2 import Yad2Scraper
+from scrapers.madlan import MadlanScraper
 
-SCRAPERS = {"demo": DemoScraper, "yad2": Yad2Scraper}   # add madlan, komo, ... here
+SCRAPERS = {"demo": DemoScraper, "yad2": Yad2Scraper, "madlan": MadlanScraper}   # add madlan, komo, ... here
 
 
 def crawl(db: DB, names):
