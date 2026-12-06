@@ -25,3 +25,9 @@
     python crawl.py yad2 madlan       # headless
 
 אם יש חסימת בוטים: `HEADED=1`, שימוש ב-`user_data_dir` לשמירת cookies, פרוקסי ישראלי, והשהיות ארוכות.
+
+## קומו (סקרייפר HTML)
+    python tools/snapshot.py "https://www.komo.co.il/code/nadlan/apartments-for-sale.asp"
+סנן באתר (למשל אשדוד), גלול, Enter → נשמרים `snapshot.html` + `snapshot.png` + ה-URL המסונן.
+    python crawl.py komo
+הסקרייפר מזהה כרטיסי מודעות אוטומטית (אלמנט עם מחיר + קישור) ומפענח חדרים/קומה/מ"ר/עיר מהטקסט.
