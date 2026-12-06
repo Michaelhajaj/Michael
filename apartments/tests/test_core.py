@@ -30,3 +30,11 @@ def test_misc():
     assert s("עד 2,500,000 ₪")["count"] == 3
     assert s("לפחות 100 מ\"ר")["count"] == 3   # merged: dizengoff, jerusalem, beer sheva
     assert s("בירושלים עם מחסן")["count"] == 1
+
+
+def test_spoken_hebrew():
+    from core.query import parse
+    q = parse('דירה באשדוד החל מ3 חדרים כולל ממד ומרפסת מעל 80 מ"ר בפחות ממיליון 600', ["אשדוד"])
+    assert (q.city, q.rooms_min, q.rooms_max, q.size_min, q.price_max) == ("אשדוד", 3, None, 80, 1_600_000)
+    assert set(q.features) == {"ממ\"ד", "מרפסת"} and q.text == []
+    assert parse("עד מיליון וחצי", []).price_max == 1_500_000

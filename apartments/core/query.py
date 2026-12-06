@@ -46,11 +46,19 @@ def parse(text: str, known_cities: list[str]) -> Query:
         nonlocal t
         t = t[:m.start()] + " " + t[m.end():]
 
+    # spoken forms: "פחות ממיליון 600", "עד מיליון וחצי", "מתחת ל-2 מיליון ו-300"
+    LESS = r"(?:בפחות מ|פחות מ|מתחת ל|עד|מקסימום|לא יותר מ)-?\s*"
+    if m := re.search(LESS + r"(\d+(?:\.\d+)?)?\s*מיליון\s*(?:ו-?\s*)?(חצי|רבע|\d{2,3})?", t):
+        mil = float(m[1] or 1) * 1_000_000
+        extra = {"חצי": 500_000, "רבע": 250_000}.get(m[2]) if m[2] and not m[2].isdigit() else (
+            int(m[2]) * 1000 if m[2] else 0)
+        q.price_max = int(mil + extra); cut(m)
+
     # price range / max / min
-    if m := re.search(rf"(?:בין|מ-?)\s*{NUM}{UNIT}\s*(?:ל-?|עד|-)\s*{NUM}{UNIT}", t):
+    if q.price_max is None and (m := re.search(rf"(?:בין|מ-?)\s*{NUM}{UNIT}\s*(?:ל-?|עד|-)\s*{NUM}{UNIT}", t)):
         q.price_min = _money(m[1], m[2] or m[4]); q.price_max = _money(m[3], m[4])
         cut(m)
-    elif m := re.search(rf"(?:עד|מקסימום|לא יותר מ)\s*{NUM}{UNIT}", t):
+    elif q.price_max is None and (m := re.search(rf"(?:בפחות מ|פחות מ|מתחת ל|עד|מקסימום|לא יותר מ)-?\s*{NUM}{UNIT}", t)):
         q.price_max = _money(m[1], m[2]); cut(m)
     if q.price_max is None and (m := re.search(rf"(?:החל מ|מעל)\s*{NUM}\s*(מיליון|אלף)", t)):
         q.price_min = _money(m[1], m[2]); cut(m)
@@ -62,6 +70,8 @@ def parse(text: str, known_cities: list[str]) -> Query:
     # rooms: "4 חדרים", "3-4 חדרים", "3.5 חד'"
     if m := re.search(rf"{NUM}\s*(?:-|עד|ל)\s*{NUM}\s*(?:חדרים|חד'|חד)", t):
         q.rooms_min, q.rooms_max = _num(m[1]), _num(m[2]); cut(m)
+    elif m := re.search(rf"(?:החל מ|מ|לפחות|מעל)-?\s*{NUM}\s*(?:חדרים|חד'|חד)", t):
+        q.rooms_min = _num(m[1]); cut(m)
     elif m := re.search(rf"{NUM}\s*(?:חדרים|חד'|חד)\b", t):
         q.rooms_min = q.rooms_max = _num(m[1]); cut(m)
 
@@ -86,6 +96,6 @@ def parse(text: str, known_cities: list[str]) -> Query:
             if m := re.search(rf"(?<![\w\"])ו?{re.escape(k)}(?![\w\"])", t):
                 q.features.append(f); cut(m); break
 
-    stop = {"דירה", "דירת", "למכירה", "עם", "ו", "עד", "של", "את", "ב", "ל", "מחפש", "מחפשת", "רוצה"}
+    stop = {"דירה", "דירת", "למכירה", "עם", "ו", "עד", "של", "את", "ב", "ל", "מחפש", "מחפשת", "רוצה", "החל", "כולל", "בפחות", "פחות", "מתחת", "מעל", "לפחות"}
     q.text = [w for w in re.split(r"\s+", t) if w and w not in stop]
     return q
