@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חיפוש דירות למכירה</title>
+<style>
+body{font-family:system-ui,Arial;margin:0;background:#f4f6f8;color:#222}
+header{background:#1d4ed8;color:#fff;padding:28px 16px;text-align:center}
+form{display:flex;max-width:720px;margin:16px auto 0;gap:8px}
+input{flex:1;padding:14px;font-size:17px;border:0;border-radius:8px}
+button{padding:0 22px;font-size:17px;border:0;border-radius:8px;background:#f59e0b;cursor:pointer}
+main{max-width:820px;margin:16px auto;padding:0 12px}
+.chips span{display:inline-block;background:#dbeafe;border-radius:14px;padding:3px 10px;margin:2px;font-size:14px}
+.card{background:#fff;border-radius:10px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002}
+.price{font-size:20px;font-weight:700;color:#1d4ed8}
+.links a{margin-left:10px;font-size:14px}
+</style></head><body>
+<header><h1>מצא את הדירה שלך</h1>
+<form id="f"><input id="q" placeholder='למשל: 4 חדרים בתל אביב עד 4 מיליון עם מעלית וחניה' autofocus>
+<button>חפש</button></form></header>
+<main><div id="chips" class="chips"></div><div id="res"></div></main>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function go(){
+  const r=await (await fetch('/api/search?q='+encodeURIComponent($('q').value))).json(), q=r.query, c=[];
+  if(q.city)c.push('עיר: '+q.city);
+  if(q.rooms_min!=null)c.push('חדרים: '+q.rooms_min+(q.rooms_max!==q.rooms_min?'–'+q.rooms_max:''));
+  if(q.price_max)c.push('עד ₪'+q.price_max.toLocaleString());
+  if(q.price_min)c.push('מ-₪'+q.price_min.toLocaleString());
+  if(q.size_min)c.push('לפחות '+q.size_min+' מ"ר');
+  if(q.floor_min!=null)c.push('קומה '+q.floor_min+(q.floor_max===q.floor_min?'':'+'));
+  q.features.forEach(f=>c.push(f)); q.text.forEach(t=>c.push('"'+t+'"'));
+  $('chips').innerHTML='<b>הבנתי: </b>'+c.map(x=>`<span>${esc(x)}</span>`).join('')+` — ${r.count} תוצאות`;
+  $('res').innerHTML=r.results.map(d=>`<div class="card"><div class="price">₪${(d.price||0).toLocaleString()}</div>
+  <div>${esc(d.title)} · ${esc(d.street)}, ${esc(d.neighborhood)}, ${esc(d.city)}</div>
+  <div>${d.rooms??'?'} חדרים · קומה ${d.floor??'?'} · ${d.size_sqm??'?'} מ"ר</div>
+  <div>${esc(d.description)}</div><div>${d.features.map(f=>`<span class=chips><span>${esc(f)}</span></span>`).join('')}</div>
+  <div class="links">נמצא ב: ${d.links.map(l=>`<a href="${esc(l.url)}" target=_blank>${esc(l.source)}</a>`).join('')}</div></div>`).join('')||'<p>לא נמצאו דירות</p>';
+}
+$('f').onsubmit=e=>{e.preventDefault();go()};go();
+</script></body></html>
