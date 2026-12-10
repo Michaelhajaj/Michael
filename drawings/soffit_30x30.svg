@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="Arial, Helvetica, sans-serif">
+<defs>
+<pattern id="conc" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#e6e6e6"/><path d="M0 14L14 0" stroke="#888" stroke-width="1"/><circle cx="4" cy="4" r="1" fill="#777"/></pattern>
+<pattern id="gyp" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f4f1e6"/><circle cx="2" cy="2" r="0.8" fill="#aaa"/><circle cx="6" cy="6" r="0.8" fill="#aaa"/></pattern>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0 1L8 4L0 7z" fill="#000"/></marker>
+</defs>
+<rect width="1200" height="900" fill="#fff"/>
+<text x="600" y="40" text-anchor="middle" font-size="26" font-weight="bold" direction="rtl">חתך אנכי – סינר גבס 30×30 ס"מ</text>
+<text x="600" y="64" text-anchor="middle" font-size="15" fill="#444" direction="rtl">קנה מידה 1:2 (להמחשה) – מידות במ"מ</text>
+
+<!-- ceiling slab -->
+<rect x="90" y="90" width="720" height="40" fill="url(#conc)" stroke="#000" stroke-width="2"/>
+<!-- wall -->
+<rect x="90" y="130" width="50" height="700" fill="url(#conc)" stroke="#000" stroke-width="2"/>
+<text x="115" y="480" font-size="15" transform="rotate(-90 115 480)" text-anchor="middle" direction="rtl">קיר / בלוק</text>
+<text x="450" y="115" font-size="15" text-anchor="middle" direction="rtl">תקרת בטון</text>
+
+<!-- boards: bottom (y 695-720), front (x 715-740) -->
+<rect x="140" y="695" width="600" height="25" fill="url(#gyp)" stroke="#000" stroke-width="2"/>
+<rect x="715" y="130" width="25" height="565" fill="url(#gyp)" stroke="#000" stroke-width="2"/>
+
+<!-- rib frame (C50 transverse rib @600) dashed -->
+<rect x="143" y="133" width="572" height="562" fill="none" stroke="#1a5fb4" stroke-width="2" stroke-dasharray="14 6"/>
+<rect x="143" y="133" width="50" height="562" fill="none" stroke="#1a5fb4" stroke-width="1" stroke-dasharray="3 5" opacity=".0"/>
+
+<!-- U track on ceiling (front) : web on ceiling, flanges down -->
+<path d="M665 130 V210 M715 130 V210 M665 130 H715" fill="none" stroke="#1a5fb4" stroke-width="5" stroke-linejoin="miter"/>
+<!-- U track on wall (bottom) : web on wall, flanges right -->
+<path d="M140 645 H220 M140 695 H220 M140 645 V695" fill="none" stroke="#1a5fb4" stroke-width="5"/>
+<!-- U track on ceiling at wall side -->
+<path d="M143 130 V210 M193 130 V210 M143 130 H193" fill="none" stroke="#1a5fb4" stroke-width="5"/>
+<!-- U track on wall near ceiling not needed; vertical stud at front-bottom corner (C) -->
+<path d="M665 695 H715 M665 645 H715" fill="none" stroke="#1a5fb4" stroke-width="5" opacity="0"/>
+
+<!-- corner bead -->
+<path d="M728 720 H740 V708 M728 724 H744 V708" fill="none" stroke="#c01c28" stroke-width="3"/>
+<path d="M728 722 H742 V708" fill="none" stroke="#c01c28" stroke-width="3"/>
+
+<!-- screws -->
+<g stroke="#000" stroke-width="2">
+<path d="M690 693 V740 M690 740 l-3 -6 M690 740 l3 -6" stroke="none"/>
+<path d="M180 697 V716"/><path d="M330 697 V716"/><path d="M480 697 V716"/><path d="M630 697 V716"/>
+<path d="M717 190 H736"/><path d="M717 310 H736"/><path d="M717 430 H736"/><path d="M717 550 H736"/>
+</g>
+
+<!-- Dimensions -->
+<g stroke="#000" stroke-width="1.2" fill="none">
+<line x1="140" y1="760" x2="740" y2="760" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line x1="140" y1="725" x2="140" y2="768"/><line x1="740" y1="725" x2="740" y2="768"/>
+<line x1="790" y1="130" x2="790" y2="720" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line x1="745" y1="130" x2="798" y2="130"/><line x1="745" y1="720" x2="798" y2="720"/>
+</g>
+<text x="440" y="782" text-anchor="middle" font-size="18" font-weight="bold">300</text>
+<text x="808" y="430" font-size="18" font-weight="bold" transform="rotate(-90 808 430)" text-anchor="middle">300</text>
+<text x="727" y="750" font-size="13" text-anchor="middle">12.5</text>
+
+<!-- callout bubbles -->
+<g font-size="15" font-weight="bold" text-anchor="middle" fill="#000" stroke="#000" stroke-width="1.2">
+<g fill="#fff"><circle cx="455" cy="700" r="0"/></g>
+</g>
+<g font-size="15" font-weight="bold" text-anchor="middle">
+<!-- 1 bottom board -->
+<line x1="400" y1="707" x2="400" y2="650" stroke="#000"/><circle cx="400" cy="638" r="13" fill="#fff" stroke="#000"/><text x="400" y="644">1</text>
+<!-- 2 front board -->
+<line x1="727" y1="380" x2="640" y2="380" stroke="#000"/><circle cx="627" cy="380" r="13" fill="#fff" stroke="#000"/><text x="627" y="386">2</text>
+<!-- 3 U track ceiling front -->
+<line x1="690" y1="170" x2="600" y2="170" stroke="#000"/><circle cx="587" cy="170" r="13" fill="#fff" stroke="#000"/><text x="587" y="176">3</text>
+<!-- 4 U track wall -->
+<line x1="180" y1="645" x2="180" y2="590" stroke="#000"/><circle cx="180" cy="578" r="13" fill="#fff" stroke="#000"/><text x="180" y="584">4</text>
+<!-- 5 rib -->
+<line x1="400" y1="133" x2="400" y2="260" stroke="#000"/><circle cx="400" cy="272" r="13" fill="#fff" stroke="#000"/><text x="400" y="278">5</text>
+<!-- 6 corner bead -->
+<line x1="742" y1="722" x2="790" y2="800" stroke="#000"/><circle cx="795" cy="812" r="13" fill="#fff" stroke="#000"/><text x="795" y="818">6</text>
+<!-- 7 screws -->
+<line x1="255" y1="708" x2="255" y2="830" stroke="#000"/><circle cx="255" cy="842" r="13" fill="#fff" stroke="#000"/><text x="255" y="848">7</text>
+<!-- 8 ceiling track near wall -->
+<line x1="168" y1="190" x2="260" y2="190" stroke="#000"/><circle cx="273" cy="190" r="13" fill="#fff" stroke="#000"/><text x="273" y="196">8</text>
+<!-- 9 anchor -->
+<line x1="500" y1="132" x2="500" y2="180" stroke="#000" opacity="0"/>
+</g>
+
+<!-- Legend (right side) -->
+<g font-size="15" direction="rtl" text-anchor="start">
+<rect x="840" y="90" width="340" height="420" fill="#fafafa" stroke="#000"/>
+<text x="1170" y="118" font-size="18" font-weight="bold">מקרא</text>
+<text x="1170" y="150">1 – לוח גבס רגיל 12.5 מ"מ (תחתית)</text>
+<text x="1170" y="180">2 – לוח גבס רגיל 12.5 מ"מ (חזית)</text>
+<text x="1170" y="210">3 – פרופיל U 50×40, מחובר לתקרה</text>
+<text x="1170" y="240">4 – פרופיל U 50×40, מחובר לקיר</text>
+<text x="1170" y="270">5 – צלע C 50 (שלד רוחבי) כל 40–60 ס"מ</text>
+<text x="1170" y="300">6 – פינת הגנה מגולוונת / אלומיניום + שפכטל</text>
+<text x="1170" y="330">7 – ברגי גבס 3.5×25 מ"מ, מרווח עד 25 ס"מ</text>
+<text x="1170" y="360">8 – פרופיל U 50×40, בצד הקיר בתקרה</text>
+<text x="1170" y="400" font-weight="bold">עיגון:</text>
+<text x="1170" y="425">פרופילי U לבטון – דיבלים/ברגי פלדה כל 60 ס"מ</text>
+<text x="1170" y="450">(עד 50 ס"מ מקצה כל פרופיל)</text>
+<text x="1170" y="480">חיבור פרופילים – ברגי פח 3.5×9.5 (פח-פח)</text>
+</g>
+<g font-size="14" direction="rtl" text-anchor="start" fill="#333">
+<text x="1170" y="545" font-weight="bold">הערות:</text>
+<text x="1170" y="570">• לוחות לפי ת"י 1490, מערכות גבס לפי ת"י 1920.</text>
+<text x="1170" y="592">• התפרים בין לוחות לא יחפפו על אותה צלע.</text>
+<text x="1170" y="614">• ברטיבות (מרפסת/אמבט) – לוח ירוק עמיד לחות.</text>
+<text x="1170" y="636">• אורך סינר ארוך – פרד התפשטות כל ~10 מ'.</text>
+<text x="1170" y="658" fill="#a00">• סכמטי בלבד – לאמת מול מפרט היצרן/מהנדס.</text>
+</g>
+<!-- sample legend colors -->
+<g>
+<line x1="860" y1="700" x2="920" y2="700" stroke="#1a5fb4" stroke-width="5"/><text x="1170" y="705" font-size="14" direction="rtl">פרופילים חתוכים (U) – כחול</text>
+<line x1="860" y1="725" x2="920" y2="725" stroke="#1a5fb4" stroke-width="2" stroke-dasharray="14 6"/><text x="1170" y="730" font-size="14" direction="rtl">צלע רוחבית C (מאחורי החתך) – מקווקו</text>
+</g>
+</svg>
