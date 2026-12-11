@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>א.א הכהן | ניהול ואחזקת בנינים</title>
+<meta name="claude:search" content="אתר שיווק יוקרתי בעברית לחברת ניהול ואחזקת בנינים. עמוד נחיתה עם הירו כהה, שירותים, תהליך עבודה, הדגמת דוח חודשי שקוף, מחשבון התאמת חבילה, חבילות, שאלות ותשובות וטופס הצעה. עיצוב בגווני אפור-פחם, כסף ולבן.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Heebo:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0b0d; --gm:#14171a; --gm2:#1d2126; --gm3:#2a2f36; --line:rgba(255,255,255,.12);
+  --silver:#c9ced4; --mist:#eef0f2; --paper:#f6f5f2; --white:#fff;
+  --acc:#cdb98a; --acc2:#e9dcb8;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --f-head:'Alef','Heebo',sans-serif; --f-serif:'Frank Ruhl Libre','Alef',serif; --f-body:'Heebo',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--f-body);font-weight:300;color:#1b1e22;background:var(--paper);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+::selection{background:var(--acc);color:#111}
+
+/* progress */
+#prog{position:fixed;top:0;right:0;height:2px;width:0;background:linear-gradient(90deg,var(--acc),#fff);z-index:200}
+
+/* nav */
+header.nav{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .4s,backdrop-filter .4s,padding .4s,border-color .4s;padding:22px 0;border-bottom:1px solid transparent}
+header.nav.stuck{background:rgba(10,11,13,.72);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);padding:12px 0;border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;color:#fff}
+.brand svg{width:58px;height:36px}
+.brand b{font-family:var(--f-head);font-weight:700;font-size:25px;letter-spacing:.02em;line-height:1}
+.brand small{display:block;font-size:10.5px;letter-spacing:.32em;color:var(--silver);margin-top:5px;font-weight:300}
+.menu{display:flex;gap:34px;align-items:center}
+.menu a{color:#d7dbe0;font-size:15px;position:relative;padding:4px 0;transition:color .3s}
+.menu a::after{content:"";position:absolute;inset:auto 0 -2px 0;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.menu a:hover{color:#fff}.menu a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{--p:var(--acc);display:inline-flex;align-items:center;gap:12px;padding:15px 30px;border-radius:2px;font-weight:500;font-size:16px;letter-spacing:.02em;position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s,color .35s;isolation:isolate}
+.btn.solid{background:linear-gradient(135deg,var(--acc2),var(--acc) 55%,#a88f55);color:#15110a;box-shadow:0 10px 30px -10px rgba(205,185,138,.55)}
+.btn.solid::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(120%);transition:transform .9s var(--ease);z-index:-1}
+.btn.solid:hover::before{transform:translateX(-120%)}
+.btn.solid:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(205,185,138,.7)}
+.btn.ghost{border:1px solid rgba(255,255,255,.3);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#000;transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(-5px)}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger i{position:absolute;right:10px;left:10px;height:1.5px;background:#fff;transition:.4s var(--ease)}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:27px}
+.open .burger i:nth-child(1){top:22px;transform:rotate(45deg)}.open .burger i:nth-child(2){top:22px;transform:rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;background:radial-gradient(1200px 700px at 70% 20%,#262b31 0%,transparent 60%),linear-gradient(180deg,#0f1114,#0a0b0d);color:#fff;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:96px 96px;mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 70%);opacity:.35;z-index:-2}
+#spot{position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(205,185,138,.14),transparent 62%);pointer-events:none;transform:translate(-50%,-50%);left:70%;top:35%;z-index:-1;transition:opacity .5s}
+.hero .bigmark{position:absolute;left:2vw;top:50%;width:min(46vw,740px);transform:translateY(-50%);opacity:.9;z-index:-1}
+.hero .bigmark .line{stroke:rgba(255,255,255,.4);stroke-width:1.2;stroke-linejoin:miter;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.2s var(--ease) .3s forwards}
+.hero .bigmark .fill{opacity:0;animation:fadein 2s ease 2.2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:.22}}
+.hero .hin{padding:150px 0 130px;max-width:760px}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.32em;color:var(--acc);font-weight:400;margin-bottom:30px}
+.eyebrow::before{content:"";width:46px;height:1px;background:var(--acc)}
+h1{font-family:var(--f-head);font-weight:700;font-size:clamp(44px,7.4vw,104px);line-height:1.02;letter-spacing:-.01em}
+h1 .sil{background:linear-gradient(180deg,#fff 10%,#8d949c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{font-family:var(--f-serif);font-weight:300;font-style:normal;color:var(--acc2)}
+.lead{font-size:clamp(17px,1.5vw,21px);color:#b8bec5;max-width:560px;margin-top:32px;font-weight:300}
+.cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:46px}
+.hero .meta{position:absolute;bottom:0;right:0;left:0;border-top:1px solid var(--line);background:linear-gradient(0deg,rgba(10,11,13,.8),transparent)}
+.meta .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.meta .it{padding:26px 24px;border-inline-start:1px solid var(--line);display:flex;gap:16px;align-items:center;color:#cfd4da;font-size:15px}
+.meta .it:first-child{border-inline-start:0;padding-inline-start:0}
+.meta .it b{font-family:var(--f-head);color:var(--acc);font-size:15px;letter-spacing:.12em}
+.scrollhint{position:absolute;bottom:92px;left:4vw;width:1px;height:70px;background:linear-gradient(var(--acc),transparent);animation:sh 2.4s infinite}
+@keyframes sh{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* marquee */
+.marq{background:var(--ink);color:#8f969e;border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0}
+.marq .tr{display:inline-flex;gap:56px;animation:mq 38s linear infinite;padding-inline-end:56px}
+.marq span{font-family:var(--f-serif);font-size:24px;display:inline-flex;align-items:center;gap:56px;font-weight:300}
+.marq span::after{content:"";width:7px;height:7px;background:var(--acc);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(50%)}}
+
+/* sections */
+section{position:relative}
+.pad{padding:clamp(80px,11vw,150px) 0}
+.k{font-size:13px;letter-spacing:.3em;color:#8a7a52;font-weight:500;display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.k::before{content:"";width:34px;height:1px;background:currentColor}
+.dark .k,.k.lt{color:var(--acc)}
+h2{font-family:var(--f-head);font-weight:700;font-size:clamp(34px,4.6vw,66px);line-height:1.08;letter-spacing:-.005em;color:#0e1013}
+h2 em{font-family:var(--f-serif);font-style:normal;font-weight:300;color:#7a6a40}
+.dark h2{color:#fff}.dark h2 em{color:var(--acc2)}
+.sub{max-width:620px;font-size:clamp(16px,1.3vw,19px);color:#59606a;margin-top:22px}
+.dark .sub{color:#9aa1a9}
+
+/* services */
+.svc-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:70px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #d7d9dc;border-inline-start:1px solid #d7d9dc}
+.card{padding:44px 38px 48px;border-inline-end:1px solid #d7d9dc;border-bottom:1px solid #d7d9dc;position:relative;overflow:hidden;background:var(--paper);transition:background .6s var(--ease),color .6s;min-height:340px;display:flex;flex-direction:column}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(205,185,138,.22),transparent 60%);opacity:0;transition:opacity .5s}
+.card:hover::before{opacity:1}
+.card:hover{background:var(--gm);color:#fff}
+.card .no{font-family:var(--f-serif);font-size:15px;letter-spacing:.2em;color:#9a8a5e;margin-bottom:auto;transition:color .4s}
+.card .ic{width:46px;height:46px;margin:54px 0 26px;stroke:currentColor;fill:none;stroke-width:1.2;transition:transform .6s var(--ease),stroke .4s}
+.card:hover .ic{transform:translateY(-6px) scale(1.06);stroke:var(--acc)}
+.card h3{font-family:var(--f-head);font-weight:700;font-size:25px;line-height:1.2;margin-bottom:12px}
+.card p{font-size:16px;color:#5a616b;transition:color .4s}
+.card:hover p{color:#aab1b9}.card:hover .no{color:var(--acc)}
+
+/* dark section helper */
+.dark{background:var(--gm);color:#fff}
+.dark.ink{background:var(--ink)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:80px;position:relative}
+.steps::before{content:"";position:absolute;top:34px;right:0;left:0;height:1px;background:var(--line)}
+.steps .ln{position:absolute;top:34px;right:0;height:1px;width:0;background:linear-gradient(90deg,var(--acc),transparent);transition:width 2.4s var(--ease)}
+.steps.in .ln{width:100%}
+.step{padding:0 26px 0 0;position:relative}
+.step .dot{width:68px;height:68px;border-radius:50%;border:1px solid var(--line);background:var(--gm);display:grid;place-items:center;font-family:var(--f-serif);font-size:22px;color:var(--acc);margin-bottom:32px;position:relative;z-index:1;transition:.5s var(--ease)}
+.step:hover .dot{background:var(--acc);color:#14110a;transform:scale(1.08)}
+.step h3{font-family:var(--f-head);font-size:23px;margin-bottom:10px}
+.step p{color:#9aa1a9;font-size:16px}
+
+/* transparency demo */
+.tr-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,6vw,100px);align-items:center}
+.checks{margin-top:40px;display:grid;gap:18px}
+.checks li{list-style:none;display:flex;gap:16px;align-items:flex-start;color:#3b424b;font-size:17px}
+.checks li::before{content:"";flex:none;width:22px;height:22px;margin-top:4px;border:1px solid #9a8a5e;transform:rotate(45deg) scale(.7);background:linear-gradient(135deg,var(--acc2),var(--acc))}
+.report{background:#fff;border-radius:6px;box-shadow:0 60px 100px -40px rgba(10,11,13,.55),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;transform:perspective(1400px) rotateY(var(--ry,6deg)) rotateX(var(--rx,2deg));transition:transform .6s var(--ease)}
+.rep-top{background:var(--gm);color:#fff;padding:22px 28px;display:flex;justify-content:space-between;align-items:center}
+.rep-top b{font-family:var(--f-head);font-size:19px}.rep-top small{color:var(--silver);letter-spacing:.14em;font-size:11px}
+.rep-top .tag{font-size:11px;letter-spacing:.14em;border:1px solid var(--acc);color:var(--acc);padding:3px 10px;border-radius:30px}
+.rep-body{padding:28px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kpi{border:1px solid #e3e5e8;border-radius:4px;padding:16px 16px 14px}
+.kpi small{color:#7b828c;font-size:12.5px;display:block}
+.kpi b{font-family:var(--f-head);font-size:34px;line-height:1.15;color:#101316;display:block;margin-top:4px}
+.kpi b i{font-style:normal;font-size:18px;color:#8a7a52;margin-inline-start:2px}
+.chart{margin-top:22px;border:1px solid #e3e5e8;border-radius:4px;padding:18px 18px 8px}
+.chart h4{font-size:13px;color:#59606a;font-weight:400;margin-bottom:12px;display:flex;justify-content:space-between}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px}
+.bars div{flex:1;background:linear-gradient(180deg,#3a3f46,#1d2126);height:0;transition:height 1.4s var(--ease);border-radius:2px 2px 0 0;position:relative}
+.bars div:last-child{background:linear-gradient(180deg,var(--acc2),var(--acc))}
+.bars.go div{height:var(--h)}
+.bars+.lbl{display:flex;gap:10px;font-size:11px;color:#8a9099;margin-top:6px;padding-bottom:8px}
+.bars+.lbl span{flex:1;text-align:center}
+.list{margin-top:18px;display:grid;gap:0}
+.list div{display:flex;justify-content:space-between;padding:11px 2px;border-bottom:1px solid #eceef0;font-size:14px;color:#3b424b}
+.list div:last-child{border:0}.list em{font-style:normal;color:#1b8a5a;font-weight:500}
+.note{font-size:12px;color:#8a9099;margin-top:14px;text-align:center}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:0;margin-top:70px;border:1px solid var(--line)}
+.calc .l{padding:clamp(28px,4vw,56px);border-inline-start:1px solid var(--line)}
+.calc .r{padding:clamp(28px,4vw,56px);background:linear-gradient(160deg,#1f2328,#14171a);position:relative;overflow:hidden}
+.field{margin-bottom:34px}
+.field label{display:flex;justify-content:space-between;font-size:15px;color:#c3c8ce;margin-bottom:14px}
+.field label b{font-family:var(--f-head);font-size:26px;color:#fff;line-height:1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:linear-gradient(270deg,var(--acc) var(--v,30%),rgba(255,255,255,.2) var(--v,30%));outline:none;direction:rtl;border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;background:var(--acc);transform:rotate(45deg);border:0;cursor:pointer;box-shadow:0 0 0 6px rgba(205,185,138,.18)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acc);border:0;border-radius:0;transform:rotate(45deg)}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tg button{border:1px solid var(--line);padding:16px 10px;font-size:15px;color:#c3c8ce;transition:.35s var(--ease);text-align:center}
+.tg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#14110a;font-weight:500}
+.tg button:hover{border-color:var(--acc)}
+.rec small{letter-spacing:.3em;font-size:12px;color:var(--acc)}
+.rec h3{font-family:var(--f-head);font-size:clamp(40px,4.4vw,62px);line-height:1.05;margin:10px 0 22px;color:#fff}
+.gauge{height:4px;background:rgba(255,255,255,.12);margin:6px 0 26px;position:relative}
+.gauge i{position:absolute;top:0;bottom:0;right:0;width:0;background:linear-gradient(270deg,var(--acc2),var(--acc));transition:width .8s var(--ease)}
+.rec ul{list-style:none;display:grid;gap:12px;margin-bottom:34px;min-height:150px}
+.rec li{color:#c3c8ce;font-size:16px;display:flex;gap:12px;align-items:center;animation:li .6s var(--ease) both}
+.rec li::before{content:"";width:6px;height:6px;background:var(--acc);transform:rotate(45deg);flex:none}
+@keyframes li{from{opacity:0;transform:translateX(14px)}}
+
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:70px;align-items:stretch}
+.pkg{background:#fff;border:1px solid #dcdee1;padding:46px 38px;display:flex;flex-direction:column;position:relative;transition:transform .6s var(--ease),box-shadow .6s}
+.pkg:hover{transform:translateY(-10px);box-shadow:0 40px 70px -40px rgba(0,0,0,.4)}
+.pkg h3{font-family:var(--f-head);font-size:34px;line-height:1}
+.pkg .tl{font-size:12px;letter-spacing:.3em;color:#8a7a52;margin-bottom:16px}
+.pkg p.d{color:#59606a;margin:16px 0 28px;font-size:16px;min-height:56px}
+.pkg ul{list-style:none;display:grid;gap:13px;margin-bottom:38px;flex:1}
+.pkg li{display:flex;gap:12px;font-size:16px;color:#2a2f36;align-items:flex-start}
+.pkg li::before{content:"";width:6px;height:6px;background:#9a8a5e;transform:rotate(45deg);margin-top:11px;flex:none}
+.pkg .pr{border-top:1px solid #e3e5e8;padding-top:20px;margin-bottom:22px;font-family:var(--f-serif);font-size:20px;color:#3b424b}
+.pkg.feat{background:linear-gradient(170deg,#1f2328,#0e1013);color:#fff;border-color:#000;transform:translateY(-22px);box-shadow:0 50px 90px -40px rgba(0,0,0,.7)}
+.pkg.feat:hover{transform:translateY(-32px)}
+.pkg.feat li,.pkg.feat p.d{color:#c3c8ce}.pkg.feat .pr{border-color:var(--line);color:var(--acc2)}.pkg.feat .tl{color:var(--acc)}
+.pkg.feat::before{content:"הנבחרת ביותר";position:absolute;top:-13px;right:38px;background:var(--acc);color:#14110a;font-size:12px;letter-spacing:.14em;padding:4px 14px;font-weight:500}
+
+/* faq */
+.faq{max-width:900px;margin:60px auto 0}
+.q{border-bottom:1px solid #d7d9dc}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:30px 0;text-align:start;font-family:var(--f-head);font-weight:700;font-size:clamp(19px,2vw,25px);color:#101316}
+.q .pl{width:34px;height:34px;flex:none;position:relative;border:1px solid #b9bcc1;border-radius:50%;transition:.5s var(--ease)}
+.q .pl::before,.q .pl::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:1px;background:#101316;transform:translate(-50%,-50%);transition:.5s var(--ease)}
+.q .pl::after{transform:translate(-50%,-50%) rotate(90deg)}
+.q.on .pl{background:var(--ink);border-color:var(--ink);transform:rotate(180deg)}
+.q.on .pl::before,.q.on .pl::after{background:#fff}.q.on .pl::after{transform:translate(-50%,-50%) rotate(0)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.q.on .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}
+.q .a p{padding:0 0 32px;max-width:720px;color:#4b525c;font-size:17.5px}
+
+/* contact */
+.contact h2 em{color:var(--acc2)}
+.contact{background:radial-gradient(900px 500px at 15% 0,#262b31,transparent 60%),var(--ink);color:#fff;overflow:hidden}
+.contact .mk{position:absolute;left:-8vw;bottom:-12%;width:min(56vw,820px);opacity:.07;pointer-events:none}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px);position:relative}
+.ct .info{margin-top:44px;display:grid;gap:26px}
+.ct .info div{display:flex;gap:18px;align-items:center;color:#c3c8ce;font-size:18px}
+.ct .info svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.3;flex:none}
+.ct .info b{display:block;font-weight:300;font-size:12px;letter-spacing:.22em;color:#7d848c}
+form{display:grid;gap:30px}
+.f{position:relative}
+.f input,.f textarea,.f select{width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.28);color:#fff;font:inherit;font-size:19px;padding:22px 0 10px;outline:none;border-radius:0;transition:border-color .4s}
+.f textarea{resize:none;height:84px}
+.f label{position:absolute;right:0;top:22px;color:#7d848c;font-size:18px;pointer-events:none;transition:.4s var(--ease);transform-origin:right}
+.f input:focus,.f textarea:focus{border-color:var(--acc)}
+.f input:focus+label,.f input:not(:placeholder-shown)+label,.f textarea:focus+label,.f textarea:not(:placeholder-shown)+label{transform:translateY(-22px) scale(.72);color:var(--acc)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.done{display:none;border:1px solid var(--acc);padding:34px;background:rgba(205,185,138,.06)}
+.done h3{font-family:var(--f-head);font-size:28px;margin-bottom:10px;color:var(--acc2)}
+.done pre{white-space:pre-wrap;font-family:var(--f-body);background:rgba(255,255,255,.05);padding:16px;margin:18px 0;color:#d6dae0;font-size:15px}
+.fine{font-size:13px;color:#7d848c}
+
+.ct .info a{color:inherit;transition:color .3s}.ct .info a:hover{color:var(--acc2)}.ulk{border-bottom:1px solid rgba(205,185,138,.5)}
+.open{font-style:normal;font-size:11px;letter-spacing:.1em;margin-inline-start:12px;padding:2px 9px;border-radius:20px;border:1px solid rgba(255,255,255,.25);color:#9aa1a9}.open.on{border-color:#3fa879;color:#5fd0a0}.open.on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#5fd0a0;margin-inline-end:6px;animation:pl 1.800s infinite}
+@keyframes pl{50%{opacity:.25}}
+.done .row{display:flex;gap:12px;flex-wrap:wrap}
+footer{background:#050506;color:#8b929a;padding:70px 0 40px;border-top:1px solid var(--line);font-size:14.5px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px}
+footer h5{font-weight:500;letter-spacing:.24em;font-size:12px;color:#c3c8ce;margin-bottom:20px}
+footer ul{list-style:none;display:grid;gap:11px}footer a:hover{color:#fff}
+.copy{margin-top:56px;padding-top:26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px}
+
+/* floating */
+.fab{position:fixed;left:24px;bottom:24px;z-index:90;opacity:0;transform:translateY(20px);transition:.6s var(--ease);pointer-events:none}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab{display:flex;gap:10px}.fab .btn{padding:14px 24px;box-shadow:0 20px 50px -15px rgba(0,0,0,.6)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.wipe{display:inline-block;overflow:hidden;vertical-align:bottom}
+.wipe>span{display:inline-block;transform:translateY(105%);transition:transform 1.2s var(--ease);transition-delay:var(--d,0s)}
+.in .wipe>span,.wipe.in>span{transform:none}
+
+/* responsive */
+@media(max-width:980px){
+  .menu{position:fixed;inset:0;background:rgba(10,11,13,.97);flex-direction:column;justify-content:center;gap:30px;opacity:0;pointer-events:none;transition:.5s var(--ease)}
+  .menu a{font-size:28px;font-family:var(--f-head)}
+  .open .menu{opacity:1;pointer-events:auto}
+  .burger{display:block;z-index:2}.nav .btn.solid{display:none}
+  .cards{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:50px 20px}.steps::before,.steps .ln{display:none}
+  .tr-grid,.calc,.ct,.ft{grid-template-columns:1fr}
+  .pk{grid-template-columns:1fr}.pkg.feat{transform:none}
+  .meta .wrap{grid-template-columns:1fr 1fr}.meta .it{padding:16px 12px}
+  .hero .bigmark{width:130vw;left:-30vw;opacity:.55}
+  .calc .l{border-inline-start:0;border-bottom:1px solid var(--line)}
+}
+@media(max-width:600px){
+  .cards{grid-template-columns:1fr}.card{min-height:280px}
+  .kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}
+  .hero .hin{padding:120px 0 200px}.scrollhint{display:none}
+  .brand small{display:none}.brand b{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.wipe>span{opacity:1;transform:none}.hero .bigmark .line{stroke-dashoffset:0}.hero .bigmark .fill{opacity:.22}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mk-darkL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe3e8"/></linearGradient><linearGradient id="mk-darkM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe3e8"/><stop offset="1" stop-color="#9aa0a8"/></linearGradient><linearGradient id="mk-darkD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa0a8"/><stop offset="1" stop-color="#5b6068"/></linearGradient><symbol id="mk-dark" viewBox="-332 -2 664 404"><g><polygon points="5,0 47,0 262,400 220,400" fill="url(#mk-darkL)"/><polygon points="47,0 90,0 305,400 262,400" fill="url(#mk-darkM)"/><polygon points="234,30 281,15 281,215 234,215" fill="url(#mk-darkL)"/><polygon points="281,15 328,0 328,215 281,215" fill="url(#mk-darkM)"/><polygon points="4,215 41,200 41,400 4,400" fill="url(#mk-darkM)"/><polygon points="41,200 78,185 78,400 41,400" fill="url(#mk-darkD)"/></g><g transform="scale(-1,1)"><polygon points="5,0 47,0 262,400 220,400" fill="url(#mk-darkL)"/><polygon points="47,0 90,0 305,400 262,400" fill="url(#mk-darkM)"/><polygon points="234,30 281,15 281,215 234,215" fill="url(#mk-darkL)"/><polygon points="281,15 328,0 328,215 281,215" fill="url(#mk-darkM)"/><polygon points="4,215 41,200 41,400 4,400" fill="url(#mk-darkM)"/><polygon points="41,200 78,185 78,400 41,400" fill="url(#mk-darkD)"/></g></symbol><linearGradient id="mk-lightL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e949c"/><stop offset="1" stop-color="#5d636b"/></linearGradient><linearGradient id="mk-lightM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d636b"/><stop offset="1" stop-color="#3a3f46"/></linearGradient><linearGradient id="mk-lightD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f46"/><stop offset="1" stop-color="#1f2328"/></linearGradient><symbol id="mk-light" viewBox="-332 -2 664 404"><g><polygon points="5,0 47,0 262,400 220,400" fill="url(#mk-lightL)"/><polygon points="47,0 90,0 305,400 262,400" fill="url(#mk-lightM)"/><polygon points="234,30 281,15 281,215 234,215" fill="url(#mk-lightL)"/><polygon points="281,15 328,0 328,215 281,215" fill="url(#mk-lightM)"/><polygon points="4,215 41,200 41,400 4,400" fill="url(#mk-lightM)"/><polygon points="41,200 78,185 78,400 41,400" fill="url(#mk-lightD)"/></g><g transform="scale(-1,1)"><polygon points="5,0 47,0 262,400 220,400" fill="url(#mk-lightL)"/><polygon points="47,0 90,0 305,400 262,400" fill="url(#mk-lightM)"/><polygon points="234,30 281,15 281,215 234,215" fill="url(#mk-lightL)"/><polygon points="281,15 328,0 328,215 281,215" fill="url(#mk-lightM)"/><polygon points="4,215 41,200 41,400 4,400" fill="url(#mk-lightM)"/><polygon points="41,200 78,185 78,400 41,400" fill="url(#mk-lightD)"/></g></symbol><symbol id="mark-line" viewBox="-332 -2 664 404"><g class="ol"><polygon points="5,0 47,0 262,400 220,400" pathLength="1" fill="none"/><polygon points="47,0 90,0 305,400 262,400" pathLength="1" fill="none"/><polygon points="234,30 281,15 281,215 234,215" pathLength="1" fill="none"/><polygon points="281,15 328,0 328,215 281,215" pathLength="1" fill="none"/><polygon points="4,215 41,200 41,400 4,400" pathLength="1" fill="none"/><polygon points="41,200 78,185 78,400 41,400" pathLength="1" fill="none"/></g><g class="ol" transform="scale(-1,1)"><polygon points="5,0 47,0 262,400 220,400" pathLength="1" fill="none"/><polygon points="47,0 90,0 305,400 262,400" pathLength="1" fill="none"/><polygon points="234,30 281,15 281,215 234,215" pathLength="1" fill="none"/><polygon points="281,15 328,0 328,215 281,215" pathLength="1" fill="none"/><polygon points="4,215 41,200 41,400 4,400" pathLength="1" fill="none"/><polygon points="41,200 78,185 78,400 41,400" pathLength="1" fill="none"/></g></symbol></defs></svg>
+<div id="prog"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="א.א הכהן">
+      <svg><use href="#mk-dark"/></svg>
+      <span><b>א.א הכהן</b><small>ניהול ואחזקת בנינים</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#services">שירותים</a><a href="#process">התהליך</a><a href="#report">שקיפות</a><a href="#packages">חבילות</a><a href="#faq">שאלות</a>
+      <a class="btn solid" href="#contact" style="color:#15110a;padding:11px 24px;font-size:15px">קבלו הצעה</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="תפריט"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div id="spot"></div>
+  <svg class="bigmark" viewBox="-332 -2 664 404" aria-hidden="true"><use class="fill" href="#mk-dark" x="-332" y="-2" width="664" height="404"/><use class="line" href="#mark-line" x="-332" y="-2" width="664" height="404"/></svg>
+  <div class="wrap"><div class="hin">
+    <div class="eyebrow rv">ניהול ואחזקת בנינים</div>
+    <h1><span class="wipe" style="--d:.1s"><span class="sil">בניין שמנוהל</span></span><br><span class="wipe" style="--d:.28s"><span class="sil">נכון,</span></span> <span class="wipe" style="--d:.46s"><span><em>מרגיש אחרת.</em></span></span></h1>
+    <p class="lead rv" style="--d:.7s">א.א הכהן מנהלת ומתחזקת בנייני מגורים בדיוק, בשקט ובשקיפות מלאה, כדי שתחזרו הביתה לבניין שנראה ומתפקד כמו שהוא אמור.</p>
+    <div class="cta rv" style="--d:.9s">
+      <a class="btn solid" href="#contact">קבלו הצעה אישית <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
+      <a class="btn ghost" href="#process">איך אנחנו עובדים</a>
+    </div>
+  </div></div>
+  <div class="scrollhint"></div>
+  <div class="meta"><div class="wrap">
+    <div class="it"><b>01</b>מענה אנושי מהיר</div>
+    <div class="it"><b>02</b>שקיפות כספית מלאה</div>
+    <div class="it"><b>03</b>תחזוקה מונעת</div>
+    <div class="it"><b>04</b>דוח חודשי ברור</div>
+  </div></div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="tr">
+  <span>ניקיון וטיפוח</span><span>אחזקה שוטפת</span><span>גבייה דיגיטלית</span><span>מעליות ומערכות</span><span>גינון</span><span>בטיחות ואישורים</span><span>עמדות טעינה</span><span>ניהול ועד בית</span>
+  <span>ניקיון וטיפוח</span><span>אחזקה שוטפת</span><span>גבייה דיגיטלית</span><span>מעליות ומערכות</span><span>גינון</span><span>בטיחות ואישורים</span><span>עמדות טעינה</span><span>ניהול ועד בית</span>
+</div></div>
+
+<section id="services" class="pad">
+  <div class="wrap">
+    <div class="svc-head">
+      <div><div class="k rv">מה אנחנו לוקחים על עצמנו</div><h2 class="rv">הכול. <em>כדי שאתם</em><br>לא תצטרכו.</h2></div>
+      <p class="sub rv" style="margin:0">שישה תחומים, כתובת אחת. כל שירות נבנה סביב הבניין שלכם, לא סביב תבנית.</p>
+    </div>
+    <div class="cards" id="cards">
+      <article class="card rv"><span class="no">01</span><svg class="ic" viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="38"/><path d="M16 14h6M26 14h6M16 22h6M26 22h6M20 44V34h8v10"/></svg><h3>ניהול ועד בית חיצוני</h3><p>כתובת אחת לדיירים, לספקים ולהחלטות. ישיבות, מעקב וסדר, בלי שתצטרכו לרדוף אחרי אף אחד.</p></article>
+      <article class="card rv" style="--d:.1s"><span class="no">02</span><svg class="ic" viewBox="0 0 48 48"><circle cx="24" cy="24" r="6"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/></svg><h3>אחזקה שוטפת ומונעת</h3><p>ביקורות קבועות, טיפול מיידי בתקלות ותוכנית שנתית, לפני שבעיה קטנה הופכת ליקרה.</p></article>
+      <article class="card rv" style="--d:.2s"><span class="no">03</span><svg class="ic" viewBox="0 0 48 48"><path d="M24 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M38 34l1.5 4.5L44 40l-4.5 1.5L38 46l-1.5-4.5L32 40l4.5-1.5z"/></svg><h3>ניקיון וטיפוח</h3><p>חדרי מדרגות, לובי ומעליות ברמה אחידה, עם בקרת איכות קבועה ולא רק "כשנזכרים".</p></article>
+      <article class="card rv"><span class="no">04</span><svg class="ic" viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="26"/><path d="M6 20h36M14 30h8"/></svg><h3>גבייה דיגיטלית ושקיפות</h3><p>כל תשלום מנוהל בצורה מסודרת וניתן למעקב, עם דוח חודשי ברור לכל דייר.</p></article>
+      <article class="card rv" style="--d:.1s"><span class="no">05</span><svg class="ic" viewBox="0 0 48 48"><path d="M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11z"/><path d="M17 24l5 5 9-10"/></svg><h3>מעליות, מערכות ובטיחות</h3><p>תיאום טיפולים ובדיקות תקופתיות ומעקב אחרי אישורים ורישיונות, בלי הפתעות.</p></article>
+      <article class="card rv" style="--d:.2s"><span class="no">06</span><svg class="ic" viewBox="0 0 48 48"><path d="M24 44V22M24 22c0-8 6-14 14-14 0 8-6 14-14 14zM24 30c0-6-5-11-12-11 0 6 5 11 12 11z"/></svg><h3>גינון, שדרוגים ועמדות טעינה</h3><p>גינון, צביעה, תאורה והקמת עמדות טעינה לרכב חשמלי, בליווי מלא מההצעה ועד הביצוע.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="pad dark">
+  <div class="wrap">
+    <div class="k rv">התהליך</div>
+    <h2 class="rv">ארבעה צעדים. <em>אפס הפתעות.</em></h2>
+    <p class="sub rv">מעבר לחברת ניהול לא צריך להרגיש כמו פרויקט. אנחנו מובילים, אתם מאשרים.</p>
+    <div class="steps" id="steps"><div class="ln"></div>
+      <div class="step rv"><div class="dot">01</div><h3>היכרות וסיור</h3><p>פוגשים את הבניין, את הוועד ואת הדיירים, ומבינים מה עובד ומה מציק.</p></div>
+      <div class="step rv" style="--d:.15s"><div class="dot">02</div><h3>הצעה בכתב</h3><p>שירותים, היקף ותמחור מפורטים ובהירים. מה שכתוב, זה מה שמקבלים.</p></div>
+      <div class="step rv" style="--d:.3s"><div class="dot">03</div><h3>מעבר חלק</h3><p>איסוף תיעוד וספקים, הכרות עם הדיירים והפעלה מסודרת של כל השירותים.</p></div>
+      <div class="step rv" style="--d:.45s"><div class="dot">04</div><h3>ניהול ודוחות</h3><p>טיפול שוטף, מענה לפניות ודוח חודשי שמראה בדיוק מה נעשה.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="pad" style="background:var(--mist)">
+  <div class="wrap tr-grid">
+    <div>
+      <div class="k rv">שקיפות</div>
+      <h2 class="rv">לא "סמכו עלינו". <em>תראו.</em></h2>
+      <p class="sub rv">כל דייר מקבל תמונה ברורה של מה קורה בבניין: כמה נגבה, מה טופל, כמה זמן לקח. כך נראית אמון שנבנה על נתונים.</p>
+      <ul class="checks rv">
+        <li>דוח חודשי קריא, בלי לפענח טבלאות</li>
+        <li>מעקב אחר כל קריאת שירות, מהפתיחה ועד הסגירה</li>
+        <li>הוצאות הבניין גלויות ומפורטות</li>
+        <li>שיחת סיכום תקופתית עם הוועד</li>
+      </ul>
+    </div>
+    <div class="rv" style="--d:.2s">
+      <div class="report" id="report-card">
+        <div class="rep-top"><div><small>דוח חודשי</small><br><b>בניין לדוגמה · חודש לדוגמה</b></div><span class="tag">דוגמה להמחשה</span></div>
+        <div class="rep-body">
+          <div class="kpis">
+            <div class="kpi"><small>גבייה</small><b><span class="cnt" data-to="96">0</span><i>%</i></b></div>
+            <div class="kpi"><small>קריאות שטופלו</small><b><span class="cnt" data-to="14">0</span><i>/15</i></b></div>
+            <div class="kpi"><small>זמן תגובה ממוצע</small><b><span class="cnt" data-to="3">0</span><i>שע׳</i></b></div>
+          </div>
+          <div class="chart"><h4><span>קריאות שירות לפי חודש</span><span>6 חודשים אחרונים</span></h4>
+            <div class="bars" id="bars"><div style="--h:70%"></div><div style="--h:56%"></div><div style="--h:82%"></div><div style="--h:48%"></div><div style="--h:40%"></div><div style="--h:30%"></div></div>
+            <div class="lbl"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+          </div>
+          <div class="list"><div>החלפת תאורה בלובי<em>טופל</em></div><div>טיפול תקופתי במעלית<em>בוצע</em></div><div>ניקוי מרזבים<em>טופל</em></div></div>
+          <p class="note">נתונים להמחשה בלבד. הדוחות האמיתיים מותאמים לכל בניין.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="match" class="pad dark ink">
+  <div class="wrap">
+    <div class="k rv">התאמה אישית</div>
+    <h2 class="rv">כמה בניין <em>שלכם</em> צריך?</h2>
+    <p class="sub rv">זיזו את הפרמטרים ותראו איזו רמת שירות מתאימה לבניין. בלי התחייבות, בלי פרטים אישיים.</p>
+    <div class="calc rv">
+      <div class="l">
+        <div class="field"><label>מספר דירות <b id="vApt">24</b></label><input type="range" id="rApt" min="4" max="120" value="24"></div>
+        <div class="field"><label>מספר קומות <b id="vFl">6</b></label><input type="range" id="rFl" min="2" max="30" value="6"></div>
+        <div class="field"><label style="margin-bottom:12px">מה יש בבניין?</label>
+          <div class="tg"><button type="button" data-k="lift" aria-pressed="true">מעלית</button><button type="button" data-k="park" aria-pressed="false">חניון</button><button type="button" data-k="gard" aria-pressed="false">גינה / לובי</button></div></div>
+      </div>
+      <div class="r"><div class="rec">
+        <small>החבילה המתאימה</small>
+        <h3 id="recName">פרימיום</h3>
+        <div class="gauge"><i id="gauge"></i></div>
+        <ul id="recList"></ul>
+        <a class="btn solid" href="#contact" id="recCta">קבלו הצעה לחבילה הזו <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="packages" class="pad">
+  <div class="wrap">
+    <div style="text-align:center;display:flex;flex-direction:column;align-items:center">
+      <div class="k rv">חבילות</div><h2 class="rv">שלוש רמות. <em>אותה אחריות.</em></h2>
+      <p class="sub rv">התמחור נקבע לפי הבניין שלכם, מספר הדירות והיקף השירות, ומוצג בהצעה כתובה ומפורטת.</p>
+    </div>
+    <div class="pk">
+      <article class="pkg rv"><div class="tl">ESSENTIAL</div><h3>בסיס</h3><p class="d">לבניין שרוצה סדר, ניקיון ואחזקה שוטפת, בלי ויתור על שקיפות.</p>
+        <ul><li>ניקיון חדרי מדרגות ומעליות</li><li>ביקורת אחזקה תקופתית</li><li>מענה לפניות דיירים</li><li>דוח חודשי</li></ul><div class="pr">בהתאמה אישית</div><a class="btn dark" href="#contact" data-pk="בסיס">בקשו הצעה</a></article>
+      <article class="pkg feat rv" style="--d:.12s"><div class="tl">PREMIUM</div><h3>פרימיום</h3><p class="d">ניהול מלא של הבניין, מהגבייה והספקים ועד התחזוקה המונעת.</p>
+        <ul><li>כל מה שבחבילת הבסיס</li><li>ניהול ועד בית חיצוני מלא</li><li>גבייה דיגיטלית ומעקב</li><li>תיאום מעליות, מערכות ובטיחות</li><li>תוכנית תחזוקה שנתית</li></ul><div class="pr">בהתאמה אישית</div><a class="btn solid" href="#contact" data-pk="פרימיום">בקשו הצעה</a></article>
+      <article class="pkg rv" style="--d:.24s"><div class="tl">SIGNATURE</div><h3>בוטיק</h3><p class="d">לבניינים ומתחמים שמצפים לרמת שירות של קונסיירז׳.</p>
+        <ul><li>כל מה שבחבילת הפרימיום</li><li>נוכחות ביקורת תכופה בבניין</li><li>ליווי פרויקטי שדרוג</li><li>עמדות טעינה, גינון ותאורה</li><li>איש קשר אישי לוועד</li></ul><div class="pr">בהתאמה אישית</div><a class="btn dark" href="#contact" data-pk="בוטיק">בקשו הצעה</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="pad" style="background:var(--mist)">
+  <div class="wrap">
+    <div style="text-align:center;display:flex;flex-direction:column;align-items:center"><div class="k rv">שאלות</div><h2 class="rv">מה שכולם <em>שואלים.</em></h2></div>
+    <div class="faq rv" id="faqList">
+      <div class="q on"><button><span>האם אתם מחליפים את ועד הבית?</span><i class="pl"></i></button><div class="a"><div><p>לא חייבים. אפשר להשאיר נציגות בבניין ולהעביר אלינו את העבודה השוטפת, ואפשר למסור לנו את הניהול המלא. בוחרים את מה שמתאים לכם.</p></div></div></div>
+      <div class="q"><button><span>איך עוברים אליכם מחברת ניהול אחרת?</span><i class="pl"></i></button><div class="a"><div><p>אנחנו מלווים את המעבר: איסוף תיעוד, חוזים וספקים, הכרות עם הבניין והצגה מסודרת לדיירים, כך שהשירות ימשיך ברצף.</p></div></div></div>
+      <div class="q"><button><span>איך מתומחר השירות?</span><i class="pl"></i></button><div class="a"><div><p>לפי גודל הבניין, מספר הדירות, היקף השירותים ורמת הגימור. מקבלים הצעה כתובה ומפורטת, ללא התחייבות.</p></div></div></div>
+      <div class="q"><button><span>איך מדווחים על תקלה, ובכמה זמן מגיבים?</span><i class="pl"></i></button><div class="a"><div><p>דרך ערוץ ברור אחד לדיירים. זמני התגובה נקבעים מראש ומופיעים בהסכם, וכל קריאה נרשמת ונמדדת עד לסגירה.</p></div></div></div>
+      <div class="q"><button><span>מה קורה עם כספי הבניין?</span><i class="pl"></i></button><div class="a"><div><p>הכספים שייכים לבניין. המטרה היא ניהול כספי שקוף וניתן לבדיקה, עם דוח חודשי לדיירים ולוועד.</p></div></div></div>
+      <div class="q"><button><span>האם השירות מתאים גם לבניין קטן?</span><i class="pl"></i></button><div class="a"><div><p>כן. רמת השירות והיקפו מותאמים לגודל הבניין ולצרכים שלו, מבניין קטן ועד מתחם גדול.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="pad contact">
+  <svg class="mk" viewBox="-332 -2 664 404" aria-hidden="true"><use href="#mk-dark" x="-332" y="-2" width="664" height="404"/></svg>
+  <div class="wrap ct">
+    <div>
+      <div class="k lt rv">בואו נדבר</div>
+      <h2 class="rv" style="color:#fff">מוכנים לבניין שלא <em>צריך לחשוב עליו?</em></h2>
+      <p class="sub rv" style="color:#9aa1a9">השאירו פרטים ונחזור אליכם עם הצעה אישית.</p>
+      <div class="info rv">
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span><b>איש קשר</b>אלעזר הכהן</span></div>
+        <div><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span><b>טלפון</b><a href="tel:+972548760560" dir="ltr" style="unicode-bidi:embed">054-876-0560</a></span></div>
+        <div><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4.2A8 8 0 1112 20a8 8 0 01-3.8-1z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-1-.4-2-1.400-2.400-2.400l.8-1-1-2z"/></svg><span><b>וואטסאפ</b><a href="https://wa.me/972548760560" target="_blank" rel="noopener" class="ulk">שלחו לנו הודעה ישירה</a></span></div>
+        <div><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><span><b>דוא״ל</b><a href="mailto:6186689@gmail.com" dir="ltr" style="unicode-bidi:embed">6186689@gmail.com</a></span></div>
+        <div><svg viewBox="0 0 24 24"><path d="M12 22s7-6.200 7-12a7 7 0 10-14 0c0 5.800 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/></svg><span><b>המשרד</b>מינץ 8, נתניה</span></div>
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>שעות מענה <i class="open" id="openNow"></i></b>א׳–ה׳ <bdi dir="ltr">09:00–18:00</bdi> &nbsp;·&nbsp; ו׳ <bdi dir="ltr">08:00–13:00</bdi></span></div>
+      </div>
+    </div>
+    <div class="rv" style="--d:.15s">
+      <form id="lead" novalidate>
+        <div class="two">
+          <div class="f"><input id="fn" required placeholder=" " autocomplete="name"><label for="fn">שם מלא</label></div>
+          <div class="f"><input id="fp" required placeholder=" " inputmode="tel" autocomplete="tel"><label for="fp">טלפון</label></div>
+        </div>
+        <div class="two">
+          <div class="f"><input id="fa" placeholder=" " inputmode="numeric"><label for="fa">מספר דירות</label></div>
+          <div class="f"><input id="fc" placeholder=" "><label for="fc">עיר</label></div>
+        </div>
+        <div class="f"><textarea id="fm" placeholder=" "></textarea><label for="fm">ספרו לנו בקצרה על הבניין (לא חובה)</label></div>
+        <div><button class="btn solid" type="submit">שלחו בקשה <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button></div>
+        <p class="fine">השארת פרטים אינה מחייבת. נשתמש בהם רק כדי לחזור אליכם.</p>
+      </form>
+      <div class="done" id="done"><h3>הפרטים מוכנים</h3><p>כמעט סיימנו. שלחו את ההודעה בלחיצה אחת בוואטסאפ או במייל, ואלעזר יחזור אליכם בשעות הפעילות.</p><pre id="msg"></pre><div class="row"><a class="btn solid" id="waSend" href="https://wa.me/972548760560" target="_blank" rel="noopener">שליחה בוואטסאפ</a><a class="btn ghost" id="mailSend" href="mailto:6186689@gmail.com">שליחה במייל</a><button class="btn ghost" id="copy" type="button">העתקת ההודעה</button></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><a class="brand" href="#top"><svg><use href="#mk-dark"/></svg><span><b>א.א הכהן</b><small>ניהול ואחזקת בנינים</small></span></a><p style="margin-top:22px;max-width:340px">ניהול ואחזקה של בנייני מגורים, בדיוק, בשקט ובשקיפות.</p></div>
+      <div><h5>ניווט</h5><ul><li><a href="#services">שירותים</a></li><li><a href="#process">התהליך</a></li><li><a href="#report">שקיפות</a></li><li><a href="#packages">חבילות</a></li></ul></div>
+      <div><h5>יצירת קשר</h5><ul><li>אלעזר הכהן</li><li><a href="tel:+972548760560" dir="ltr" style="unicode-bidi:embed">054-876-0560</a></li><li><a href="mailto:6186689@gmail.com" dir="ltr" style="unicode-bidi:embed">6186689@gmail.com</a></li><li>מינץ 8, נתניה</li><li>א׳–ה׳ <bdi dir="ltr">09:00–18:00</bdi> · ו׳ <bdi dir="ltr">08:00–13:00</bdi></li></ul></div>
+    </div>
+    <div class="copy"><span>© א.א הכהן, כל הזכויות שמורות</span><span>תנאי שימוש · מדיניות פרטיות</span></div>
+  </div>
+</footer>
+
+<div class="fab" id="fab"><a class="btn solid" href="https://wa.me/972548760560" target="_blank" rel="noopener">וואטסאפ</a> <a class="btn solid" href="#contact">קבלו הצעה</a></div>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* nav + progress + fab */
+  var nav=$('#nav'),prog=$('#prog'),fab=$('#fab');
+  function onScroll(){
+    var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+    nav.classList.toggle('stuck',y>40);prog.style.width=(y/h*100)+'%';
+    fab.classList.toggle('show',y>innerHeight*.8&&y<h-innerHeight*1.1);
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  $('#burger').onclick=function(){nav.classList.toggle('open')};
+  $$('#menu a').forEach(function(a){a.onclick=function(){nav.classList.remove('open')}});
+  /* reveal */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  $$('.rv,.wipe,.steps').forEach(function(el){io.observe(el)});
+  setTimeout(function(){$$('.hero .wipe,.hero .rv').forEach(function(el){el.classList.add('in')})},60);
+  /* counters + bars */
+  var rc=$('#report-card');
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io2.disconnect();
+    $('#bars').classList.add('go');
+    $$('.cnt').forEach(function(c){var to=+c.dataset.to,t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1600);c.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)});
+  })},{threshold:.35});io2.observe(rc);
+  /* hero spotlight + report tilt + card glow */
+  var hero=$('#hero'),spot=$('#spot');
+  if(!reduce){
+    hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();spot.style.left=(e.clientX-r.left)+'px';spot.style.top=(e.clientY-r.top)+'px'});
+    rc.parentElement.addEventListener('mousemove',function(e){var r=rc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;rc.style.setProperty('--ry',(6-x*10)+'deg');rc.style.setProperty('--rx',(2+y*-8)+'deg')});
+    rc.parentElement.addEventListener('mouseleave',function(){rc.style.setProperty('--ry','6deg');rc.style.setProperty('--rx','2deg')});
+    addEventListener('scroll',function(){var bm=$('.bigmark');if(scrollY<innerHeight)bm.style.transform='translateY('+(-50+scrollY*0.012)+'%) translateX('+(scrollY*.05)+'px)'},{passive:true});
+  }
+  $$('.card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+  /* faq */
+  $$('.q button').forEach(function(b){b.onclick=function(){var q=b.parentElement,was=q.classList.contains('on');$$('.q').forEach(function(x){x.classList.remove('on')});if(!was)q.classList.add('on')}});
+  /* open now (Israel time) */
+  try{var p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),g=function(t){return p.filter(function(x){return x.type===t})[0].value},d=g('weekday'),h=+g('hour')%24+ +g('minute')/60,on=(['Sun','Mon','Tue','Wed','Thu'].indexOf(d)>-1&&h>=9&&h<18)||(d==='Fri'&&h>=8&&h<13),o=$('#openNow');o.textContent=on?'פתוח עכשיו':'סגור כרגע';o.classList.toggle('on',on)}catch(x){}
+  /* calculator */
+  var st={lift:true,park:false,gard:false},pkgs={
+    'בסיס':['ניקיון חדרי מדרגות ומעליות','ביקורת אחזקה תקופתית','מענה לפניות דיירים','דוח חודשי'],
+    'פרימיום':['ניהול ועד בית חיצוני מלא','גבייה דיגיטלית ומעקב','תיאום מעליות, מערכות ובטיחות','תוכנית תחזוקה שנתית','דוח חודשי ושיחת סיכום עם הוועד'],
+    'בוטיק':['איש קשר אישי לוועד','נוכחות וביקורת תכופה בבניין','ליווי פרויקטי שדרוג','גינון, תאורה ועמדות טעינה','כל שירותי הפרימיום']};
+  var rApt=$('#rApt'),rFl=$('#rFl'),curPkg='פרימיום';
+  function fillRange(r){r.style.setProperty('--v',((r.value-r.min)/(r.max-r.min)*100)+'%')}
+  function calc(){
+    fillRange(rApt);fillRange(rFl);$('#vApt').textContent=rApt.value;$('#vFl').textContent=rFl.value;
+    var s=rApt.value*.55+rFl.value*2+(st.lift?12:0)+(st.park?9:0)+(st.gard?7:0);
+    curPkg=s<30?'בסיס':s<70?'פרימיום':'בוטיק';
+    $('#recName').textContent=curPkg;$('#gauge').style.width=Math.min(100,s/1.25)+'%';
+    var ul=$('#recList');ul.innerHTML='';pkgs[curPkg].forEach(function(t,i){var li=document.createElement('li');li.textContent=t;li.style.animationDelay=(i*70)+'ms';ul.appendChild(li)});
+  }
+  rApt.oninput=rFl.oninput=calc;
+  $$('.tg button').forEach(function(b){b.onclick=function(){var p=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',!p);st[b.dataset.k]=!p;calc()}});
+  calc();
+  $('#recCta').addEventListener('click',function(){$('#fa').value=rApt.value;$('#fm').value='מתעניינים בחבילת '+curPkg+' ('+rFl.value+' קומות).';$('#fa').dispatchEvent(new Event('input'));$('#fm').dispatchEvent(new Event('input'))});
+  $$('[data-pk]').forEach(function(a){a.addEventListener('click',function(){$('#fm').value='מתעניינים בחבילת '+a.dataset.pk+'.'})});
+  /* form (no backend: prepare a ready message) */
+  $('#lead').addEventListener('submit',function(e){
+    e.preventDefault();var n=$('#fn').value.trim(),p=$('#fp').value.trim();
+    if(!n||!p){(!n?$('#fn'):$('#fp')).focus();return}
+    var m='שלום, אני '+n+' ('+p+').'+($('#fa').value?' בבניין '+$('#fa').value+' דירות':'')+($('#fc').value?' ב'+$('#fc').value:'')+'.'+($('#fm').value?'\n'+$('#fm').value:'')+'\nאשמח להצעה לניהול ואחזקת הבניין.';
+    var enc=encodeURIComponent(m);$('#waSend').href='https://wa.me/972548760560?text='+enc;$('#mailSend').href='mailto:6186689@gmail.com?subject='+encodeURIComponent('בקשה להצעה')+'&body='+enc;$('#msg').textContent=m;$('#lead').style.display='none';$('#done').style.display='block';
+  });
+  $('#copy').onclick=function(){var t=$('#msg').textContent,b=this;try{navigator.clipboard.writeText(t).then(function(){b.textContent='הועתק'},function(){b.textContent='סמנו והעתיקו ידנית'})}catch(x){b.textContent='סמנו והעתיקו ידנית'}};
+})();
+</script>
+</body>
+</html>
