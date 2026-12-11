@@ -195,6 +195,26 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acc)
 .pkg.feat li,.pkg.feat p.d{color:#c3c8ce}.pkg.feat .pr{border-color:var(--line);color:var(--acc2)}.pkg.feat .tl{color:var(--acc)}
 .pkg.feat::before{content:"הנבחרת ביותר";position:absolute;top:-13px;right:38px;background:var(--acc);color:#14110a;font-size:12px;letter-spacing:.14em;padding:4px 14px;font-weight:500}
 
+
+/* reviews */
+.rv-top{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,6vw,90px);align-items:end;margin-bottom:56px}
+.score{display:flex;align-items:flex-end;gap:22px}
+.score .n{font-family:var(--f-head);font-weight:700;font-size:clamp(76px,10vw,140px);line-height:.8;background:linear-gradient(180deg,#14171a,#5d636b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.score small{display:block;color:#59606a;font-size:15px;margin-top:10px}
+.stars{position:relative;display:inline-block;font-size:22px;letter-spacing:4px;color:#c9ccd0;line-height:1;direction:ltr}
+.stars i{position:absolute;inset:0 auto 0 0;overflow:hidden;white-space:nowrap;color:#b89b55;font-style:normal;width:var(--w,100%)}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin}
+.rev{flex:0 0 min(420px,86vw);scroll-snap-align:start;min-width:0;background:#fff;border:1px solid #dcdee1;padding:36px 34px;display:flex;flex-direction:column;gap:18px;transition:transform .5s var(--ease),box-shadow .5s}
+.rev:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(0,0,0,.4)}
+.rev p{font-family:var(--f-serif);font-size:20px;line-height:1.7;color:#1b1e22;font-weight:400;flex:1}
+.rev footer{background:none;padding:0;border:0;display:flex;justify-content:space-between;align-items:center;color:#59606a;font-size:14px;gap:14px}
+.rev footer b{display:block;color:#101316;font-weight:500;font-size:16px}
+.rev .src{font-size:11px;letter-spacing:.14em;border:1px solid #cfd2d6;padding:3px 10px;border-radius:30px;color:#6b7178;white-space:nowrap}
+.rail-nav{display:flex;gap:10px;justify-content:flex-end}
+.rail-nav button{width:48px;height:48px;border:1px solid #b9bcc1;border-radius:50%;display:grid;place-items:center;transition:.35s var(--ease)}
+.rail-nav button:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.rail-nav svg{width:18px;height:18px}
+@media(max-width:700px){.rv-top{grid-template-columns:1fr}}
 /* faq */
 .faq{max-width:900px;margin:60px auto 0}
 .q{border-bottom:1px solid #d7d9dc}
@@ -426,6 +446,17 @@ footer ul{list-style:none;display:grid;gap:11px}footer a:hover{color:#fff}
   </div>
 </section>
 
+<section id="reviews" class="pad" hidden>
+  <div class="wrap">
+    <div class="rv-top">
+      <div class="score rv"><div><div class="n" id="avgN">5.0</div></div><div><span class="stars" id="avgS">★★★★★<i style="--w:100%">★★★★★</i></span><small id="avgC"></small></div></div>
+      <div><div class="k rv">מה אומרים עלינו</div><h2 class="rv">ביקורות <em>מדיירים ומוועדי בתים.</em></h2></div>
+    </div>
+    <div class="rail rv" id="rail"></div>
+    <div class="rail-nav"><button id="rPrev" aria-label="הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button><button id="rNext" aria-label="הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+  </div>
+</section>
+
 <section id="faq" class="pad" style="background:var(--mist)">
   <div class="wrap">
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center"><div class="k rv">שאלות</div><h2 class="rv">מה שכולם <em>שואלים.</em></h2></div>
@@ -524,6 +555,29 @@ footer ul{list-style:none;display:grid;gap:11px}footer a:hover{color:#fff}
   $$('.card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
   /* faq */
   $$('.q button').forEach(function(b){b.onclick=function(){var q=b.parentElement,was=q.classList.contains('on');$$('.q').forEach(function(x){x.classList.remove('on')});if(!was)q.classList.add('on')}});
+  /* reviews: render only real data supplied in window.AA_REVIEWS */
+  (function(){
+    var R=(window.AA_REVIEWS||[]).filter(function(r){return r&&r.text&&r.name&&r.rating>=1&&r.rating<=5});
+    if(!R.length)return;
+    var sec=$('#reviews');sec.hidden=false;
+    var avg=R.reduce(function(a,r){return a+r.rating},0)/R.length;
+    $('#avgN').textContent=avg.toFixed(1);$('#avgS i').style.setProperty('--w',(avg/5*100)+'%');
+    $('#avgC').textContent='מתוך '+R.length+' ביקורות';
+    var rail=$('#rail');
+    R.forEach(function(r){
+      var d=document.createElement('article');d.className='rev';
+      var st=document.createElement('span');st.className='stars';st.innerHTML='★★★★★<i style="--w:'+(r.rating/5*100)+'%">★★★★★</i>';
+      var p=document.createElement('p');p.textContent='\u201C'+r.text+'\u201D';
+      var f=document.createElement('footer'),w=document.createElement('div'),b=document.createElement('b');b.textContent=r.name;w.appendChild(b);
+      w.appendChild(document.createTextNode(r.place||''));f.appendChild(w);
+      if(r.source){var s2=document.createElement('span');s2.className='src';s2.textContent=r.source;f.appendChild(s2)}
+      d.appendChild(st);d.appendChild(p);d.appendChild(f);rail.appendChild(d);
+    });
+    var step=function(dir){rail.scrollBy({left:dir*440,behavior:'smooth'})};
+    $('#rPrev').onclick=function(){step(1)};$('#rNext').onclick=function(){step(-1)};
+    var m=$('#menu'),a=document.createElement('a');a.href='#reviews';a.textContent='ביקורות';m.insertBefore(a,m.children[4]);
+    $$('.rv',sec).forEach(function(el){io.observe(el)});
+  })();
   /* open now (Israel time) */
   try{var p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),g=function(t){return p.filter(function(x){return x.type===t})[0].value},d=g('weekday'),h=+g('hour')%24+ +g('minute')/60,on=(['Sun','Mon','Tue','Wed','Thu'].indexOf(d)>-1&&h>=9&&h<18)||(d==='Fri'&&h>=8&&h<13),o=$('#openNow');o.textContent=on?'פתוח עכשיו':'סגור כרגע';o.classList.toggle('on',on)}catch(x){}
   /* calculator */
