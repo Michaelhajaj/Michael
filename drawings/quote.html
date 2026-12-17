@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>הצעת מחיר — ספריית גבס</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f1ec;margin:0;padding:20px;color:#222}
+.card{background:#fff;border:1px solid #cfc9bd;max-width:900px;margin:0 auto 20px;padding:18px}
+h1{font-size:22px;margin:0 0 4px} h2{font-size:17px;margin:0 0 10px} .sub{color:#555;font-size:13px;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:14px} th,td{border:1px solid #d7d2c6;padding:5px 7px;text-align:right}
+th{background:#eee6d3} td.n{text-align:left;direction:ltr} input{width:80px;text-align:left;direction:ltr;font-size:14px;padding:2px}
+tr.tot td{font-weight:bold;background:#faf6ea} .big{font-size:20px}
+.warn{background:#fff4d6;border:1px solid #e0c36a;padding:8px;font-size:13px;margin:10px 0}
+ul{font-size:14px;margin:6px 0} li{margin:3px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0;font-size:14px} .row label{display:flex;gap:6px;align-items:center}
+[contenteditable]{border-bottom:1px dashed #999;min-width:120px;display:inline-block}
+@media print{body{background:#fff}.card{border:0}.internal{display:none}}
+</style></head><body>
+
+<div class="card internal">
+<h1>חישוב עלות פנימי — ספריית גבס עם נישה משותפת</h1>
+<div class="sub">הכמויות מחושבות מהשרטוט (5000×2500×350 מ״מ). <b>מחירי היחידה הם הערכה שלי בלבד — תחליף אותם במחירים שלך.</b> כל שדה שאפשר לשנות מעדכן את הסכום.</div>
+<table id="t"><thead><tr><th>פריט</th><th>כמות</th><th>יחידה</th><th>מחיר ליחידה ₪</th><th>סה״כ ₪</th></tr></thead><tbody></tbody></table>
+<div class="row"><label>רווח וביטחון %<input id="m" value="15"></label><label>מע״מ %<input id="v" value="18"></label></div>
+<table><tr><td>סה״כ עלות</td><td class="n" id="s1"></td></tr>
+<tr><td>אחרי רווח וביטחון</td><td class="n" id="s2"></td></tr>
+<tr class="tot"><td>מחיר ללקוח כולל מע״מ</td><td class="n big" id="s3"></td></tr></table>
+<div class="warn"><b>מה לבדוק:</b> שעות ימי העבודה (אני הערכתי 10 ימי עבודה של איש מקצוע אחד), מחיר זכוכית מחוסמת מספק, ועלות קורת הפלדה ומהנדס. בלי אלה ההצעה לא סגורה.</div>
+</div>
+
+<div class="card">
+<h1>הצעת מחיר</h1>
+<div class="sub">תאריך: <span contenteditable>17.12.2026</span> | לכבוד: <span contenteditable>שם הלקוח</span> | כתובת: <span contenteditable>כתובת האתר</span></div>
+<h2>תיאור העבודה</h2>
+<p style="font-size:14px">תכנון ובניית ספריית גבס בהתאמה אישית: אורך 5.00 מ׳, גובה 2.50 מ׳, עומק 35 ס״מ, ארבעה תאים. בשני התאים האמצעיים נישה משותפת גדולה (כ-2.4 מ׳ × 77 ס״מ) להדלקת נרות שבת, עם משטח אבן.</p>
+<ul>
+<li>שישה מדפים לגובה בחלוקה שווה, מדף כפול 25 מ״מ.</li>
+<li>מגש זכוכית מחוסמת 6 מ״מ על כל מדף, להגנת הצבע.</li>
+<li>תאורת LED חבויה בכל מדף (3000K), כולל ספק כוח.</li>
+<li>קורת פלדה מוסתרת בנישה לפי הנחיית מהנדס.</li>
+<li>גמר מלא: שפכטל וצבע לבן.</li></ul>
+<h2>מחיר</h2>
+<p class="big"><b id="cp"></b> כולל מע״מ</p>
+<h2>לא כלול</h2>
+<ul><li>תשתית חשמל מקורית ונקודת חיבור למתח לפני העבודה (אלא אם צוין אחרת).</li><li>שינויי תכנון אחרי אישור השרטוט.</li><li>פירוק או תיקוני קיר מקדימים.</li></ul>
+<h2>תנאים</h2>
+<ul><li>לוח זמנים: כ-<span contenteditable>10</span> ימי עבודה מהמועד שבו האתר מוכן.</li>
+<li>תשלום: <span contenteditable>30% מקדמה, 40% באמצע העבודה, 30% בסיום</span>.</li>
+<li>ההצעה בתוקף ל-<span contenteditable>14</span> יום.</li>
+<li>המידות הסופיות נלקחות באתר לפני הייצור.</li></ul>
+<p style="margin-top:24px;font-size:14px">בברכה, <span contenteditable>מיכאל</span> | טלפון: <span contenteditable>מספר טלפון</span></p>
+</div>
+
+<script>
+const items=[
+["לוחות גבס 12.5 מ״מ (1.2×2.6 מ׳) — כ-46 מ״ר + 10% פחת","17","לוח",40],
+["פרופילי פח וחיזוקים","80","מטר",6],
+["ברגים, מחברים, סרטים וחומרי עזר","1","סכום",250],
+["שפכטל ומשחות","1","סכום",300],
+["צבע לבן + יסוד","1","סכום",400],
+["רצועות LED 3000K + פרופיל אלומיניום + מפזר","30","מטר",45],
+["ספק כוח, חיווט ומתג","1","סכום",400],
+["זכוכית מחוסמת 6 מ״מ, שפות מלוטשות (כ-9.7 מ״ר)","9.7","מ״ר",400],
+["קורת פלדה מוסתרת לנישה (ייצור והתקנה)","1","סכום",800],
+["מהנדס / אישור קונסטרוקטיבי","1","סכום",1000],
+["משטח אבן לנישה (2.4×0.35 מ׳, 30 מ״מ)","1","סכום",1500],
+["חשמלאי לחיבור התאורה","1","סכום",800],
+["הובלה ופינוי פסולת","1","סכום",400],
+["עבודה — איש מקצוע","10","יום",900]];
+const tb=document.querySelector('#t tbody');
+items.forEach((r,i)=>{const tr=document.createElement('tr');
+tr.innerHTML=`<td>${r[0]}</td><td><input data-i="${i}" data-k="q" value="${r[1]}"></td><td>${r[2]}</td><td><input data-i="${i}" data-k="p" value="${r[3]}"></td><td class="n" id="r${i}"></td>`;tb.appendChild(tr)});
+const f=n=>Math.round(n).toLocaleString('he-IL');
+function calc(){let s=0;items.forEach((r,i)=>{const q=+document.querySelector(`[data-i="${i}"][data-k="q"]`).value||0;const p=+document.querySelector(`[data-i="${i}"][data-k="p"]`).value||0;const x=q*p;s+=x;document.getElementById('r'+i).textContent=f(x)});
+const m=+document.getElementById('m').value||0,v=+document.getElementById('v').value||0;
+const s2=s*(1+m/100),s3=s2*(1+v/100);
+document.getElementById('s1').textContent=f(s)+' ₪';document.getElementById('s2').textContent=f(s2)+' ₪';document.getElementById('s3').textContent=f(s3)+' ₪';
+document.getElementById('cp').textContent=f(Math.round(s3/100)*100)+' ₪'}
+document.addEventListener('input',calc);calc();
+</script></body></html>
