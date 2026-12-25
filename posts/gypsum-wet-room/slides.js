@@ -19,7 +19,19 @@ const board = () => svg([
   <g ${an('pop', 2.5)}><circle cx="${x + 140}" cy="250" r="55" fill="#121211"/><path d="${ok ? `M${x + 115} 250l18 20l34-40` : `M${x + 120} 230l40 40m0-40l-40 40`}" stroke="${ok ? '#e2c88f' : '#e8766f'}" stroke-width="13" fill="none" stroke-linecap="round"/></g>
   ${label(x + 140, 535, name, 48, ink)}`).join(''));
 
-// שקף 3: שכבות הקיר
+// שקף 3: המחיצה יושבת על שורת בלוקים שחורים
+const block = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#33322f" stroke="#8d949a" stroke-width="4"/>` +
+  range(3).map((k) => `<rect x="${x + w * (0.1 + k * 0.3)}" y="${y + h * 0.22}" width="${w * 0.2}" height="${h * 0.56}" rx="4" fill="#0b0b0a"/>`).join('');
+const base = () => svg(`
+  <rect x="60" y="500" width="840" height="30" fill="#6f6a61"/>
+  ${range(4).map((i) => `<g ${an('drop', 0.3 + i * 0.3)}>${block(120 + i * 182, 400, 176, 100)}</g>`).join('')}
+  <g ${an('rise', 1.7, 0.7)}><rect x="120" y="50" width="722" height="346" fill="#8fbfa6"/>
+    <path d="M361 50v346M601 50v346" stroke="#6f9a85" stroke-width="5"/></g>
+  <g ${an('pop', 2.5)}>${label(480, 225, 'מחיצת גבס ירוק', 52, '#121211')}</g>
+  <g ${an('pop', 2.9)}>${label(480, 582, 'שורת בלוקים שחורים', 46, '#e2c88f')}</g>
+  ${range(6).map((i) => drop(i < 3 ? 40 + i * 25 : 870 + (i - 3) * 28, 455, 0.6, i * 0.2)).join('')}`);
+
+// שקף 4: שכבות הקיר
 const layers = () => svg([
   ['#8d949a', 'פרופילים'],
   ['#8fbfa6', 'לוח ירוק'],
@@ -35,9 +47,10 @@ const layers = () => svg([
     ${label(x + 55, i % 2 ? 592 : 565, name, 28)}</g>`;
 }).join(''));
 
-// שקף 4: המים נעצרים באיטום
+// שקף 5: המים נעצרים באיטום
 const shower = () => svg(`
-  <rect x="190" y="40" width="70" height="470" fill="#8fbfa6"/>
+  <rect x="190" y="40" width="70" height="396" fill="#8fbfa6"/>
+  ${block(190, 440, 70, 70)}
   <rect x="270" y="40" width="34" height="470" fill="#3f6fb5" style="animation:grow 1.2s .4s both ease-out;transform-box:fill-box;transform-origin:center"/>
   <rect x="314" y="40" width="50" height="470" fill="#f4f0e8"/>
   <rect x="190" y="510" width="580" height="40" fill="#6f6a61"/>
@@ -46,7 +59,7 @@ const shower = () => svg(`
   <path d="M330 505V60" stroke="#e2c88f" stroke-width="6" stroke-dasharray="14 14" ${an('pop', 2)}/>
   ${label(150, 280, 'יבש', 44, '#8fbfa6')}${label(850, 280, 'רטוב', 44, '#5aa9d6')}`);
 
-// שקף 5: תקרה ואוורור
+// שקף 6: תקרה ואוורור
 const vent = () => svg(`
   <rect x="80" y="50" width="800" height="70" rx="8" fill="#8fbfa6" ${an('rise', 0.2)}/>
   ${label(480, 98, 'תקרת גבס ירוק', 36, '#121211')}
@@ -54,13 +67,13 @@ const vent = () => svg(`
     <g style="animation:spin .9s linear infinite">${[0, 120, 240].map((r) => `<path transform="rotate(${r})" d="M0 0C50 -20 60 -75 20 -88C-10 -70 -15 -30 0 0Z" fill="#e2c88f"/>`).join('')}<circle r="88" fill="none"/></g><circle r="16" fill="#f4f0e8"/></g>
   ${range(5).map((i) => `<path d="M${240 + i * 120} 560q-35 -45 0 -90t0 -90" fill="none" stroke="#d8d2c4" stroke-width="12" stroke-linecap="round" style="animation:steam 2s ${i * 0.3}s infinite both ease-in"/>`).join('')}`);
 
-// שקף 6: טעויות נפוצות
-const mistakes = () => svg(['לוח רגיל במקום לוח ירוק', 'קרמיקה בלי איטום מתחתיה', 'פרופילים במרווחים גדולים מדי', 'לוח שיושב ישר על הרצפה']
+// שקף 7: טעויות נפוצות
+const mistakes = () => svg(['לוח רגיל במקום לוח ירוק', 'קרמיקה בלי איטום מתחתיה', 'פרופילים במרווחים גדולים מדי', 'מחיצה בלי שורת בלוקים בתחתית']
   .map((t, i) => `<g ${an('slide', 0.3 + i * 0.6)}><rect x="60" y="${30 + i * 140}" width="840" height="112" rx="20" fill="#232220"/>
     <circle cx="830" cy="${86 + i * 140}" r="34" fill="#c8402f"/><path d="M816 ${72 + i * 140}l28 28m0-28l-28 28" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
     <text x="765" y="${100 + i * 140}" text-anchor="start" font-size="40" font-weight="500">${t}</text></g>`).join(''));
 
-// שקף 7: אפשר!
+// שקף 8: אפשר!
 const yes = () => svg(`
   <g ${an('pop', 0.3, 0.8)}><circle cx="480" cy="200" r="170" fill="#8fbfa6"/>
   <path d="M400 205l55 60l110-115" fill="none" stroke="#121211" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/></g>
@@ -69,6 +82,7 @@ const yes = () => svg(`
 return [
   cover() + `<div class="text"><div class="kicker">משפצים אמבטיה או שירותים?</div><h2 style="font-size:92px">גבס בחדר רטוב,</h2><h1>אפשר?</h1><div class="swipe">החליקו לתשובה ←</div></div>`,
   board() + text('התשובה היא כן', 'אבל רק עם הלוח הנכון', 'בחדר רטוב משתמשים ב<b>לוח ירוק</b>, שעמיד בלחות הרבה יותר מלוח רגיל.'),
+  base() + text('מתחילים מלמטה', 'קודם שורת בלוקים', 'בחדר רטוב בונים את המחיצה על <b>שורת בלוקים שחורים</b>, כדי להרחיק את לוח הגבס ממים שעל הרצפה.'),
   layers() + text('כך בונים נכון', 'שכבה על שכבה', 'לוח ירוק <b>עמיד לחות, אבל לא אטום למים</b>. לכן לפני הקרמיקה מגיע איטום.'),
   shower() + text('באזור המקלחת', 'איטום זה חובה', 'אוטמים את הקיר, הפינות והחיבור לרצפה. באזורים עם הרבה מים אפשר גם לבחור <b>לוח צמנט</b>.'),
   vent() + text('לא לשכוח', 'אוורור טוב', 'חלון או <b>וונטה</b> מוציאים את האדים, ושומרים על התקרה והקירות לאורך זמן.'),
