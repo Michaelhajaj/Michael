@@ -1,10 +1,11 @@
 // יוצר פוסט: תמונה וסרטון אנימציה לכל שקף. הרצה: node posts/make.js <שם-הפוסט> (דורש ffmpeg)
+// אם יש בתיקייה voice/<מספר>.mp3 – הסרטון מקבל דיבוב, ואורך השקף נקבע לפי הקריינות
 // התוכן של כל פוסט נמצא בקובץ posts/<שם-הפוסט>/slides.js
 const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const { chromium } = require('playwright');
-const { spawn } = require('child_process');
+const { spawn, execFileSync } = require('child_process');
 const FPS = 30;
 const SECONDS = 5;
 
@@ -79,14 +80,19 @@ const kit = { svg, an, range, label, text };
     await page.goto(pathToFileURL(tmp).href);
     await page.evaluate(() => document.fonts.ready);
     // מצלמים פריים אחרי פריים כדי שהסרטון יהיה חלק
-    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
+    const voice = path.join(OUT, 'voice', `${i + 1}.mp3`);
+    const hasVoice = fs.existsSync(voice);
+    const seconds = hasVoice ? Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', voice])) + 1 : SECONDS;
+    const frames = Math.ceil(FPS * seconds);
+    const audio = hasVoice ? ['-i', voice, '-af', 'adelay=300:all=1,apad', '-c:a', 'aac', '-ar', '48000', '-ac', '2', '-shortest'] : [];
+    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', ...audio,
       '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-movflags', '+faststart', path.join(OUT, `${i + 1}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] });
     const done = new Promise((ok, no) => ff.on('close', (c) => (c ? no(new Error('ffmpeg ' + c)) : ok())));
-    for (let f = 0; f < FPS * SECONDS; f++) {
+    for (let f = 0; f < frames; f++) {
       await page.evaluate((t) => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = t; }), (f / FPS) * 1000);
       const png = await page.screenshot();
       if (!ff.stdin.write(png)) await new Promise((r) => ff.stdin.once('drain', r));
-      if (f === FPS * SECONDS - 1) fs.writeFileSync(path.join(OUT, `${i + 1}.png`), png);
+      if (f === frames - 1) fs.writeFileSync(path.join(OUT, `${i + 1}.png`), png);
     }
     ff.stdin.end();
     await done;
