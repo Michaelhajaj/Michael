@@ -3,13 +3,19 @@ module.exports = (kit) => {
 const { svg, an, range, label, text } = kit;
 const slides = require('../block-vs-gypsum/slides.js')(kit);
 
-// זמני המשפטים מתוך קובץ הכתוביות של הקריינות (שקף 2)
+// מתי הקריין מגיע לכל שלב (זמני המילים של שקף 2)
 const fs = require('fs');
-const sec = (t) => t.split(/[:,]/).reduce((acc, v, i) => acc + Number(v) * [3600, 60, 1, 0.001][i], 0);
-const cues = [...fs.readFileSync(`${__dirname}/voice/2.srt`, 'utf8').matchAll(/([\d:,]+) --> ([\d:,]+)/g)]
-  .map((m) => [sec(m[1]) + 0.3, sec(m[2]) - sec(m[1])]); // 0.3 = ההשהיה של הקול בסרטון
-if (cues.length !== 5) throw new Error(`expected 5 sentences, got ${cues.length}`);
-const [, frame, wool, power, boards] = cues;
+const plain = (w) => w.replace(/[\u0591-\u05C7]/g, '');
+const words = JSON.parse(fs.readFileSync(`${__dirname}/voice/2.json`, 'utf8')).map(([t, w]) => [t + 0.3, plain(w)]); // 0.3 = ההשהיה של הקול בסרטון
+let from = 0;
+const at = (word) => {
+  from = words.findIndex(([, w], i) => i >= from && w.startsWith(word));
+  if (from < 0) throw new Error(`word not found in narration: ${word}`);
+  return words[from][0];
+};
+const starts = ['קדם', 'אחר', 'את', 'ובסוף'].map(at);
+const stages = starts.map((t, i) => [t, (starts[i + 1] || words[words.length - 1][0] + 0.6) - t]); // [התחלה, משך]
+const [frame, wool, power, boards] = stages;
 
 const build = () => svg(`
   <g ${an('rise', frame[0], frame[1] * 0.8)}><rect x="200" y="50" width="560" height="14" fill="#8d949a"/><rect x="200" y="486" width="560" height="14" fill="#8d949a"/>
