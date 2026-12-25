@@ -40,12 +40,12 @@ const weight = () => `<div class="art"><svg width="900" height="640" viewBox="0 
 
 // איור: חתך של מחיצת גבס מבודדת
 const section = () => `<div class="art"><svg width="960" height="600" viewBox="0 0 960 600">
-  <rect x="330" y="30" width="44" height="540" fill="#e9e4d8"/><rect x="376" y="30" width="44" height="540" fill="#d8d2c4"/>
+  <rect x="376" y="30" width="44" height="540" fill="#e9e4d8"/>
   <rect x="420" y="30" width="120" height="540" fill="#d9a93f"/>
   ${Array.from({ length: 26 }, (_, i) => `<path d="M420 ${40 + i * 20}q30 -16 60 0t60 0" fill="none" stroke="#a87b1d" stroke-width="4"/>`).join('')}
-  <rect x="540" y="30" width="44" height="540" fill="#d8d2c4"/><rect x="586" y="30" width="44" height="540" fill="#e9e4d8"/>
-  <path d="M630 170H660" stroke="#c9a55c" stroke-width="3"/><text x="940" y="182" text-anchor="start" font-size="36">לוחות גבס כפולים</text>
-  <path d="M480 420H660" stroke="#c9a55c" stroke-width="3"/><circle cx="480" cy="420" r="9" fill="#121211"/><text x="940" y="432" text-anchor="start" font-size="36">צמר סלעים</text>
+  <rect x="540" y="30" width="44" height="540" fill="#e9e4d8"/>
+  <path d="M584 170H625" stroke="#c9a55c" stroke-width="3"/><text x="940" y="182" text-anchor="start" font-size="36">לוח אחד מכל צד</text>
+  <path d="M480 420H660" stroke="#c9a55c" stroke-width="3"/><circle cx="480" cy="420" r="9" fill="#121211"/><text x="940" y="432" text-anchor="start" font-size="36">צמר זכוכית</text>
   ${[50, 95, 140].map((r) => `<path d="M${250 - r} ${300 - r}q${r * 0.7} ${r} 0 ${2 * r}" fill="none" stroke="#e2c88f" stroke-width="10" stroke-linecap="round" style="animation:wave 1.2s ${r / 250}s 3 both"/>`).join('')}
   <text x="190" y="520" text-anchor="middle" font-size="36">רעש וחום</text>
 </svg></div>`;
@@ -82,7 +82,7 @@ const slides = [
   speed() +
     text('מהירות וניקיון', 'גומרים מהר, מלכלכים פחות', 'בנייה <b>יבשה</b>: בלי ערבובי מלט, בלי שבועות של ייבוש טיח, ועם הרבה פחות פסולת ולכלוך בבית.'),
   weight() + text('משקל למטר רבוע של קיר', 'קל בהרבה', 'פחות עומס על המבנה. לכן גם <b>בבנייה לגובה</b> מרבים להשתמש במחיצות גבס.'),
-  section() + text('בידוד אקוסטי ותרמי', 'שקט ונעים יותר', 'מחיצת גבס עם <b>צמר סלעים ולוחות כפולים</b> יכולה לבודד טוב יותר מקיר בלוק פנימי רגיל.'),
+  section() + text('בידוד אקוסטי ותרמי', 'שקט ונעים יותר', 'כבר <b>לוח אחד מכל צד וצמר זכוכית</b> מבודדים יותר מבלוק. אפשר לשפר ואף להכפיל: עובי כפול או <b>לוחות אקוסטיים (סילבר בונד / פיאנו)</b>.'),
   boards() +
     text('יש לוח לכל צורך', 'אש, לחות ומכות', '<b>לוח ורוד</b> מעכב בעירה, <b>לוח ירוק</b> עמיד לחות לחדרים רטובים, ו<b>לוחות מחוזקים</b> נגד שחיקה ומכות.'),
   level() +
