@@ -12,7 +12,7 @@ for i, text in enumerate(json.load(open(d + '/narration.json', encoding='utf-8')
         continue
     # השירות מתנתק לפעמים – מנסים שוב
     for attempt in range(6):
-        r = subprocess.run([tts, '--voice', 'he-IL-AvriNeural', '--rate=+0%', *proxy, '--text', text, '--write-media', f'{d}/voice/{i}.mp3'], stderr=subprocess.DEVNULL)
+        r = subprocess.run([tts, '--voice', 'he-IL-AvriNeural', '--rate=+18%', *proxy, '--text', text, '--write-media', f'{d}/voice/{i}.mp3', '--write-subtitles', f'{d}/voice/{i}.srt'], stderr=subprocess.DEVNULL)
         if r.returncode == 0:
             break
         time.sleep(5 * (attempt + 1))

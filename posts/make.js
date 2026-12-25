@@ -45,6 +45,7 @@ svg text{font-family:Heebo;fill:#f4f0e8;direction:rtl}
 @keyframes pop{0%{opacity:0;transform:scale(.3)}70%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(70px)}}
 @keyframes grow{from{transform:scaleX(0)}}
+@keyframes draw{from{stroke-dashoffset:100}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes wave{0%{opacity:0}40%{opacity:1}100%{opacity:.25;transform:translateX(-25px)}}
 @keyframes settle{0%{transform:rotate(-9deg)}30%{transform:rotate(6deg)}55%{transform:rotate(-3deg)}78%{transform:rotate(1.2deg)}100%{transform:rotate(0)}}
@@ -82,14 +83,24 @@ const kit = { svg, an, range, label, text };
     // מצלמים פריים אחרי פריים כדי שהסרטון יהיה חלק
     const voice = path.join(OUT, 'voice', `${i + 1}.mp3`);
     const hasVoice = fs.existsSync(voice);
-    const seconds = hasVoice ? Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', voice])) + 1 : SECONDS;
+    const seconds = hasVoice ? Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', voice])) + 0.3 : SECONDS;
     const frames = Math.ceil(FPS * seconds);
+    // בסרטון עם קריינות האנימציה נמתחת כדי להסתיים יחד עם ההסבר
+    const stretch = !hasVoice ? 1 : await page.evaluate((ms) => {
+      const ends = document.getAnimations().filter((a) => !a.effect.target.closest('.text'))
+        .map((a) => a.effect.getComputedTiming().endTime).filter(Number.isFinite);
+      return Math.max(1, (ms * 0.75) / Math.max(1, ...ends));
+    }, seconds * 1000);
     const audio = hasVoice ? ['-i', voice, '-af', 'adelay=300:all=1,apad', '-c:a', 'aac', '-ar', '48000', '-ac', '2', '-shortest'] : [];
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', ...audio,
       '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-movflags', '+faststart', path.join(OUT, `${i + 1}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] });
     const done = new Promise((ok, no) => ff.on('close', (c) => (c ? no(new Error('ffmpeg ' + c)) : ok())));
     for (let f = 0; f < frames; f++) {
-      await page.evaluate((t) => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = t; }), (f / FPS) * 1000);
+      await page.evaluate(([t, k]) => document.getAnimations().forEach((a) => {
+        const stretched = !a.effect.target.closest('.text') && Number.isFinite(a.effect.getComputedTiming().endTime);
+        a.pause();
+        a.currentTime = stretched ? t / k : t;
+      }), [(f / FPS) * 1000, stretch]);
       const png = await page.screenshot();
       if (!ff.stdin.write(png)) await new Promise((r) => ff.stdin.once('drain', r));
       if (f === frames - 1) fs.writeFileSync(path.join(OUT, `${i + 1}.png`), png);
