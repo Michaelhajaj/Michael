@@ -98,5 +98,6 @@ const kit = { svg, an, range, label, text };
     await done;
   }
   fs.unlinkSync(tmp);
+  if (fs.existsSync(path.join(OUT, 'voice'))) execFileSync('python3', [path.join(__dirname, 'mix.py'), NAME], { stdio: 'inherit' });
   await browser.close();
 })();
