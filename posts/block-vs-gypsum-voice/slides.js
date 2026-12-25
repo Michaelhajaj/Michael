@@ -23,7 +23,7 @@ const build = () => svg(`
   ${range(4).map((i) => `<rect x="${220 + i * 136}" y="68" width="112" height="414" fill="#d9a93f" ${an('drop', wool[0] + i * wool[1] * 0.2, wool[1] * 0.25)}/>`).join('')}
   <path d="M200 390H420V190H560" fill="none" stroke="#5aa9d6" stroke-width="9" pathLength="100" stroke-dasharray="100" style="animation:draw ${power[1] * 0.8}s ${power[0]}s both linear"/>
   ${range(2).map((i) => `<rect x="${200 + i * 282}" y="50" width="278" height="450" fill="#e9e4d8" ${an('slide', boards[0] + i * boards[1] * 0.45, boards[1] * 0.45)}/>`).join('')}
-  ${['פרופילים', 'צמר סלעים', 'חשמל', 'לוחות'].map((t, i) => `<g ${an('pop', [frame, wool, power, boards][i][0])}>${label(770 - i * 193, 580, `${i + 1}. ${t}`, 36, '#e2c88f')}</g>`).join('')}`);
+  ${['פרופילים', 'צמר סלעים', 'חשמל', 'לוחות'].map((t, i) => `<g ${an('pop', [frame, wool, power, boards][i][0])}>${label(825 - i * 230, 580, `${i + 1}. ${t}`, 32, '#e2c88f')}</g>`).join('')}`);
 
 slides.splice(1, 0, build() + text('איך זה עובד', 'בונים קיר בארבעה שלבים', '<b>שלד מתכת</b>, צמר סלעים לבידוד, צנרת חשמל בתוך הקיר, ולוחות גבס משני הצדדים.'));
 return slides;
