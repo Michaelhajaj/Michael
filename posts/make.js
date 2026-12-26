@@ -51,6 +51,8 @@ svg text{font-family:Heebo;fill:#f4f0e8;direction:rtl}
 @keyframes settle{0%{transform:rotate(-9deg)}30%{transform:rotate(6deg)}55%{transform:rotate(-3deg)}78%{transform:rotate(1.2deg)}100%{transform:rotate(0)}}
 @keyframes bubble{0%{transform:translateX(52px)}30%{transform:translateX(-40px)}55%{transform:translateX(22px)}78%{transform:translateX(-8px)}100%{transform:translateX(0)}}
 @keyframes bob{50%{transform:translateY(-22px)}}
+@keyframes wipe{to{transform:scaleY(0)}}
+@keyframes roll{88%{opacity:1}100%{opacity:0;transform:translateY(515px)}}
 @keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.18)}}
 @keyframes nudge{0%,55%,100%{transform:rotate(0)}30%{transform:rotate(180deg)}55%{transform:rotate(180deg)}}
 @keyframes float{0%{opacity:0;transform:translateY(120px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-260px)}}
