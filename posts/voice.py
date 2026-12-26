@@ -9,7 +9,7 @@ d = os.path.join(os.path.dirname(os.path.abspath(__file__)), sys.argv[1])
 os.makedirs(d + '/voice', exist_ok=True)
 
 async def record(i, text):
-    tts = edge_tts.Communicate(text, 'he-IL-AvriNeural', rate='+18%', boundary='WordBoundary', proxy=os.environ.get('HTTPS_PROXY'))
+    tts = edge_tts.Communicate(text, 'en-US-BrianMultilingualNeural', rate='+12%', boundary='WordBoundary', proxy=os.environ.get('HTTPS_PROXY'))
     words = []
     with open(f'{d}/voice/{i}.mp3', 'wb') as f:
         async for c in tts.stream():

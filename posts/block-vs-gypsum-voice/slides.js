@@ -13,7 +13,7 @@ const at = (word) => {
   if (from < 0) throw new Error(`word not found in narration: ${word}`);
   return words[from][0];
 };
-const starts = ['קדם', 'אחר', 'את', 'ובסוף'].map(at);
+const starts = ['קודם', 'אחר', 'את', 'ובסוף'].map(at);
 const stages = starts.map((t, i) => [t, (starts[i + 1] || words[words.length - 1][0] + 0.6) - t]); // [התחלה, משך]
 const [frame, wool, power, boards] = stages;
 
