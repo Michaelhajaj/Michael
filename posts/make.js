@@ -51,6 +51,8 @@ svg text{font-family:Heebo;fill:#f4f0e8;direction:rtl}
 @keyframes settle{0%{transform:rotate(-9deg)}30%{transform:rotate(6deg)}55%{transform:rotate(-3deg)}78%{transform:rotate(1.2deg)}100%{transform:rotate(0)}}
 @keyframes bubble{0%{transform:translateX(52px)}30%{transform:translateX(-40px)}55%{transform:translateX(22px)}78%{transform:translateX(-8px)}100%{transform:translateX(0)}}
 @keyframes bob{50%{transform:translateY(-22px)}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes flicker{from{transform:scale(.92,.9) skewX(-4deg)}to{transform:scale(1.04,1.08) skewX(4deg)}}
 @keyframes fall{0%{opacity:0;transform:translateY(-35px)}30%{opacity:1}100%{opacity:0;transform:translateY(55px)}}
 @keyframes steam{0%{opacity:0;transform:translateY(40px)}50%{opacity:.7}100%{opacity:0;transform:translateY(-60px)}}
 .text{animation:rise .7s .1s both}
@@ -75,7 +77,7 @@ const kit = { svg, an, range, label, text };
   const tmp = path.join(OUT, '_slide.html');
   for (const [i, body] of slides.entries()) {
     fs.writeFileSync(tmp, `<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><style>${css}</style><body>
-      <header><img src="${url('images/logo.png')}"><span class="num">${i + 1}/${slides.length}</span></header>
+      <header><img src="${url('images/logo.png')}">${slides.length > 1 ? `<span class="num">${i + 1}/${slides.length}</span>` : ''}</header>
       <main>${body}</main>
       <footer><strong>מיכאל חג'אג'</strong><i>|</i><span>עבודות גבס וצבעים דקורטיביים</span><i>|</i><span dir="ltr">058-5766956</span><i>|</i><span dir="ltr">michaelhajaj10@gmail.com</span></footer>`);
     await page.goto(pathToFileURL(tmp).href);
@@ -83,7 +85,7 @@ const kit = { svg, an, range, label, text };
     // מצלמים פריים אחרי פריים כדי שהסרטון יהיה חלק
     const voice = path.join(OUT, 'voice', `${i + 1}.mp3`);
     const hasVoice = fs.existsSync(voice);
-    const seconds = hasVoice ? Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', voice])) + 0.3 : SECONDS;
+    const seconds = hasVoice ? Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', voice])) + 0.3 : slides.seconds || SECONDS;
     const frames = Math.ceil(FPS * seconds);
     // בסרטון עם קריינות האנימציה נמתחת כדי להסתיים יחד עם ההסבר
     const stretch = !hasVoice ? 1 : await page.evaluate((ms) => {
