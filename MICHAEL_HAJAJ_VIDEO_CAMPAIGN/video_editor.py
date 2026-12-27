@@ -364,7 +364,7 @@ def monogram(height):
 def shade():
     a = np.zeros((H, W), np.float32)
     y = np.arange(H, dtype=np.float32)[:, None]
-    a[:] = np.maximum(np.clip((640 - y) / 420, 0, 1) * .88, np.clip((y - 1420) / 380, 0, 1) * .8)
+    a[:] = np.maximum(np.clip((560 - y) / 340, 0, 1) * .86, np.clip((y - 1420) / 380, 0, 1) * .8)
     img = Image.new("RGBA", (W, H), C.BG + (0,))
     img.putalpha(Image.fromarray((a * 255).astype(np.uint8)))
     return img
@@ -565,6 +565,12 @@ def music_bed(dur, variant):
     return st
 
 
+def moving_average(x, n):
+    """Centred moving average in linear time."""
+    c = np.cumsum(np.concatenate([np.zeros(n // 2 + 1), x, np.zeros(n - n // 2)]), dtype=np.float64)
+    return ((c[n:n + len(x)] - c[:len(x)]) / n).astype(np.float32)
+
+
 def add_background_music(video, voice, out_wav):
     """Narration + ducked music + effects, loudness normalised."""
     d = video_dir(video)
@@ -573,11 +579,9 @@ def add_background_music(video, voice, out_wav):
     dur = len(vo) / SR
     music = music_bed(dur, int(video["id"][:2]) - 1)
     # duck the music while someone speaks
-    win = int(.05 * SR)
-    level = np.sqrt(np.convolve(vo ** 2, np.ones(win) / win, "same"))
+    level = np.sqrt(np.maximum(moving_average(vo ** 2, int(.05 * SR)), 0))
     gate = (level > .012).astype(np.float32)
-    hold = int(.45 * SR)
-    gate = np.clip(np.convolve(gate, np.ones(hold) / hold * 2.2, "same"), 0, 1)
+    gate = np.clip(moving_average(gate, int(.45 * SR)) * 2.2, 0, 1)
     music *= (1 - .55 * gate)[: len(music), None]
     fx = np.zeros(len(vo), np.float32)
     start = 0.0
@@ -605,11 +609,14 @@ def add_background_music(video, voice, out_wav):
 # ---------------------------------------------------------------- export
 def make_thumbnail(video):
     d = video_dir(video)
-    src = d / "scene_images" / "scene_01.jpg"
-    if video["id"][:2] in ("01", "03"):
-        src = d / "scene_images" / {"01": "scene_02.jpg", "03": "scene_05.jpg"}[video["id"][:2]]
-    require(src)
-    img = Image.open(src).convert("RGBA")
+    # a clean render (no call-outs) of the most telling moment, so nothing collides with the title
+    i, p = {"01": (2, .9), "02": (1, .5), "03": (5, .9), "04": (1, .9), "05": (1, .95)}[video["id"][:2]]
+    sc = video["scenes"][i - 1]
+    with Renderer() as r:
+        r.open(scene_key(video, i), add_camera_motion(sc))
+        frame, _ = r.frame(p, p * sc["duration"])
+    img = Image.new("RGBA", (W, H), C.BG + (255,))
+    img.paste(frame, (0, 140))
     img.alpha_composite(shade())
     img.alpha_composite(shade())
     d_ = ImageDraw.Draw(img)
