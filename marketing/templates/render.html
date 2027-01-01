@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+<div id="canvas"></div>
+<script src="../content/config.js"></script>
+<script src="../content/posts.js"></script>
+<script src="illustrations.js"></script>
+<script src="templates.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const post = POSTS.find(p => p.id === q.get("post")) || POSTS[0];
+  const format = q.get("format") || "post";
+  const draw = p => renderPost(document.getElementById("canvas"), p, format, BRAND);
+  draw(post);
+  // תצוגה חיה מתוך studio.html
+  addEventListener("message", e => { if (e.source === parent && e.data && e.data.post) draw(e.data.post); });
+</script>
+</body>
+</html>

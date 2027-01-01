@@ -1,0 +1,106 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#121316;--paper:#F4F2ED;--grey:#75767A;--gold:#B89B5E;--gold-d:#8A703B}
+html,body{background:var(--ink)}
+body{font-family:Heebo,sans-serif;direction:rtl}
+.canvas{width:1080px;height:1350px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--paper);color:var(--ink)}
+.canvas.story{height:1920px}
+main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;padding:72px 72px 66px;gap:38px;overflow:hidden}
+/* שוליים בטוחים בסטורי */
+.story main{padding-top:230px}
+.story footer{height:450px;align-items:flex-start;padding-top:44px}
+
+footer{height:184px;flex:none;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 56px;border-top:2px solid var(--gold)}
+footer .id{display:flex;align-items:center;gap:24px}
+footer img{width:142px}
+footer .name{font-family:'Frank Ruhl';font-weight:700;font-size:34px;line-height:1.2}
+footer .areas{font-size:20px;color:#A9AAAE;margin-top:6px}
+footer .call{display:flex;flex-direction:column;align-items:flex-end;border-right:1px solid #3A3B40;padding-right:34px}
+footer small{font-size:21px;color:var(--gold)}
+footer strong{font-size:46px;font-weight:700;letter-spacing:.5px;line-height:1.25}
+
+.head{position:relative;flex:none}
+.kicker{display:flex;align-items:center;gap:16px;font-size:26px;font-weight:700;color:var(--gold-d);margin-bottom:14px}
+.kicker::before{content:"";width:56px;height:3px;background:var(--gold)}
+h1{font-family:'Frank Ruhl';font-weight:900;font-size:88px;line-height:1.08}
+.sub{font-size:33px;font-weight:300;line-height:1.45;margin-top:18px;color:#3C3D41}
+.tag{flex:none;font-size:20px;color:var(--grey);text-align:left;margin-top:-18px}
+figure{position:relative;min-height:0;overflow:hidden;background:#222}
+figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.1) contrast(1.04)}
+figcaption{position:absolute;right:0;bottom:0;background:rgba(18,19,22,.9);color:#fff;font-size:25px;font-weight:500;padding:12px 24px}
+.art{flex:1;min-height:0;position:relative}
+.art svg{position:absolute;inset:0;width:100%;height:100%;direction:ltr}
+.legend{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;flex:none}
+.legend li{display:flex;align-items:center;gap:16px;font-size:28px;font-weight:500;border-top:1px solid rgba(128,128,128,.35);padding-top:18px}
+.legend b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#111;display:grid;place-items:center;font-size:23px}
+
+/* כהים */
+.tpl-beforeafter main,.tpl-layers main,.tpl-steps main,.tpl-hatch main,.tpl-hero main{background:var(--ink);color:#fff}
+.tpl-beforeafter .sub,.tpl-layers .sub,.tpl-steps .sub,.tpl-hatch .sub{color:#C5C6CA}
+.tpl-beforeafter .kicker,.tpl-layers .kicker,.tpl-steps .kicker,.tpl-hatch .kicker,.tpl-hero .kicker{color:var(--gold)}
+
+.tpl-hero main{justify-content:flex-end;padding-bottom:70px}
+.tpl-hero figure{position:absolute;inset:0}
+.tpl-hero .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(18,19,22,.1) 30%,rgba(18,19,22,.82) 62%,var(--ink) 100%)}
+.tpl-hero h1{font-size:104px}
+.tpl-hero .sub{color:#E2E2E4}
+.tpl-hero .tag{position:absolute;top:40px;left:40px;margin:0;color:#fff;background:rgba(18,19,22,.75);padding:8px 18px}
+.story.tpl-hero .tag{top:230px}
+
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.cols section{display:flex;flex-direction:column;min-height:0}
+.cols section+section{border-right:1px solid #CFCBC1;padding-right:56px;margin-right:-28px}
+.cols h2{font-family:'Frank Ruhl';font-weight:700;font-size:44px;margin:8px 0 10px;flex:none}
+.cols ul{list-style:none;flex:none}
+.cols li{font-size:27px;line-height:1.35;padding:13px 0;border-top:1px solid #D9D5CC}
+
+.photos{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tpl-duo figure:first-child{border-top:6px solid var(--gold)}
+.tpl-beforeafter main{padding-right:48px;padding-left:48px}
+.tpl-beforeafter figcaption{top:0;bottom:auto;font-size:34px;font-weight:700;padding:12px 38px}
+.tpl-beforeafter figure:last-child figcaption{background:var(--gold);color:#111}
+.tpl-beforeafter figure:last-child{outline:3px solid var(--gold);outline-offset:-3px}
+
+.split{flex:1;min-height:0;display:flex;flex-direction:column;gap:20px}
+.tpl-layers .art{background:var(--paper);margin:0 -72px}
+.tpl-layers .art svg{inset:20px 40px;width:calc(100% - 80px);height:calc(100% - 40px)}
+
+.tpl-list main{gap:34px}
+.rows{list-style:none;flex:1;display:flex;flex-direction:column}
+.rows li{flex:1;display:flex;align-items:center;gap:36px;border-top:1px solid #CFCBC1}
+.rows b{font-family:'Frank Ruhl';font-weight:500;font-size:94px;color:var(--gold);width:70px;text-align:center;line-height:1}
+.rows strong,.timeline strong{display:block;font-size:38px;font-weight:700;line-height:1.3}
+.rows span{display:block;font-size:28px;font-weight:300;color:#45464A;margin-top:4px}
+
+.mosaic,.grid{flex:1;min-height:0}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
+.grid figure:first-child{grid-row:1/3}
+.tpl-mosaic main{padding-right:48px;padding-left:48px}
+.tpl-mosaic .head{padding:0 24px}
+
+.bgplan{position:absolute;inset:40px 0 auto 0;height:620px;opacity:.14}
+.bgplan svg{width:100%;height:100%}
+.story .bgplan{top:200px}
+.timeline{list-style:none;flex:1;display:flex;flex-direction:column;position:relative}
+.timeline li{flex:1;display:flex;align-items:center;gap:34px;position:relative}
+.timeline li::before{content:"";position:absolute;right:31px;top:0;bottom:0;width:2px;background:#4A4B50}
+.timeline li:first-child::before{top:50%}
+.timeline li:last-child::before{bottom:50%}
+.timeline b{position:relative;width:64px;height:64px;flex:none;border-radius:50%;border:2px solid var(--gold);background:var(--ink);color:var(--gold);display:grid;place-items:center;font-size:30px;font-weight:700}
+.timeline span{display:block;font-size:27px;font-weight:300;color:#BFC0C4}
+
+/* קאבר לפייסבוק – מוצג ב-820x312, מיוצא בכפול. התוכן באזור הבטוח למובייל */
+.canvas.cover{width:1640px;height:624px;background:var(--ink);color:#fff;align-items:center;justify-content:center}
+.cover .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.cover .veil{position:absolute;inset:0;background:radial-gradient(ellipse 70% 100% at 50% 50%,rgba(14,15,18,.93) 55%,rgba(14,15,18,.55))}
+.cover .safe{position:relative;width:1060px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.cover .safe img{width:250px}
+.cover h1{font-size:72px;margin-top:18px}
+.cover p{font-size:28px;font-weight:300;color:#D6D7DA;margin-top:8px}
+.cover .line{display:flex;gap:28px;align-items:center;margin-top:28px;border-top:1px solid var(--gold);padding-top:18px;font-size:25px;color:#BFC0C4}
+.cover .line strong{font-size:44px;color:#fff}
+
+/* בידוד: מקרא מימין, איור גדול משמאל */
+.tpl-layers .split{flex-direction:row;gap:0;margin:0 -72px 0 0}
+.tpl-layers .art{margin:0;order:1}
+.tpl-layers .legend{display:flex;flex-direction:column;justify-content:center;width:420px;padding:0 72px 0 32px;gap:34px}
+.tpl-layers .legend li{align-items:flex-start;line-height:1.35;padding-top:24px}

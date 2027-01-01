@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הסטודיו – מיכאל חגאג עבודות גבס</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#1a1b1e;color:#eee;display:flex;flex-wrap:wrap;gap:24px;padding:20px}
+.panel{flex:1;min-width:280px;max-width:520px}
+label{display:block;margin:12px 0 4px;color:#B89B5E;font-size:14px}
+select,input,textarea,button{width:100%;box-sizing:border-box;font:inherit;padding:8px;background:#26272b;color:#fff;border:1px solid #444;border-radius:4px}
+textarea{min-height:64px;resize:vertical}
+button{margin-top:14px;cursor:pointer;background:#B89B5E;color:#111;border:0;font-weight:700}
+.view{overflow:hidden;background:#000;align-self:flex-start}
+iframe{border:0;transform-origin:top left;display:block}
+</style>
+</head>
+<body>
+<div class="panel">
+  <label>פוסט</label><select id="post"></select>
+  <label>פורמט</label>
+  <select id="format"><option value="post">פוסט 1080×1350</option><option value="story">סטורי 1080×1920</option><option value="cover">קאבר לפייסבוק</option></select>
+  <div id="fields"></div>
+  <label>הטקסט לפרסום</label><textarea id="full" style="min-height:240px" readonly></textarea>
+  <button id="copy">העתקת הטקסט</button>
+  <button id="save">שמירת השינויים (מוריד posts.js)</button>
+  <p style="font-size:13px;color:#aaa">מחליפים בקובץ שירד את content/posts.js ומריצים <code dir="ltr">npm run export</code>.</p>
+</div>
+<div class="view"><iframe id="frame"></iframe></div>
+<script src="content/config.js"></script>
+<script src="content/posts.js"></script>
+<script src="templates/templates.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+POSTS.forEach((p, i) => $("post").add(new Option(`${i + 1}. ${p.title.replace(/\n/g, " ")}`, i)));
+const cur = () => POSTS[$("post").value];
+const send = () => { $("frame").contentWindow.postMessage({ post: cur() }, "*"); $("full").value = captionFor(cur(), BRAND); };
+function load() {
+  const f = $("format").value, w = f === "cover" ? 1640 : 1080, h = f === "cover" ? 624 : f === "story" ? 1920 : 1350;
+  const s = Math.min(500, innerWidth - 40) / w, fr = $("frame");
+  fr.style.cssText = `width:${w}px;height:${h}px;transform:scale(${s})`;
+  fr.parentNode.style.cssText = `width:${w * s}px;height:${h * s}px;direction:ltr`;
+  fr.onload = send;
+  fr.src = `templates/render.html?post=${cur().id}&format=${f}`;
+}
+function fields() {
+  $("fields").innerHTML = "";
+  for (const [key, name] of [["kicker", "כותרת עליונה"], ["title", "כותרת"], ["sub", "כותרת משנה"], ["caption", "תוכן הפוסט"]]) {
+    if (cur()[key] === undefined) continue;
+    const l = document.createElement("label"), t = document.createElement("textarea");
+    l.textContent = name; t.value = cur()[key];
+    t.oninput = () => { cur()[key] = t.value; send(); };
+    $("fields").append(l, t);
+  }
+}
+$("post").onchange = () => { fields(); load(); };
+$("format").onchange = load;
+$("copy").onclick = () => { $("full").select(); document.execCommand("copy"); };
+$("save").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["window.POSTS = " + JSON.stringify(POSTS, null, 2) + ";\n"], { type: "text/javascript" }));
+  a.download = "posts.js"; a.click();
+};
+fields(); load();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "mh-marketing-studio",
+  "private": true,
+  "scripts": { "export": "node export.js" },
+  "dependencies": { "playwright": "^1" }
+}
